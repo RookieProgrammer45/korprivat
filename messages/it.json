@@ -4565,6 +4565,33 @@
     "count": "{count} officine",
     "pageLabel": "Pagina {page}",
     "next": "Successiva",
+    "previous": "Precedente",
+    "countryAll": "Scegli un paese",
+    "chooseCountry": "Scegli un paese e una città."
+  },
+  "mappedDirectory": {
+    "title": "Attività sulla mappa",
+    "titleDealers": "Concessionari",
+    "titleParts": "Negozi di ricambi",
+    "titleTires": "Gommisti",
+    "titleInspection": "Centri di revisione",
+    "titleSchools": "Autoscuole",
+    "titleTaxi": "Formazione per tassisti",
+    "lead": "Nome e indirizzo dalla mappa. Un prezzo compare solo se l'attività lo ha pubblicato.",
+    "sourceNote": "Nome e indirizzo arrivano da OpenStreetMap. Senza un prezzo, l'attività resta in elenco.",
+    "countryLabel": "Paese",
+    "cityLabel": "Città",
+    "countryAll": "Scegli un paese",
+    "cityAll": "Scegli una città",
+    "cityUnknown": "Città mancante",
+    "filter": "Mostra",
+    "chooseCountry": "Scegli un paese e una città.",
+    "chooseCity": "Scegli una città per vedere le attività mappate lì.",
+    "empty": "Nessuna attività mappata in quella città.",
+    "addressMissing": "L'indirizzo non è pubblicato sulla mappa.",
+    "count": "{count} attività",
+    "pageLabel": "Pagina {page}",
+    "next": "Successiva",
     "previous": "Precedente"
   }
 }

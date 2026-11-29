@@ -4565,6 +4565,33 @@
     "count": "{count} verkstäder",
     "pageLabel": "Sida {page}",
     "next": "Nästa",
+    "previous": "Föregående",
+    "countryAll": "Välj ett land",
+    "chooseCountry": "Välj ett land och en stad."
+  },
+  "mappedDirectory": {
+    "title": "Kartlagda verksamheter",
+    "titleDealers": "Bilhandlare",
+    "titleParts": "Reservdelsbutiker",
+    "titleTires": "Däckverkstäder",
+    "titleInspection": "Besiktningsstationer",
+    "titleSchools": "Trafikskolor",
+    "titleTaxi": "Taxiförarutbildning",
+    "lead": "Namn och adress från kartan. Ett pris visas bara när verksamheten själv har publicerat det.",
+    "sourceNote": "Namn och adress kommer från OpenStreetMap. Saknas ett pris står verksamheten kvar.",
+    "countryLabel": "Land",
+    "cityLabel": "Stad",
+    "countryAll": "Välj ett land",
+    "cityAll": "Välj en stad",
+    "cityUnknown": "Stad saknas",
+    "filter": "Visa",
+    "chooseCountry": "Välj ett land och en stad.",
+    "chooseCity": "Välj en stad för att se verksamheterna som är kartlagda där.",
+    "empty": "Ingen kartlagd verksamhet i den staden.",
+    "addressMissing": "Adressen är inte publicerad på kartan.",
+    "count": "{count} verksamheter",
+    "pageLabel": "Sida {page}",
+    "next": "Nästa",
     "previous": "Föregående"
   }
 }

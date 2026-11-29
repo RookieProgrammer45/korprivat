@@ -4565,6 +4565,33 @@
     "count": "{count} werkplaatsen",
     "pageLabel": "Pagina {page}",
     "next": "Volgende",
+    "previous": "Vorige",
+    "countryAll": "Kies een land",
+    "chooseCountry": "Kies een land en een plaats."
+  },
+  "mappedDirectory": {
+    "title": "In kaart gebrachte bedrijven",
+    "titleDealers": "Autodealers",
+    "titleParts": "Onderdelenwinkels",
+    "titleTires": "Bandenbedrijven",
+    "titleInspection": "Keuringsstations",
+    "titleSchools": "Rijscholen",
+    "titleTaxi": "Taxichauffeursopleiding",
+    "lead": "Naam en adres van de kaart. Een prijs staat er alleen als het bedrijf die zelf heeft gepubliceerd.",
+    "sourceNote": "Naam en adres komen van OpenStreetMap. Ontbreekt een prijs, dan blijft het bedrijf staan.",
+    "countryLabel": "Land",
+    "cityLabel": "Plaats",
+    "countryAll": "Kies een land",
+    "cityAll": "Kies een plaats",
+    "cityUnknown": "Plaats ontbreekt",
+    "filter": "Toon",
+    "chooseCountry": "Kies een land en een plaats.",
+    "chooseCity": "Kies een plaats om de bedrijven te zien die daar in kaart zijn gebracht.",
+    "empty": "Geen in kaart gebracht bedrijf in die plaats.",
+    "addressMissing": "Het adres staat niet op de kaart.",
+    "count": "{count} bedrijven",
+    "pageLabel": "Pagina {page}",
+    "next": "Volgende",
     "previous": "Vorige"
   }
 }

@@ -4565,6 +4565,33 @@
     "count": "{count} Werkstätten",
     "pageLabel": "Seite {page}",
     "next": "Weiter",
+    "previous": "Zurück",
+    "countryAll": "Land wählen",
+    "chooseCountry": "Wähle ein Land und einen Ort."
+  },
+  "mappedDirectory": {
+    "title": "Kartierte Betriebe",
+    "titleDealers": "Autohändler",
+    "titleParts": "Ersatzteilläden",
+    "titleTires": "Reifenwerkstätten",
+    "titleInspection": "Prüfstellen",
+    "titleSchools": "Fahrschulen",
+    "titleTaxi": "Taxifahrerausbildung",
+    "lead": "Name und Adresse von der Karte. Ein Preis steht nur da, wenn der Betrieb ihn selbst veröffentlicht hat.",
+    "sourceNote": "Name und Adresse stammen von OpenStreetMap. Fehlt ein Preis, bleibt der Betrieb gelistet.",
+    "countryLabel": "Land",
+    "cityLabel": "Ort",
+    "countryAll": "Land wählen",
+    "cityAll": "Ort wählen",
+    "cityUnknown": "Ort fehlt",
+    "filter": "Zeigen",
+    "chooseCountry": "Wähle ein Land und einen Ort.",
+    "chooseCity": "Wähle einen Ort, um die dort kartierten Betriebe zu sehen.",
+    "empty": "Kein kartierter Betrieb in diesem Ort.",
+    "addressMissing": "Die Adresse ist auf der Karte nicht veröffentlicht.",
+    "count": "{count} Betriebe",
+    "pageLabel": "Seite {page}",
+    "next": "Weiter",
     "previous": "Zurück"
   }
 }

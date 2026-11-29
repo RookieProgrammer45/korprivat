@@ -4565,6 +4565,33 @@
     "count": "{count} garages",
     "pageLabel": "Page {page}",
     "next": "Suivant",
+    "previous": "Précédent",
+    "countryAll": "Choisir un pays",
+    "chooseCountry": "Choisis un pays et une ville."
+  },
+  "mappedDirectory": {
+    "title": "Établissements cartographiés",
+    "titleDealers": "Concessionnaires",
+    "titleParts": "Magasins de pièces",
+    "titleTires": "Centres de pneus",
+    "titleInspection": "Centres de contrôle",
+    "titleSchools": "Auto-écoles",
+    "titleTaxi": "Formation de chauffeur de taxi",
+    "lead": "Nom et adresse issus de la carte. Un prix n'apparaît que si l'établissement l'a publié.",
+    "sourceNote": "Le nom et l'adresse viennent d'OpenStreetMap. Sans prix, l'établissement reste listé.",
+    "countryLabel": "Pays",
+    "cityLabel": "Ville",
+    "countryAll": "Choisir un pays",
+    "cityAll": "Choisir une ville",
+    "cityUnknown": "Ville manquante",
+    "filter": "Afficher",
+    "chooseCountry": "Choisis un pays et une ville.",
+    "chooseCity": "Choisis une ville pour voir les établissements qui y sont cartographiés.",
+    "empty": "Aucun établissement cartographié dans cette ville.",
+    "addressMissing": "L'adresse n'est pas publiée sur la carte.",
+    "count": "{count} établissements",
+    "pageLabel": "Page {page}",
+    "next": "Suivant",
     "previous": "Précédent"
   }
 }

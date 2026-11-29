@@ -4565,6 +4565,33 @@
     "count": "{count} warsztatów",
     "pageLabel": "Strona {page}",
     "next": "Dalej",
+    "previous": "Wstecz",
+    "countryAll": "Wybierz kraj",
+    "chooseCountry": "Wybierz kraj i miasto."
+  },
+  "mappedDirectory": {
+    "title": "Firmy na mapie",
+    "titleDealers": "Dealerzy samochodów",
+    "titleParts": "Sklepy z częściami",
+    "titleTires": "Warsztaty opon",
+    "titleInspection": "Stacje kontroli",
+    "titleSchools": "Szkoły jazdy",
+    "titleTaxi": "Szkolenie taksówkarzy",
+    "lead": "Nazwa i adres z mapy. Cena pojawia się tylko wtedy, gdy firma sama ją opublikowała.",
+    "sourceNote": "Nazwa i adres pochodzą z OpenStreetMap. Brak ceny nie usuwa firmy z listy.",
+    "countryLabel": "Kraj",
+    "cityLabel": "Miasto",
+    "countryAll": "Wybierz kraj",
+    "cityAll": "Wybierz miasto",
+    "cityUnknown": "Brak miasta",
+    "filter": "Pokaż",
+    "chooseCountry": "Wybierz kraj i miasto.",
+    "chooseCity": "Wybierz miasto, aby zobaczyć firmy naniesione na mapę.",
+    "empty": "Brak firmy na mapie w tym mieście.",
+    "addressMissing": "Adres nie jest opublikowany na mapie.",
+    "count": "{count} firm",
+    "pageLabel": "Strona {page}",
+    "next": "Dalej",
     "previous": "Wstecz"
   }
 }

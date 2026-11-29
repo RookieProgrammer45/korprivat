@@ -4565,6 +4565,33 @@
     "count": "{count} talleres",
     "pageLabel": "Página {page}",
     "next": "Siguiente",
+    "previous": "Anterior",
+    "countryAll": "Elige un país",
+    "chooseCountry": "Elige un país y una ciudad."
+  },
+  "mappedDirectory": {
+    "title": "Negocios en el mapa",
+    "titleDealers": "Concesionarios",
+    "titleParts": "Tiendas de recambios",
+    "titleTires": "Talleres de neumáticos",
+    "titleInspection": "Estaciones de inspección",
+    "titleSchools": "Autoescuelas",
+    "titleTaxi": "Formación de taxista",
+    "lead": "Nombre y dirección del mapa. El precio aparece solo cuando el negocio lo ha publicado.",
+    "sourceNote": "El nombre y la dirección vienen de OpenStreetMap. Si no hay precio, el negocio sigue en la lista.",
+    "countryLabel": "País",
+    "cityLabel": "Ciudad",
+    "countryAll": "Elige un país",
+    "cityAll": "Elige una ciudad",
+    "cityUnknown": "Falta la ciudad",
+    "filter": "Ver",
+    "chooseCountry": "Elige un país y una ciudad.",
+    "chooseCity": "Elige una ciudad para ver los negocios mapeados allí.",
+    "empty": "Ningún negocio mapeado en esa ciudad.",
+    "addressMissing": "La dirección no está publicada en el mapa.",
+    "count": "{count} negocios",
+    "pageLabel": "Página {page}",
+    "next": "Siguiente",
     "previous": "Anterior"
   }
 }

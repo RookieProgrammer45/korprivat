@@ -78,13 +78,16 @@ export type WorkshopFilters = {
 export function workshopFiltersFromSearch(
   input: { country?: string; city?: string; page?: string },
   countries: readonly string[],
+  options?: { fallback?: 'listed' | 'none' },
 ): WorkshopFilters {
   const requested = input.country?.trim().toUpperCase() ?? '';
   const country = countries.includes(requested)
     ? requested
-    : countries.includes('SE')
-      ? 'SE'
-      : (countries[0] ?? null);
+    : options?.fallback === 'none'
+      ? null
+      : countries.includes('SE')
+        ? 'SE'
+        : (countries[0] ?? null);
   const city = input.city?.trim().replace(/\s+/g, ' ') ?? '';
   const page = Number(input.page);
   return {

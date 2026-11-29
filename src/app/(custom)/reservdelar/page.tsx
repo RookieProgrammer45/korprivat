@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
+import { MappedBusinesses } from '@/components/custom/mapped-businesses';
 import { PartsCatalogue } from '@/components/custom/parts-catalogue';
 import { absoluteUrl, publicAlternatesFor } from '@/lib/seo/alternates';
 import { localePath } from '@/lib/seo/locale-path';
@@ -39,16 +40,21 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function PartsPage({ searchParams }: Props) {
-  const { q, kind, place, lat, lng, buyer, country } = await searchParams;
+  const params = await searchParams;
   return (
-    <PartsCatalogue
-      q={q}
-      kind={kind}
-      place={place}
-      lat={lat}
-      lng={lng}
-      buyer={buyer}
-      country={country}
-    />
+    <>
+      <PartsCatalogue
+        q={params.q}
+        kind={params.kind}
+        place={params.place}
+        lat={params.lat}
+        lng={params.lng}
+        buyer={params.buyer}
+        country={params.country}
+      />
+      <div className="container-page">
+        <MappedBusinesses folder="parts-shops" path="/reservdelar" searchParams={params} />
+      </div>
+    </>
   );
 }

@@ -4565,6 +4565,33 @@
     "count": "{count} værksteder",
     "pageLabel": "Side {page}",
     "next": "Næste",
+    "previous": "Forrige",
+    "countryAll": "Vælg et land",
+    "chooseCountry": "Vælg et land og en by."
+  },
+  "mappedDirectory": {
+    "title": "Kortlagte virksomheder",
+    "titleDealers": "Bilforhandlere",
+    "titleParts": "Reservedele",
+    "titleTires": "Dækværksteder",
+    "titleInspection": "Synssteder",
+    "titleSchools": "Køreskoler",
+    "titleTaxi": "Taxichaufføruddannelse",
+    "lead": "Navn og adresse fra kortet. En pris vises kun, når virksomheden selv har offentliggjort den.",
+    "sourceNote": "Navn og adresse kommer fra OpenStreetMap. Virksomheden bliver stående, når prisen mangler.",
+    "countryLabel": "Land",
+    "cityLabel": "By",
+    "countryAll": "Vælg et land",
+    "cityAll": "Vælg en by",
+    "cityUnknown": "By mangler",
+    "filter": "Vis",
+    "chooseCountry": "Vælg et land og en by.",
+    "chooseCity": "Vælg en by for at se de virksomheder, der er kortlagt der.",
+    "empty": "Ingen kortlagt virksomhed i den by.",
+    "addressMissing": "Adressen er ikke offentliggjort på kortet.",
+    "count": "{count} virksomheder",
+    "pageLabel": "Side {page}",
+    "next": "Næste",
     "previous": "Forrige"
   }
 }

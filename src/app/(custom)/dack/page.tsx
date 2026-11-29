@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
+import { MappedBusinesses } from '@/components/custom/mapped-businesses';
 import { TireCatalogue } from '@/components/custom/tire-catalogue';
 import { orderCatalogue } from '@/lib/discovery/catalogue-rank-store';
 import { listTires, tireCountries, tireFiltersFromSearch } from '@/lib/discovery/tires';
@@ -42,5 +43,12 @@ export default async function TirePage({ searchParams }: Props) {
     country: row.country,
     checkedAt: null,
   }));
-  return <TireCatalogue filters={filters} rows={rows} countries={tireCountries()} />;
+  return (
+    <>
+      <TireCatalogue filters={filters} rows={rows} countries={tireCountries()} />
+      <div className="container-page">
+        <MappedBusinesses folder="tire-shops" path="/dack" searchParams={params} />
+      </div>
+    </>
+  );
 }

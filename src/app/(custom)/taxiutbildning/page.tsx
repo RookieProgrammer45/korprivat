@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
+import { MappedBusinesses } from '@/components/custom/mapped-businesses';
 import { TaxiCatalogue } from '@/components/custom/taxi-catalogue';
 import { orderCatalogue } from '@/lib/discovery/catalogue-rank-store';
 import {
@@ -46,5 +47,12 @@ export default async function TaxiTrainingPage({ searchParams }: Props) {
     country: row.country,
     checkedAt: null,
   }));
-  return <TaxiCatalogue filters={filters} rows={rows} countries={taxiCountries()} />;
+  return (
+    <>
+      <TaxiCatalogue filters={filters} rows={rows} countries={taxiCountries()} />
+      <div className="container-page">
+        <MappedBusinesses folder="taxi-schools" path="/taxiutbildning" searchParams={params} />
+      </div>
+    </>
+  );
 }

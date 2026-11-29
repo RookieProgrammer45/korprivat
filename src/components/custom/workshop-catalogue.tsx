@@ -18,6 +18,10 @@ export async function WorkshopCatalogue({
   rows,
   total,
   pages,
+  path = '/verkstad',
+  embedded = false,
+  title,
+  preserve,
 }: {
   filters: WorkshopFilters;
   countries: readonly string[];
@@ -26,45 +30,79 @@ export async function WorkshopCatalogue({
   rows: readonly Workshop[];
   total: number;
   pages: number;
+  path?: string;
+  embedded?: boolean;
+  title?: string;
+  preserve?: Record<string, string | undefined>;
 }) {
-  const t = await getTranslations('workshopPage');
+  const t = await getTranslations(embedded ? 'mappedDirectory' : 'workshopPage');
   const locale = await getLocale();
   const regions = new Intl.DisplayNames([intlLocale(locale)], { type: 'region' });
   const chosen = filters.city !== null;
   const page = Math.min(filters.page, pages);
+  const countryKey = embedded ? 'mapCountry' : 'country';
+  const cityKey = embedded ? 'mapCity' : 'city';
+  const pageKey = embedded ? 'mapPage' : 'page';
 
-  function hrefFor(next: { city?: string | null; page?: number }): string {
+  function hrefFor(next: { country?: string | null; city?: string | null; page?: number }): string {
     const search = new URLSearchParams();
-    if (filters.country) search.set('country', filters.country);
+    if (preserve) {
+      for (const [key, value] of Object.entries(preserve)) {
+        if (value && key !== countryKey && key !== cityKey && key !== pageKey) search.set(key, value);
+      }
+    }
+    const country = next.country === undefined ? filters.country : next.country;
+    if (country) search.set(countryKey, country);
     const city = next.city === undefined ? filters.city : next.city;
-    if (city) search.set('city', city);
+    if (city) search.set(cityKey, city);
     const pageNumber = next.page ?? 1;
-    if (pageNumber > 1) search.set('page', String(pageNumber));
+    if (pageNumber > 1) search.set(pageKey, String(pageNumber));
     const query = search.toString();
-    return localePath(locale, query ? `/verkstad?${query}` : '/verkstad');
+    return localePath(locale, query ? `${path}?${query}` : path);
   }
 
+  const Heading = embedded ? 'h2' : 'h1';
   return (
-    <section className="border-t border-border" data-workshop-catalogue="">
-      <div className="container-page grid min-w-0 gap-6 py-10 lg:py-14">
+    <section className="border-t border-border" data-workshop-catalogue={embedded ? 'mapped' : ''}>
+      <div
+        className={
+          embedded
+            ? 'grid min-w-0 gap-6 py-10 lg:py-14'
+            : 'container-page grid min-w-0 gap-6 py-10 lg:py-14'
+        }
+      >
         <div className="grid min-w-0 max-w-3xl gap-3">
-          <h1 className="font-display text-h1 font-normal leading-tight tracking-tight text-foreground">
-            {t('title')}
-          </h1>
+          <Heading
+            className={
+              embedded
+                ? 'font-display text-h2 font-normal leading-tight tracking-tight text-foreground'
+                : 'font-display text-h1 font-normal leading-tight tracking-tight text-foreground'
+            }
+          >
+            {title ?? t('title')}
+          </Heading>
           <p className="text-body text-muted-foreground">{t('lead')}</p>
           <p className="text-small text-muted-foreground">{t('sourceNote')}</p>
         </div>
         <form
-          action={localePath(locale, '/verkstad')}
+          action={localePath(locale, path)}
           className="grid min-w-0 gap-3 rounded-[1.25rem] border border-border bg-card p-4 sm:grid-cols-[minmax(12rem,16rem)_minmax(12rem,20rem)_auto] sm:items-end"
         >
+          {preserve
+            ? Object.entries(preserve).map(([key, value]) =>
+                value && key !== countryKey && key !== cityKey && key !== pageKey ? (
+                  <input key={key} type="hidden" name={key} value={value} />
+                ) : null,
+              )
+            : null}
           <label className="grid min-w-0 gap-2 text-small text-muted-foreground">
             {t('countryLabel')}
             <select
-              name="country"
+              name={countryKey}
               defaultValue={filters.country ?? ''}
               className="min-h-11 rounded-full border border-border bg-card px-4 text-sm text-foreground"
             >
+              {embedded ? <option value="">{t('countryAll')}</option> : null}
               {countries.map((country) => (
                 <option key={country} value={country}>
                   {regions.of(country) ?? country}
@@ -75,7 +113,7 @@ export async function WorkshopCatalogue({
           <label className="grid min-w-0 gap-2 text-small text-muted-foreground">
             {t('cityLabel')}
             <select
-              name="city"
+              name={cityKey}
               defaultValue={filters.city ?? ''}
               className="min-h-11 rounded-full border border-border bg-card px-4 text-sm text-foreground"
             >
@@ -100,7 +138,9 @@ export async function WorkshopCatalogue({
             {t('filter')}
           </button>
         </form>
-        {!chosen ? (
+        {embedded && !filters.country ? (
+          <p className="text-small text-muted-foreground">{t('chooseCountry')}</p>
+        ) : !chosen ? (
           <p className="text-small text-muted-foreground">{t('chooseCity')}</p>
         ) : total === 0 ? (
           <p className="text-small text-muted-foreground">{t('empty')}</p>

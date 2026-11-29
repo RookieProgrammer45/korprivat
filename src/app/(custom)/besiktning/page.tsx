@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { InspectionCatalogue } from '@/components/custom/inspection-catalogue';
+import { MappedBusinesses } from '@/components/custom/mapped-businesses';
 import { orderCatalogue } from '@/lib/discovery/catalogue-rank-store';
 import {
   inspectionCountries,
@@ -46,5 +47,12 @@ export default async function InspectionPage({ searchParams }: Props) {
     country: row.country,
     checkedAt: null,
   }));
-  return <InspectionCatalogue filters={filters} rows={rows} countries={inspectionCountries()} />;
+  return (
+    <>
+      <InspectionCatalogue filters={filters} rows={rows} countries={inspectionCountries()} />
+      <div className="container-page">
+        <MappedBusinesses folder="inspection-stations" path="/besiktning" searchParams={params} />
+      </div>
+    </>
+  );
 }

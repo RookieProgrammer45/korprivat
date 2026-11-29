@@ -4565,6 +4565,33 @@
     "count": "{count} workshops",
     "pageLabel": "Page {page}",
     "next": "Next",
+    "previous": "Previous",
+    "countryAll": "Choose a country",
+    "chooseCountry": "Choose a country and a city."
+  },
+  "mappedDirectory": {
+    "title": "Mapped businesses",
+    "titleDealers": "Car dealers",
+    "titleParts": "Parts shops",
+    "titleTires": "Tire shops",
+    "titleInspection": "Inspection stations",
+    "titleSchools": "Driving schools",
+    "titleTaxi": "Taxi-driver training",
+    "lead": "Name and address from the map. A price is shown only when the business published it.",
+    "sourceNote": "The name and address come from OpenStreetMap. A business stays listed when it has no price.",
+    "countryLabel": "Country",
+    "cityLabel": "City",
+    "countryAll": "Choose a country",
+    "cityAll": "Choose a city",
+    "cityUnknown": "City missing",
+    "filter": "Show",
+    "chooseCountry": "Choose a country and a city.",
+    "chooseCity": "Choose a city to see the businesses mapped there.",
+    "empty": "No mapped business in that city.",
+    "addressMissing": "Address not published on the map.",
+    "count": "{count} businesses",
+    "pageLabel": "Page {page}",
+    "next": "Next",
     "previous": "Previous"
   }
 }

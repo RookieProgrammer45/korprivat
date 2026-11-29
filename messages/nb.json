@@ -4565,6 +4565,33 @@
     "count": "{count} verksteder",
     "pageLabel": "Side {page}",
     "next": "Neste",
+    "previous": "Forrige",
+    "countryAll": "Velg et land",
+    "chooseCountry": "Velg et land og et sted."
+  },
+  "mappedDirectory": {
+    "title": "Kartlagte virksomheter",
+    "titleDealers": "Bilforhandlere",
+    "titleParts": "Delebutikker",
+    "titleTires": "Dekkverksteder",
+    "titleInspection": "Kontrollstasjoner",
+    "titleSchools": "Trafikkskoler",
+    "titleTaxi": "Drosjesjåføropplæring",
+    "lead": "Navn og adresse fra kartet. En pris vises bare når virksomheten selv har publisert den.",
+    "sourceNote": "Navn og adresse kommer fra OpenStreetMap. Virksomheten blir stående når prisen mangler.",
+    "countryLabel": "Land",
+    "cityLabel": "Sted",
+    "countryAll": "Velg et land",
+    "cityAll": "Velg et sted",
+    "cityUnknown": "Sted mangler",
+    "filter": "Vis",
+    "chooseCountry": "Velg et land og et sted.",
+    "chooseCity": "Velg et sted for å se virksomhetene som er kartlagt der.",
+    "empty": "Ingen kartlagt virksomhet i det stedet.",
+    "addressMissing": "Adressen er ikke publisert på kartet.",
+    "count": "{count} virksomheter",
+    "pageLabel": "Side {page}",
+    "next": "Neste",
     "previous": "Forrige"
   }
 }

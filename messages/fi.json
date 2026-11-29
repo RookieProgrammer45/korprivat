@@ -4565,6 +4565,33 @@
     "count": "{count} korjaamoa",
     "pageLabel": "Sivu {page}",
     "next": "Seuraava",
+    "previous": "Edellinen",
+    "countryAll": "Valitse maa",
+    "chooseCountry": "Valitse maa ja kaupunki."
+  },
+  "mappedDirectory": {
+    "title": "Kartoitetut yritykset",
+    "titleDealers": "Autoliikkeet",
+    "titleParts": "Varaosaliikkeet",
+    "titleTires": "Rengasliikkeet",
+    "titleInspection": "Katsastusasemat",
+    "titleSchools": "Autokoulut",
+    "titleTaxi": "Taksinkuljettajakoulutus",
+    "lead": "Nimi ja osoite kartasta. Hinta näytetään vain, kun yritys on itse julkaissut sen.",
+    "sourceNote": "Nimi ja osoite tulevat OpenStreetMapista. Yritys jää listalle, vaikka hintaa ei ole.",
+    "countryLabel": "Maa",
+    "cityLabel": "Kaupunki",
+    "countryAll": "Valitse maa",
+    "cityAll": "Valitse kaupunki",
+    "cityUnknown": "Kaupunki puuttuu",
+    "filter": "Näytä",
+    "chooseCountry": "Valitse maa ja kaupunki.",
+    "chooseCity": "Valitse kaupunki nähdäksesi siellä kartoitetut yritykset.",
+    "empty": "Ei kartoitettua yritystä tuossa kaupungissa.",
+    "addressMissing": "Osoitetta ei ole julkaistu kartalla.",
+    "count": "{count} yritystä",
+    "pageLabel": "Sivu {page}",
+    "next": "Seuraava",
     "previous": "Edellinen"
   }
 }

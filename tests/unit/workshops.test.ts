@@ -75,5 +75,12 @@ describe('workshops', () => {
       city: 'New York',
       page: 1,
     });
+    expect(
+      workshopFiltersFromSearch({ country: 'SE' }, ['FR', 'ZA'], { fallback: 'none' }),
+    ).toEqual({
+      country: null,
+      city: null,
+      page: 1,
+    });
   });
 });
