@@ -83,6 +83,8 @@ export const llmsConfig: LlmsConfig = {
       'Swedish guide to a published inspection price: from, fixed and statutory maximum, with the Opus car inspection and the UK MOT maximum read on 27 November 2026. DriveLinkUp does not book the inspection.',
     '/blog/jamfor-parkeringspris':
       'Swedish guide to comparing a published parking hour for a named place. Stockholm figures read on 27 November 2026. The sign at the place decides. DriveLinkUp does not reserve the spot.',
+    '/blog/korkort-b-lund':
+      'Swedish guide to category B in Lund: learner permit, traffic-school lessons, risk education, and the Trafikverket offices in Skåne that publish an address. No visit address is published for Lund. Foreign-licence readers and published school prices.',
     '/blog/korkort-b-steg-for-steg':
       'Swedish guide to category B for someone moving: learner permit, risk education, theory test, driving test, and how to compare published school prices.',
     '/om-oss':

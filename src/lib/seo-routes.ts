@@ -39,6 +39,12 @@ const EDITORIAL: SeoRoute[] = [
     changeFrequency: 'monthly',
     lastModified: '2026-11-27',
   },
+  {
+    path: '/blog/korkort-b-lund',
+    priority: 0.75,
+    changeFrequency: 'monthly',
+    lastModified: '2026-11-30',
+  },
   { path: '/southern-sweden', priority: 0.8, changeFrequency: 'weekly' },
   { path: '/western-northern-sweden', priority: 0.8, changeFrequency: 'weekly' },
   { path: '/handledare', priority: 0.8, changeFrequency: 'monthly' },
