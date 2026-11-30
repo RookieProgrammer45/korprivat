@@ -1,6 +1,6 @@
 {
   "meta": {
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-11-30",
     "note": "A row exists only when the city or the operator page stated a numeric hour price for a named place. The weekly re-read updates that amount. It does not invent a place.",
     "unreadable": []
   },
@@ -22,7 +22,7 @@
       "sourceUrl": "https://www.stockholmparkering.se/anlaggningar/204683/Norra-Djurgardsstaden",
       "priceKind": "fixed",
       "unit": "hour",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-11-30"
     },
     {
       "id": "se-stockholm-fafangan",
@@ -41,7 +41,7 @@
       "sourceUrl": "https://www.stockholmparkering.se/anlaggningar/200017/Fafangan",
       "priceKind": "fixed",
       "unit": "hour",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-11-30"
     },
     {
       "id": "se-stockholm-st-eriksplan",
@@ -60,7 +60,7 @@
       "sourceUrl": "https://www.stockholmparkering.se/hitta-oss-pa-kartan/104232/S-t-Eriksplan,-Phus",
       "priceKind": "fixed",
       "unit": "hour",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-11-30"
     },
     {
       "id": "se-stockholm-norra-bantorget",
@@ -79,7 +79,7 @@
       "sourceUrl": "https://www.stockholmparkering.se/anlaggningar/104511/Norra-Bantorget%2C-PHus",
       "priceKind": "fixed",
       "unit": "hour",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-11-30"
     },
     {
       "id": "se-goteborg-focus",
@@ -97,7 +97,7 @@
       "sourceUrl": "https://www.parkeringgoteborg.se/vara-anlaggningar/p-hus-focus/",
       "priceKind": "fixed",
       "unit": "hour",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-11-30"
     },
     {
       "id": "se-goteborg-liseberg-sodra",
@@ -115,7 +115,7 @@
       "sourceUrl": "https://www.parkeringgoteborg.se/vara-anlaggningar/p-hus-liseberg-sodra/",
       "priceKind": "fixed",
       "unit": "hour",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-11-30"
     },
     {
       "id": "se-goteborg-skanegatan",
@@ -133,7 +133,7 @@
       "sourceUrl": "https://www.parkeringgoteborg.se/vara-anlaggningar/p-hus-skanegatan/",
       "priceKind": "fixed",
       "unit": "hour",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-11-30"
     },
     {
       "id": "se-goteborg-tomtegatan",
@@ -151,7 +151,7 @@
       "sourceUrl": "https://www.parkeringgoteborg.se/vara-anlaggningar/p-hus-tomtegatan/",
       "priceKind": "fixed",
       "unit": "hour",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-11-30"
     },
     {
       "id": "se-malmo-taxa-a",
@@ -169,7 +169,7 @@
       "sourceUrl": "https://malmo.se/Bo-och-leva/Stadsmiljo-och-trafik/Parkering/Parkeringsavgifter.html",
       "priceKind": "fixed",
       "unit": "hour",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-11-30"
     },
     {
       "id": "se-malmo-taxa-b",
@@ -187,7 +187,7 @@
       "sourceUrl": "https://malmo.se/Bo-och-leva/Stadsmiljo-och-trafik/Parkering/Parkeringsavgifter.html",
       "priceKind": "fixed",
       "unit": "hour",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-11-30"
     },
     {
       "id": "se-malmo-taxa-c",
@@ -205,7 +205,7 @@
       "sourceUrl": "https://malmo.se/Bo-och-leva/Stadsmiljo-och-trafik/Parkering/Parkeringsavgifter.html",
       "priceKind": "fixed",
       "unit": "hour",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-11-30"
     },
     {
       "id": "se-malmo-taxa-d",
@@ -223,7 +223,7 @@
       "sourceUrl": "https://malmo.se/Bo-och-leva/Stadsmiljo-och-trafik/Parkering/Parkeringsavgifter.html",
       "priceKind": "fixed",
       "unit": "hour",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-11-30"
     },
     {
       "id": "se-malmo-taxa-e",
@@ -241,7 +241,7 @@
       "sourceUrl": "https://malmo.se/Bo-och-leva/Stadsmiljo-och-trafik/Parkering/Parkeringsavgifter.html",
       "priceKind": "fixed",
       "unit": "hour",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-11-30"
     },
     {
       "id": "se-malmo-taxa-f",
@@ -259,7 +259,7 @@
       "sourceUrl": "https://malmo.se/Bo-och-leva/Stadsmiljo-och-trafik/Parkering/Parkeringsavgifter.html",
       "priceKind": "fixed",
       "unit": "hour",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-11-30"
     },
     {
       "id": "no-oslo-ring-1",
@@ -280,7 +280,7 @@
       "sourceUrl": "https://www.oslo.kommune.no/gate-transport-og-parkering/parkering/priser-og-betaling-for-parkering/",
       "priceKind": "fixed",
       "unit": "hour",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-11-30"
     },
     {
       "id": "no-oslo-utenfor-ring-1",
@@ -300,7 +300,7 @@
       "sourceUrl": "https://www.oslo.kommune.no/gate-transport-og-parkering/parkering/priser-og-betaling-for-parkering/",
       "priceKind": "fixed",
       "unit": "hour",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-11-30"
     },
     {
       "id": "no-oslo-mellom-ringene",
@@ -320,7 +320,7 @@
       "sourceUrl": "https://www.oslo.kommune.no/gate-transport-og-parkering/parkering/priser-og-betaling-for-parkering/",
       "priceKind": "fixed",
       "unit": "hour",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-11-30"
     },
     {
       "id": "no-oslo-ytre-by",
@@ -340,7 +340,7 @@
       "sourceUrl": "https://www.oslo.kommune.no/gate-transport-og-parkering/parkering/priser-og-betaling-for-parkering/",
       "priceKind": "fixed",
       "unit": "hour",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-11-30"
     },
     {
       "id": "no-oslo-utenfor-ring-3",
@@ -359,7 +359,7 @@
       "sourceUrl": "https://www.oslo.kommune.no/gate-transport-og-parkering/parkering/priser-og-betaling-for-parkering/",
       "priceKind": "fixed",
       "unit": "hour",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-11-30"
     },
     {
       "id": "fi-helsinki-zone-1",
@@ -377,7 +377,7 @@
       "sourceUrl": "https://www.hel.fi/fi/kaupunkiymparisto-ja-liikenne/pysakointi/pysakointipaikat-hinnat-ja-maksutavat",
       "priceKind": "fixed",
       "unit": "hour",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-11-30"
     },
     {
       "id": "fi-helsinki-zone-2",
@@ -395,7 +395,7 @@
       "sourceUrl": "https://www.hel.fi/fi/kaupunkiymparisto-ja-liikenne/pysakointi/pysakointipaikat-hinnat-ja-maksutavat",
       "priceKind": "fixed",
       "unit": "hour",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-11-30"
     },
     {
       "id": "dk-kobenhavn-rod",
@@ -414,7 +414,7 @@
       "sourceUrl": "https://www.kk.dk/borger/parkering-trafik-og-veje/parkering/priser-og-parkeringszoner",
       "priceKind": "fixed",
       "unit": "hour",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-11-30"
     },
     {
       "id": "dk-kobenhavn-gron",
@@ -433,7 +433,7 @@
       "sourceUrl": "https://www.kk.dk/borger/parkering-trafik-og-veje/parkering/priser-og-parkeringszoner",
       "priceKind": "fixed",
       "unit": "hour",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-11-30"
     },
     {
       "id": "dk-kobenhavn-bla",
@@ -452,7 +452,7 @@
       "sourceUrl": "https://www.kk.dk/borger/parkering-trafik-og-veje/parkering/priser-og-parkeringszoner",
       "priceKind": "fixed",
       "unit": "hour",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-11-30"
     },
     {
       "id": "dk-kobenhavn-gul",
@@ -471,7 +471,7 @@
       "sourceUrl": "https://www.kk.dk/borger/parkering-trafik-og-veje/parkering/priser-og-parkeringszoner",
       "priceKind": "fixed",
       "unit": "hour",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-11-30"
     }
   ]
 }
