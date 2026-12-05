@@ -1,4 +1,5 @@
 import { getLocale, getTranslations } from 'next-intl/server';
+import type { ReactNode } from 'react';
 import { SCHOOL_LISTING_GRID_CLASS } from '@/components/custom/school-listing-grid';
 import { LocaleLink as Link } from '@/components/locale-link';
 import {
@@ -22,6 +23,10 @@ export async function WorkshopCatalogue({
   embedded = false,
   title,
   preserve,
+  regionLinks,
+  hideForm = false,
+  pageQueryOnly = false,
+  listOnly = false,
 }: {
   filters: WorkshopFilters;
   countries: readonly string[];
@@ -34,6 +39,10 @@ export async function WorkshopCatalogue({
   embedded?: boolean;
   title?: string;
   preserve?: Record<string, string | undefined>;
+  regionLinks?: ReactNode;
+  hideForm?: boolean;
+  pageQueryOnly?: boolean;
+  listOnly?: boolean;
 }) {
   const t = await getTranslations(embedded ? 'mappedDirectory' : 'workshopPage');
   const locale = await getLocale();
@@ -46,9 +55,16 @@ export async function WorkshopCatalogue({
 
   function hrefFor(next: { country?: string | null; city?: string | null; page?: number }): string {
     const search = new URLSearchParams();
+    if (pageQueryOnly) {
+      const pageNumber = next.page ?? 1;
+      if (pageNumber > 1) search.set(pageKey, String(pageNumber));
+      const query = search.toString();
+      return localePath(locale, query ? `${path}?${query}` : path);
+    }
     if (preserve) {
       for (const [key, value] of Object.entries(preserve)) {
-        if (value && key !== countryKey && key !== cityKey && key !== pageKey) search.set(key, value);
+        if (value && key !== countryKey && key !== cityKey && key !== pageKey)
+          search.set(key, value);
       }
     }
     const country = next.country === undefined ? filters.country : next.country;
@@ -62,6 +78,46 @@ export async function WorkshopCatalogue({
   }
 
   const Heading = embedded ? 'h2' : 'h1';
+  const results =
+    total === 0 ? (
+      <p className="text-small text-muted-foreground">{t('empty')}</p>
+    ) : (
+      <div className="grid min-w-0 gap-4">
+        <p className="text-small text-muted-foreground">{t('count', { count: total })}</p>
+        <ul className={SCHOOL_LISTING_GRID_CLASS}>
+          {rows.map((row) => (
+            <li key={row.id} className="h-full min-w-0">
+              <WorkshopCard row={row} />
+            </li>
+          ))}
+        </ul>
+        {pages > 1 ? (
+          <nav
+            className="flex min-w-0 flex-wrap items-center gap-2"
+            aria-label={t('pageLabel', { page })}
+          >
+            {page > 1 ? (
+              <Link
+                href={hrefFor({ page: page - 1 })}
+                className="inline-flex min-h-11 items-center rounded-full border border-border bg-card px-4 text-sm text-foreground"
+              >
+                {t('previous')}
+              </Link>
+            ) : null}
+            <p className="text-small text-muted-foreground">{t('pageLabel', { page })}</p>
+            {page < pages ? (
+              <Link
+                href={hrefFor({ page: page + 1 })}
+                className="inline-flex min-h-11 items-center rounded-full border border-border bg-card px-4 text-sm text-foreground"
+              >
+                {t('next')}
+              </Link>
+            ) : null}
+          </nav>
+        ) : null}
+      </div>
+    );
+  if (listOnly) return results;
   return (
     <section className="border-t border-border" data-workshop-catalogue={embedded ? 'mapped' : ''}>
       <div
@@ -84,101 +140,70 @@ export async function WorkshopCatalogue({
           <p className="text-body text-muted-foreground">{t('lead')}</p>
           <p className="text-small text-muted-foreground">{t('sourceNote')}</p>
         </div>
-        <form
-          action={localePath(locale, path)}
-          className="grid min-w-0 gap-3 rounded-[1.25rem] border border-border bg-card p-4 sm:grid-cols-[minmax(12rem,16rem)_minmax(12rem,20rem)_auto] sm:items-end"
-        >
-          {preserve
-            ? Object.entries(preserve).map(([key, value]) =>
-                value && key !== countryKey && key !== cityKey && key !== pageKey ? (
-                  <input key={key} type="hidden" name={key} value={value} />
-                ) : null,
-              )
-            : null}
-          <label className="grid min-w-0 gap-2 text-small text-muted-foreground">
-            {t('countryLabel')}
-            <select
-              name={countryKey}
-              defaultValue={filters.country ?? ''}
-              className="min-h-11 rounded-full border border-border bg-card px-4 text-sm text-foreground"
-            >
-              {embedded ? <option value="">{t('countryAll')}</option> : null}
-              {countries.map((country) => (
-                <option key={country} value={country}>
-                  {regions.of(country) ?? country}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="grid min-w-0 gap-2 text-small text-muted-foreground">
-            {t('cityLabel')}
-            <select
-              name={cityKey}
-              defaultValue={filters.city ?? ''}
-              className="min-h-11 rounded-full border border-border bg-card px-4 text-sm text-foreground"
-            >
-              <option value="">{t('cityAll')}</option>
-              {unknown ? <option value={WORKSHOP_CITY_UNKNOWN}>{t('cityUnknown')}</option> : null}
-              {filters.city &&
-              filters.city !== WORKSHOP_CITY_UNKNOWN &&
-              !cities.some((city) => city === filters.city) ? (
-                <option value={filters.city}>{filters.city}</option>
-              ) : null}
-              {cities.map((city) => (
-                <option key={city} value={city}>
-                  {city}
-                </option>
-              ))}
-            </select>
-          </label>
-          <button
-            type="submit"
-            className="inline-flex min-h-11 items-center justify-center rounded-full border border-foreground bg-foreground px-4 text-sm text-background"
+        {hideForm ? null : (
+          <form
+            action={localePath(locale, path)}
+            className="grid min-w-0 gap-3 rounded-[1.25rem] border border-border bg-card p-4 sm:grid-cols-[minmax(12rem,16rem)_minmax(12rem,20rem)_auto] sm:items-end"
           >
-            {t('filter')}
-          </button>
-        </form>
-        {embedded && !filters.country ? (
+            {preserve
+              ? Object.entries(preserve).map(([key, value]) =>
+                  value && key !== countryKey && key !== cityKey && key !== pageKey ? (
+                    <input key={key} type="hidden" name={key} value={value} />
+                  ) : null,
+                )
+              : null}
+            <label className="grid min-w-0 gap-2 text-small text-muted-foreground">
+              {t('countryLabel')}
+              <select
+                name={countryKey}
+                defaultValue={filters.country ?? ''}
+                className="min-h-11 rounded-full border border-border bg-card px-4 text-sm text-foreground"
+              >
+                {embedded || regionLinks ? <option value="">{t('countryAll')}</option> : null}
+                {countries.map((country) => (
+                  <option key={country} value={country}>
+                    {regions.of(country) ?? country}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="grid min-w-0 gap-2 text-small text-muted-foreground">
+              {t('cityLabel')}
+              <select
+                name={cityKey}
+                defaultValue={filters.city ?? ''}
+                className="min-h-11 rounded-full border border-border bg-card px-4 text-sm text-foreground"
+              >
+                <option value="">{t('cityAll')}</option>
+                {unknown ? <option value={WORKSHOP_CITY_UNKNOWN}>{t('cityUnknown')}</option> : null}
+                {filters.city &&
+                filters.city !== WORKSHOP_CITY_UNKNOWN &&
+                !cities.some((city) => city === filters.city) ? (
+                  <option value={filters.city}>{filters.city}</option>
+                ) : null}
+                {cities.map((city) => (
+                  <option key={city} value={city}>
+                    {city}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <button
+              type="submit"
+              className="inline-flex min-h-11 items-center justify-center rounded-full border border-foreground bg-foreground px-4 text-sm text-background"
+            >
+              {t('filter')}
+            </button>
+          </form>
+        )}
+        {!filters.country && regionLinks ? (
+          regionLinks
+        ) : embedded && !filters.country ? (
           <p className="text-small text-muted-foreground">{t('chooseCountry')}</p>
         ) : !chosen ? (
           <p className="text-small text-muted-foreground">{t('chooseCity')}</p>
-        ) : total === 0 ? (
-          <p className="text-small text-muted-foreground">{t('empty')}</p>
         ) : (
-          <div className="grid min-w-0 gap-4">
-            <p className="text-small text-muted-foreground">{t('count', { count: total })}</p>
-            <ul className={SCHOOL_LISTING_GRID_CLASS}>
-              {rows.map((row) => (
-                <li key={row.id} className="h-full min-w-0">
-                  <WorkshopCard row={row} />
-                </li>
-              ))}
-            </ul>
-            {pages > 1 ? (
-              <nav
-                className="flex min-w-0 flex-wrap items-center gap-2"
-                aria-label={t('pageLabel', { page })}
-              >
-                {page > 1 ? (
-                  <Link
-                    href={hrefFor({ page: page - 1 })}
-                    className="inline-flex min-h-11 items-center rounded-full border border-border bg-card px-4 text-sm text-foreground"
-                  >
-                    {t('previous')}
-                  </Link>
-                ) : null}
-                <p className="text-small text-muted-foreground">{t('pageLabel', { page })}</p>
-                {page < pages ? (
-                  <Link
-                    href={hrefFor({ page: page + 1 })}
-                    className="inline-flex min-h-11 items-center rounded-full border border-border bg-card px-4 text-sm text-foreground"
-                  >
-                    {t('next')}
-                  </Link>
-                ) : null}
-              </nav>
-            ) : null}
-          </div>
+          results
         )}
       </div>
     </section>

@@ -130,11 +130,18 @@ export function sitemapPathsFor(path: string): string[] {
   const { pathname } = parseLocalePrefix(path);
   if (isSchoolProfilePath(pathname) || isSwedishOnlySeoPath(pathname)) return [pathname];
   const hub = /^\/locations\/([a-z]{2})(?:\/|$)/.exec(pathname);
-  if (hub) {
-    // Location hubs: Swedish, English and the market's own language only.
-    // Emitting all 11 locales per city produced ~8,700 near-duplicate URLs.
-    const wanted = new Set<string>([defaultLocale, 'en', COUNTRY_LOCALE[hub[1] ?? ''] ?? 'en']);
-    return locales.filter((l) => wanted.has(l)).map((locale) => localePath(locale, pathname));
+  const mapped =
+    /^\/(?:verkstad|bilhandlare|reservdelar|dack|besiktning|trafikskolor)\/([a-z]{2})(?:\/|$)/.exec(
+      pathname,
+    );
+  const country = hub?.[1] ?? mapped?.[1];
+  if (country) {
+    // Swedish, English, and the market's own language. All 11 locales per city
+    // is the same near-duplicate set the location hubs already dropped.
+    const wanted = new Set<string>([defaultLocale, 'en', COUNTRY_LOCALE[country] ?? 'en']);
+    return locales
+      .filter((locale) => wanted.has(locale))
+      .map((locale) => localePath(locale, pathname));
   }
   return locales.map((locale) => localePath(locale, pathname));
 }

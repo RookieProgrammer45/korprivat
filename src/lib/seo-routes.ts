@@ -1,6 +1,7 @@
 // Programmatic SEO routes merged into /sitemap.xml. Prefer the Nordic
 // locations registry over one-off city files — add a row in nordic-locations.ts.
 import type { MetadataRoute } from 'next';
+import { mappedPlaceSitemapPaths } from '@/lib/discovery/mapped-place-index';
 import { catalogueWebsiteDown, listCatalogueSchools } from '@/lib/discovery/nordic-catalogue';
 import { publishedLessonCountForCities } from '@/lib/discovery/published-prices';
 import { indexableLocationPaths } from '@/lib/seo/catalogue-locations';
@@ -145,11 +146,18 @@ export async function seoRoutes(): Promise<SeoRoute[]> {
     instructorRoutes = [];
   }
 
+  const mappedPlaceRoutes: SeoRoute[] = mappedPlaceSitemapPaths().map((path) => ({
+    path,
+    priority: path.split('/').length > 3 ? 0.6 : 0.75,
+    changeFrequency: 'weekly' as const,
+  }));
+
   return [
     ...EDITORIAL,
     ...locationRoutes,
     ...lessonComparisonRoutes,
     ...catalogueRoutes,
     ...instructorRoutes,
+    ...mappedPlaceRoutes,
   ];
 }

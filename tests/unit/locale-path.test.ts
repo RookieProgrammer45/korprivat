@@ -154,6 +154,11 @@ describe('sitemapPathsFor', () => {
       '/en/locations/de/berlin',
       '/de/locations/de/berlin',
     ]);
+    expect(sitemapPathsFor('/dack/de/berlin')).toEqual([
+      '/dack/de/berlin',
+      '/en/dack/de/berlin',
+      '/de/dack/de/berlin',
+    ]);
 
     const school = sitemapPathsFor('/trafikskola/stockholm/fogels-trafikskola-abcd1234');
     expect(school).toEqual(['/trafikskola/stockholm/fogels-trafikskola-abcd1234']);

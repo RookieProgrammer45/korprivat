@@ -53,7 +53,8 @@
       "leasing": "Leasing",
       "parking": "Parking",
       "sellCar": "Sell a car",
-      "workshops": "Workshops"
+      "workshops": "Workshops",
+    "schoolPlaces": "Driving schools"
     },
     "language": {
       "sv": "Svenska",
@@ -4607,5 +4608,14 @@
     "pageLabel": "Page {page}",
     "next": "Next",
     "previous": "Previous"
+  },
+  "mappedPlace": {
+    "titleCity": "{catalogue} in {city}, {country}",
+    "titleCountry": "{catalogue} in {country}",
+    "descriptionHub": "Choose a country to compare {catalogue}.",
+    "descriptionCountry": "Mapped businesses in {country}. Choose a city. A price is shown only when the business published it.",
+    "descriptionCity": "{count} mapped businesses in {city}, {country}. The name and address come from the map.",
+    "countriesHeading": "Countries",
+    "citiesHeading": "Cities"
   }
 }

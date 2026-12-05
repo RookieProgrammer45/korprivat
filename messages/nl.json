@@ -53,7 +53,8 @@
       "leasing": "Private lease",
       "parking": "Parkeren",
       "sellCar": "Auto verkopen",
-      "workshops": "Werkplaatsen"
+      "workshops": "Werkplaatsen",
+    "schoolPlaces": "Rijscholen"
     },
     "language": {
       "sv": "Svenska",
@@ -4607,5 +4608,14 @@
     "pageLabel": "Pagina {page}",
     "next": "Volgende",
     "previous": "Vorige"
+  },
+  "mappedPlace": {
+    "titleCity": "{catalogue} in {city}, {country}",
+    "titleCountry": "{catalogue} in {country}",
+    "descriptionHub": "Kies een land om {catalogue} te vergelijken.",
+    "descriptionCountry": "In kaart gebrachte bedrijven in {country}. Kies een plaats. Een prijs staat er alleen als het bedrijf die zelf heeft gepubliceerd.",
+    "descriptionCity": "{count} in kaart gebrachte bedrijven in {city}, {country}. Naam en adres komen van de kaart.",
+    "countriesHeading": "Landen",
+    "citiesHeading": "Plaatsen"
   }
 }

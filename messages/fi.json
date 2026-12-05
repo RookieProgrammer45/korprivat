@@ -53,7 +53,8 @@
       "leasing": "Leasing",
       "parking": "Pysäköinti",
       "sellCar": "Myy auto",
-      "workshops": "Korjaamot"
+      "workshops": "Korjaamot",
+    "schoolPlaces": "Autokoulut"
     },
     "language": {
       "sv": "Svenska",
@@ -4607,5 +4608,14 @@
     "pageLabel": "Sivu {page}",
     "next": "Seuraava",
     "previous": "Edellinen"
+  },
+  "mappedPlace": {
+    "titleCity": "{catalogue}, {city}, {country}",
+    "titleCountry": "{catalogue}, {country}",
+    "descriptionHub": "Valitse maa ja vertaa: {catalogue}.",
+    "descriptionCountry": "Kartoitetut yritykset maassa {country}. Valitse kaupunki. Hinta näytetään vain, jos yritys on julkaissut sen.",
+    "descriptionCity": "{count} kartoitettua yritystä: {city}, {country}. Nimi ja osoite tulevat kartasta.",
+    "countriesHeading": "Maat",
+    "citiesHeading": "Kaupungit"
   }
 }

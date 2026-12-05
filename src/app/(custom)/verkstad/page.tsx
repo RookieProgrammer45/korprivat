@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
+import { permanentRedirect } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
+import { MappedCountryLinks } from '@/components/custom/mapped-place-page';
 import { WorkshopCatalogue } from '@/components/custom/workshop-catalogue';
 import { workshopCountries, workshopsInCountry } from '@/lib/discovery/workshop-store';
 import {
@@ -10,6 +12,7 @@ import {
 } from '@/lib/discovery/workshops';
 import { absoluteUrl, publicAlternatesFor } from '@/lib/seo/alternates';
 import { localePath } from '@/lib/seo/locale-path';
+import { citiesFromRows, mappedPlaceRedirect } from '@/lib/seo/mapped-places';
 import { siteName } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
@@ -40,7 +43,22 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function WorkshopPage({ searchParams }: Props) {
   const params = await searchParams;
   const countries = workshopCountries();
-  const filters = workshopFiltersFromSearch(params, countries);
+  const requested = params.country?.trim().toUpperCase() ?? '';
+  if (requested && countries.includes(requested)) {
+    const locale = await getLocale();
+    const target = mappedPlaceRedirect(
+      '/verkstad',
+      requested,
+      params.city,
+      citiesFromRows(workshopsInCountry(requested)),
+    );
+    if (target) {
+      const page = Number(params.page);
+      const suffix = Number.isInteger(page) && page > 1 ? `?page=${page}` : '';
+      permanentRedirect(localePath(locale, `${target}${suffix}`));
+    }
+  }
+  const filters = workshopFiltersFromSearch(params, countries, { fallback: 'none' });
   const inCountry = filters.country ? workshopsInCountry(filters.country) : [];
   const cities = workshopCities(inCountry);
   const matched = workshopsForCity(inCountry, filters.city);
@@ -55,6 +73,7 @@ export default async function WorkshopPage({ searchParams }: Props) {
       rows={page.rows}
       total={page.total}
       pages={page.pages}
+      regionLinks={<MappedCountryLinks catalogueId="workshops" />}
     />
   );
 }

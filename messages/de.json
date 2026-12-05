@@ -53,7 +53,8 @@
       "leasing": "Leasing",
       "parking": "Parken",
       "sellCar": "Auto verkaufen",
-      "workshops": "Werkstätten"
+      "workshops": "Werkstätten",
+    "schoolPlaces": "Fahrschulen"
     },
     "language": {
       "sv": "Svenska",
@@ -4607,5 +4608,14 @@
     "pageLabel": "Seite {page}",
     "next": "Weiter",
     "previous": "Zurück"
+  },
+  "mappedPlace": {
+    "titleCity": "{catalogue} in {city}, {country}",
+    "titleCountry": "{catalogue} in {country}",
+    "descriptionHub": "Wähle ein Land, um {catalogue} zu vergleichen.",
+    "descriptionCountry": "Erfasste Betriebe in {country}. Wähle einen Ort. Ein Preis steht nur da, wenn der Betrieb ihn selbst veröffentlicht hat.",
+    "descriptionCity": "{count} erfasste Betriebe in {city}, {country}. Name und Adresse stammen von der Karte.",
+    "countriesHeading": "Länder",
+    "citiesHeading": "Orte"
   }
 }

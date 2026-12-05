@@ -37,6 +37,7 @@ export interface NavItem {
     | 'nav.blog'
     | 'nav.profile'
     | 'nav.locations'
+    | 'nav.schoolPlaces'
     | 'nav.cityStockholm'
     | 'nav.cityGoteborg'
     | 'nav.cityMalmo'
@@ -197,6 +198,13 @@ export const navItems: NavItem[] = [
     label: 'Locations',
     labelKey: 'nav.locations',
     href: '/locations',
+    group: 'footer',
+    order: 4,
+  },
+  {
+    label: 'Driving schools',
+    labelKey: 'nav.schoolPlaces',
+    href: '/trafikskolor',
     group: 'footer',
     order: 4,
   },

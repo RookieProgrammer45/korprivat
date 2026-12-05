@@ -53,7 +53,8 @@
       "leasing": "Renting",
       "parking": "Aparcamiento",
       "sellCar": "Vender un coche",
-      "workshops": "Talleres"
+      "workshops": "Talleres",
+    "schoolPlaces": "Autoescuelas"
     },
     "language": {
       "sv": "Svenska",
@@ -4607,5 +4608,14 @@
     "pageLabel": "Página {page}",
     "next": "Siguiente",
     "previous": "Anterior"
+  },
+  "mappedPlace": {
+    "titleCity": "{catalogue} en {city}, {country}",
+    "titleCountry": "{catalogue} en {country}",
+    "descriptionHub": "Elige un país para comparar {catalogue}.",
+    "descriptionCountry": "Negocios mapeados en {country}. Elige una ciudad. El precio aparece solo si el negocio lo publicó.",
+    "descriptionCity": "{count} negocios mapeados en {city}, {country}. El nombre y la dirección vienen del mapa.",
+    "countriesHeading": "Países",
+    "citiesHeading": "Ciudades"
   }
 }

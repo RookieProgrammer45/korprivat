@@ -53,7 +53,8 @@
       "leasing": "Privatleasing",
       "parking": "Parkering",
       "sellCar": "Sälj bil",
-      "workshops": "Verkstäder"
+      "workshops": "Verkstäder",
+    "schoolPlaces": "Trafikskolor"
     },
     "language": {
       "sv": "Svenska",
@@ -4607,5 +4608,14 @@
     "pageLabel": "Sida {page}",
     "next": "Nästa",
     "previous": "Föregående"
+  },
+  "mappedPlace": {
+    "titleCity": "{catalogue} i {city}, {country}",
+    "titleCountry": "{catalogue} i {country}",
+    "descriptionHub": "Välj ett land för att jämföra {catalogue}.",
+    "descriptionCountry": "Kartlagda verksamheter i {country}. Välj en stad. Ett pris visas bara när verksamheten själv har publicerat det.",
+    "descriptionCity": "{count} kartlagda verksamheter i {city}, {country}. Namn och adress kommer från kartan.",
+    "countriesHeading": "Länder",
+    "citiesHeading": "Städer"
   }
 }

@@ -53,7 +53,8 @@
       "leasing": "Leasing",
       "parking": "Parkering",
       "sellCar": "Selg bil",
-      "workshops": "Verksteder"
+      "workshops": "Verksteder",
+    "schoolPlaces": "Trafikkskoler"
     },
     "language": {
       "sv": "Svenska",
@@ -4607,5 +4608,14 @@
     "pageLabel": "Side {page}",
     "next": "Neste",
     "previous": "Forrige"
+  },
+  "mappedPlace": {
+    "titleCity": "{catalogue} i {city}, {country}",
+    "titleCountry": "{catalogue} i {country}",
+    "descriptionHub": "Velg et land for å sammenligne {catalogue}.",
+    "descriptionCountry": "Kartlagte virksomheter i {country}. Velg et sted. En pris vises bare når virksomheten selv har publisert den.",
+    "descriptionCity": "{count} kartlagte virksomheter i {city}, {country}. Navn og adresse kommer fra kartet.",
+    "countriesHeading": "Land",
+    "citiesHeading": "Steder"
   }
 }

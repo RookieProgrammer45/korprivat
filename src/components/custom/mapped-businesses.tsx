@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server';
+import { MappedCountryLinks } from '@/components/custom/mapped-place-page';
 import { WorkshopCatalogue } from '@/components/custom/workshop-catalogue';
 import { mappedCountries, mappedInCountry } from '@/lib/discovery/mapped-directory-store';
 import {
@@ -7,6 +8,7 @@ import {
   workshopFiltersFromSearch,
   workshopsForCity,
 } from '@/lib/discovery/workshops';
+import { catalogueByFolder } from '@/lib/seo/mapped-places';
 
 const TITLES = {
   'car-dealers': 'titleDealers',
@@ -46,11 +48,17 @@ export async function MappedBusinesses({
   const cities = workshopCities(inCountry);
   const matched = workshopsForCity(inCountry, filters.city);
   const page = pageOfWorkshops(matched, filters.page);
+  const catalogue = catalogueByFolder(folder);
   return (
     <WorkshopCatalogue
       embedded
       path={path}
       title={t(TITLES[folder])}
+      regionLinks={
+        catalogue && !filters.country ? (
+          <MappedCountryLinks catalogueId={catalogue.id} />
+        ) : undefined
+      }
       preserve={params}
       filters={filters}
       countries={countries}
