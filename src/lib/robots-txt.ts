@@ -40,7 +40,7 @@ export function renderRobotsTxt(): string {
     ...disallowLines(),
     '',
     `Host: ${siteUrl}`,
-    `Sitemap: ${siteUrl}/sitemap.xml`,
+    `Sitemap: ${siteUrl}/sitemap-index.xml`,
     '',
   ].join('\n');
 }
