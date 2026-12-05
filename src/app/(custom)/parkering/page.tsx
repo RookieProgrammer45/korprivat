@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { permanentRedirect } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { ParkingCatalogue } from '@/components/custom/parking-catalogue';
 import { orderCatalogue } from '@/lib/discovery/catalogue-rank-store';
@@ -10,6 +11,7 @@ import {
 } from '@/lib/discovery/parking';
 import { absoluteUrl, publicAlternatesFor } from '@/lib/seo/alternates';
 import { localePath } from '@/lib/seo/locale-path';
+import { parkingSearchPath } from '@/lib/seo/parking-search-path';
 import { siteName } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
@@ -40,6 +42,9 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ParkingPage({ searchParams }: Props) {
   const params = await searchParams;
   const filters = parkingFiltersFromSearch(params);
+  if (filters.country) {
+    permanentRedirect(localePath(await getLocale(), parkingSearchPath(filters)));
+  }
   const rows = await orderCatalogue('parking', listParking(filters), (row) => ({
     id: row.id,
     currency: row.currency,

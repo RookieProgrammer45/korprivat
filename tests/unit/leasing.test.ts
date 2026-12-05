@@ -72,8 +72,6 @@ describe('published lease prices', () => {
       mileageScope: 'term',
     });
     expect(leasingSearchPath(leaseFiltersFromSearch({}))).toBe('/privatleasing');
-    expect(leasingSearchPath(leaseFiltersFromSearch({ country: 'NL' }))).toBe(
-      '/privatleasing?country=NL',
-    );
+    expect(leasingSearchPath(leaseFiltersFromSearch({ country: 'NL' }))).toBe('/privatleasing/nl');
   });
 });

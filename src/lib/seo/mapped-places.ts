@@ -1,7 +1,7 @@
 import { foldWorkshopPlace, WORKSHOP_CITY_UNKNOWN } from '@/lib/discovery/workshops';
 
-/** A city page needs this many mapped businesses before it is a search result. */
-export const MIN_INDEXED_PLACES = 3;
+/** Every mapped city with at least one named business is a search result. */
+export const MIN_INDEXED_PLACES = 1;
 
 export const MAPPED_CATALOGUES = [
   { id: 'workshops', folder: 'workshops', path: '/verkstad' },
@@ -22,7 +22,7 @@ export type MappedCity = {
 };
 
 const PLACE_PATH =
-  /^\/(?:verkstad|bilhandlare|reservdelar|dack|besiktning|trafikskolor)\/([a-z]{2})(?:\/|$)/;
+  /^\/(?:verkstad|bilhandlare|reservdelar|dack|besiktning|trafikskolor|parkering|privatleasing|taxiutbildning)\/([a-z]{2})(?:\/|$)/;
 
 export function catalogueById(id: MappedCatalogueId): MappedCatalogue {
   const catalogue = MAPPED_CATALOGUES.find((item) => item.id === id);

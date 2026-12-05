@@ -1,11 +1,14 @@
 // Programmatic SEO routes merged into /sitemap.xml. Prefer the Nordic
 // locations registry over one-off city files — add a row in nordic-locations.ts.
 import type { MetadataRoute } from 'next';
-import { mappedPlaceSitemapPaths } from '@/lib/discovery/mapped-place-index';
+import { leaseCountries, publishedLeases } from '@/lib/discovery/leasing';
 import { catalogueWebsiteDown, listCatalogueSchools } from '@/lib/discovery/nordic-catalogue';
+import { parkingCities, parkingCountries } from '@/lib/discovery/parking';
 import { publishedLessonCountForCities } from '@/lib/discovery/published-prices';
+import { publishedTaxiTraining, taxiCountries } from '@/lib/discovery/taxi-training';
 import { indexableLocationPaths } from '@/lib/seo/catalogue-locations';
 import { isLessonComparisonEligible, lessonComparisonPath } from '@/lib/seo/lesson-comparison-path';
+import { placeSlug } from '@/lib/seo/mapped-places';
 import { NORDIC_LOCATIONS } from '@/lib/seo/nordic-locations';
 import { listIndexableInstructors } from '@/lib/seo/public-instructor';
 import { schoolPath } from '@/lib/seo/school-slugs';
@@ -146,18 +149,48 @@ export async function seoRoutes(): Promise<SeoRoute[]> {
     instructorRoutes = [];
   }
 
-  const mappedPlaceRoutes: SeoRoute[] = mappedPlaceSitemapPaths().map((path) => ({
-    path,
-    priority: path.split('/').length > 3 ? 0.6 : 0.75,
-    changeFrequency: 'weekly' as const,
-  }));
-
   return [
     ...EDITORIAL,
     ...locationRoutes,
     ...lessonComparisonRoutes,
     ...catalogueRoutes,
     ...instructorRoutes,
-    ...mappedPlaceRoutes,
+    ...publishedCatalogueRoutes(),
   ];
+}
+
+/** Country and place pages for the priced catalogues. */
+export function publishedCatalogueRoutes(): SeoRoute[] {
+  const paths = new Set<string>();
+  const add = (path: string) => {
+    if (path.split('/').pop()) paths.add(path);
+  };
+  for (const country of parkingCountries()) {
+    const code = country.toLowerCase();
+    add(`/parkering/${code}`);
+    for (const city of parkingCities(country)) add(`/parkering/${code}/${city}`);
+  }
+  for (const country of leaseCountries()) {
+    const code = country.toLowerCase();
+    add(`/privatleasing/${code}`);
+    for (const row of publishedLeases()) {
+      if (row.country !== country) continue;
+      const slug = placeSlug(row.place);
+      if (slug) add(`/privatleasing/${code}/${slug}`);
+    }
+  }
+  for (const country of taxiCountries()) {
+    const code = country.toLowerCase();
+    add(`/taxiutbildning/${code}`);
+    for (const row of publishedTaxiTraining()) {
+      if (row.country !== country) continue;
+      const slug = placeSlug(row.place);
+      if (slug) add(`/taxiutbildning/${code}/${slug}`);
+    }
+  }
+  return [...paths].sort().map((path) => ({
+    path,
+    priority: path.split('/').length > 3 ? 0.7 : 0.8,
+    changeFrequency: 'weekly' as const,
+  }));
 }

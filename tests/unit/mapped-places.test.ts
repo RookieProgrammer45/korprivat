@@ -25,9 +25,9 @@ describe('mapped place urls', () => {
   it('indexes a city once it has enough businesses and sends the query there', () => {
     const rows = [{ city: 'Paris' }, { city: 'Paris' }, { city: 'Paris' }, { city: 'Lyon' }];
     const cities = citiesFromRows(rows);
-    expect(indexableCities(cities).map((city) => city.slug)).toEqual(['paris']);
+    expect(indexableCities(cities).map((city) => city.slug)).toEqual(['paris', 'lyon']);
     expect(cities.find((city) => city.slug === 'lyon')?.count).toBe(1);
-    expect(MIN_INDEXED_PLACES).toBe(3);
+    expect(MIN_INDEXED_PLACES).toBe(1);
     expect(mappedPlaceRedirect('/verkstad', 'FR', 'Paris', cities)).toBe('/verkstad/fr/paris');
     expect(mappedPlaceRedirect('/verkstad', 'FR', 'Lyon', cities)).toBe('/verkstad/fr/lyon');
     expect(mappedPlaceRedirect('/verkstad', 'FR', undefined, cities)).toBe('/verkstad/fr');

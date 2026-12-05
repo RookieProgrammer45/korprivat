@@ -1,10 +1,9 @@
 import type { TaxiFilters } from '@/lib/discovery/taxi-training';
 
-/** Public comparison URL. The default view (any country, course) has no query. */
+/** Public comparison URL. A country is its own path. Exam stays a query on that path. */
 export function taxiSearchPath(filters: TaxiFilters): string {
-  const params = new URLSearchParams();
-  if (filters.country) params.set('country', filters.country);
-  if (filters.kind !== 'course') params.set('kind', filters.kind);
-  const search = params.toString();
-  return search ? `/taxiutbildning?${search}` : '/taxiutbildning';
+  const base = filters.country
+    ? `/taxiutbildning/${filters.country.toLowerCase()}`
+    : '/taxiutbildning';
+  return filters.kind === 'course' ? base : `${base}?kind=${filters.kind}`;
 }

@@ -127,11 +127,13 @@ const COUNTRY_LOCALE: Record<string, string> = {
 };
 
 export function sitemapPathsFor(path: string): string[] {
-  const { pathname } = parseLocalePrefix(path);
-  if (isSchoolProfilePath(pathname) || isSwedishOnlySeoPath(pathname)) return [pathname];
+  const { pathname: raw, suffix } = splitPathSuffix(path);
+  const { pathname } = parseLocalePrefix(raw);
+  if (isSchoolProfilePath(pathname) || isSwedishOnlySeoPath(pathname))
+    return [`${pathname}${suffix}`];
   const hub = /^\/locations\/([a-z]{2})(?:\/|$)/.exec(pathname);
   const mapped =
-    /^\/(?:verkstad|bilhandlare|reservdelar|dack|besiktning|trafikskolor)\/([a-z]{2})(?:\/|$)/.exec(
+    /^\/(?:verkstad|bilhandlare|reservdelar|dack|besiktning|trafikskolor|parkering|privatleasing|taxiutbildning)\/([a-z]{2})(?:\/|$)/.exec(
       pathname,
     );
   const country = hub?.[1] ?? mapped?.[1];
@@ -141,7 +143,7 @@ export function sitemapPathsFor(path: string): string[] {
     const wanted = new Set<string>([defaultLocale, 'en', COUNTRY_LOCALE[country] ?? 'en']);
     return locales
       .filter((locale) => wanted.has(locale))
-      .map((locale) => localePath(locale, pathname));
+      .map((locale) => `${localePath(locale, pathname)}${suffix}`);
   }
-  return locales.map((locale) => localePath(locale, pathname));
+  return locales.map((locale) => `${localePath(locale, pathname)}${suffix}`);
 }

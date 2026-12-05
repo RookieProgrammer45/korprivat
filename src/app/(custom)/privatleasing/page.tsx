@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
+import { permanentRedirect } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { LeasingCatalogue } from '@/components/custom/leasing-catalogue';
 import { orderCatalogue } from '@/lib/discovery/catalogue-rank-store';
 import { leaseCountries, leaseFiltersFromSearch, listLeases } from '@/lib/discovery/leasing';
 import { absoluteUrl, publicAlternatesFor } from '@/lib/seo/alternates';
+import { leasingSearchPath } from '@/lib/seo/leasing-search-path';
 import { localePath } from '@/lib/seo/locale-path';
 import { siteName } from '@/lib/site';
 
@@ -35,6 +37,9 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function LeasingPage({ searchParams }: Props) {
   const params = await searchParams;
   const filters = leaseFiltersFromSearch(params);
+  if (filters.country) {
+    permanentRedirect(localePath(await getLocale(), leasingSearchPath(filters)));
+  }
   const rows = await orderCatalogue('lease', listLeases(filters), (row) => ({
     id: row.id,
     currency: row.currency,

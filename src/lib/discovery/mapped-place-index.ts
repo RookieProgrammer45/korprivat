@@ -2,7 +2,7 @@ import 'server-only';
 
 import { mappedCountries, mappedInCountry } from '@/lib/discovery/mapped-directory-store';
 import { workshopCountries, workshopsInCountry } from '@/lib/discovery/workshop-store';
-import type { Workshop } from '@/lib/discovery/workshops';
+import { WORKSHOP_PAGE_SIZE, type Workshop } from '@/lib/discovery/workshops';
 import {
   catalogueById,
   citiesFromRows,
@@ -34,7 +34,10 @@ export function mappedPlaceSitemapPaths(): string[] {
       if (rows.length === 0) continue;
       paths.push(`${catalogue.path}/${country.toLowerCase()}`);
       for (const city of indexableCities(citiesFromRows(rows))) {
-        paths.push(`${catalogue.path}/${country.toLowerCase()}/${city.slug}`);
+        const path = `${catalogue.path}/${country.toLowerCase()}/${city.slug}`;
+        paths.push(path);
+        const pages = Math.ceil(city.count / WORKSHOP_PAGE_SIZE);
+        for (let page = 2; page <= pages; page += 1) paths.push(`${path}?page=${page}`);
       }
     }
   }

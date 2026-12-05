@@ -15,12 +15,16 @@ describe('location indexing', () => {
     }
   });
 
-  it('drops thin hand-written hubs outside Sweden', () => {
-    const thin = NORDIC_LOCATIONS.filter(
-      (l) => l.country !== 'se' && l.kind === 'city' && schoolsForLocation(l).length < 3,
+  it('indexes every non-Swedish city that has a catalogue school', () => {
+    const listed = NORDIC_LOCATIONS.filter(
+      (l) => l.country !== 'se' && l.kind === 'city' && schoolsForLocation(l).length >= 1,
     );
-    expect(thin.length).toBeGreaterThan(0);
-    for (const location of thin) expect(isIndexableLocation(location)).toBe(false);
+    expect(listed.length).toBeGreaterThan(0);
+    for (const location of listed) expect(isIndexableLocation(location)).toBe(true);
+    const empty = NORDIC_LOCATIONS.filter(
+      (l) => l.country !== 'se' && l.kind === 'city' && schoolsForLocation(l).length === 0,
+    );
+    for (const location of empty) expect(isIndexableLocation(location)).toBe(false);
   });
 
   it('only indexes generated city pages with enough schools', () => {

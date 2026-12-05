@@ -1,9 +1,7 @@
 import type { LeaseFilters } from '@/lib/discovery/leasing';
 
-/** Public comparison URL. The default view, any country, has no query. */
+/** Public comparison URL. A country is its own path. */
 export function leasingSearchPath(filters: LeaseFilters): string {
-  const params = new URLSearchParams();
-  if (filters.country) params.set('country', filters.country);
-  const search = params.toString();
-  return search ? `/privatleasing?${search}` : '/privatleasing';
+  if (!filters.country) return '/privatleasing';
+  return `/privatleasing/${filters.country.toLowerCase()}`;
 }

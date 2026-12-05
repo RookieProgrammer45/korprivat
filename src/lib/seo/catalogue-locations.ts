@@ -58,10 +58,7 @@ function soleRegion(country: NordicCountryCode): string | undefined {
   return regions.length === 1 ? regions[0]?.slug : undefined;
 }
 
-export function hubForListedCity(
-  country: NordicCountryCode,
-  city: string,
-): NordicLocation | null {
+export function hubForListedCity(country: NordicCountryCode, city: string): NordicLocation | null {
   return existingCity(country, city) ?? null;
 }
 
@@ -219,14 +216,14 @@ export function schoolsForLocation(location: NordicLocation): InstructorFiltered
   return built.schoolsByKey.get(`${location.country}/${location.slug}`) ?? [];
 }
 
-/** A generated city page with fewer schools than this is near-duplicate template text. */
-export const MIN_SCHOOLS_FOR_INDEXED_CITY = 3;
+/** A city page is indexed when it has at least one catalogue school. */
+export const MIN_SCHOOLS_FOR_INDEXED_CITY = 1;
 
 /** Swedish hubs always index; elsewhere a city needs enough catalogue schools (a region, one such city). */
 export function isIndexableLocation(location: NordicLocation): boolean {
   if (!generatedByKey.has(`${location.country}/${location.slug}`)) {
-    // Swedish hubs are backed by the live DB directory; elsewhere the static
-    // catalogue is authoritative, so thin curated cities stay out of the index.
+    // Swedish hubs are backed by the live directory. Elsewhere a city is indexed
+    // when the catalogue lists at least one school there.
     if (location.country === 'se') return true;
     if (location.kind !== 'city') {
       return citiesInRegion(location.country, location.slug).some(

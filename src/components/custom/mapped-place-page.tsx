@@ -13,7 +13,6 @@ import {
   citiesFromRows,
   indexableCities,
   type MappedCatalogueId,
-  MIN_INDEXED_PLACES,
   mappedPlacePath,
 } from '@/lib/seo/mapped-places';
 import { siteName } from '@/lib/site';
@@ -96,12 +95,11 @@ export async function mappedPlaceMetadata(
     country: countryLabel,
   });
   const path = mappedPlacePath(catalogue.path, code, city.slug);
-  const indexable = city.count >= MIN_INDEXED_PLACES && page === 1;
+  const canonicalPath = page > 1 ? `${path}?page=${page}` : path;
   return {
     title,
     description,
-    alternates: await publicAlternatesFor(path),
-    robots: indexable ? undefined : { index: false, follow: true },
+    alternates: await publicAlternatesFor(canonicalPath),
     openGraph: {
       type: 'website',
       siteName,

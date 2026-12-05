@@ -62,7 +62,7 @@ describe('published parking prices', () => {
     expect(parkingCities('NO')).toEqual(['oslo']);
     expect(parkingSearchPath(parkingFiltersFromSearch({}))).toBe('/parkering');
     expect(parkingSearchPath(parkingFiltersFromSearch({ country: 'SE', city: 'malmo' }))).toBe(
-      '/parkering?country=SE&city=malmo',
+      '/parkering/se/malmo',
     );
     expect(parkingFiltersFromSearch({ country: 'SE', city: 'oslo' }).city).toBeNull();
   });

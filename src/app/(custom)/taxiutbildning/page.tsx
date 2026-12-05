@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { permanentRedirect } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { MappedBusinesses } from '@/components/custom/mapped-businesses';
 import { TaxiCatalogue } from '@/components/custom/taxi-catalogue';
@@ -10,6 +11,7 @@ import {
 } from '@/lib/discovery/taxi-training';
 import { absoluteUrl, publicAlternatesFor } from '@/lib/seo/alternates';
 import { localePath } from '@/lib/seo/locale-path';
+import { taxiSearchPath } from '@/lib/seo/taxi-search-path';
 import { siteName } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
@@ -40,6 +42,9 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function TaxiTrainingPage({ searchParams }: Props) {
   const params = await searchParams;
   const filters = taxiFiltersFromSearch(params);
+  if (filters.country) {
+    permanentRedirect(localePath(await getLocale(), taxiSearchPath(filters)));
+  }
   const rows = await orderCatalogue('taxi', listTaxiTraining(filters), (row) => ({
     id: row.id,
     currency: row.currency,
