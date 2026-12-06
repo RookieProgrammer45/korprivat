@@ -9,6 +9,7 @@ import {
   localeProxyDecision,
   parseLocalePrefix,
   sitemapPathsFor,
+  swedishOnlyRedirectPath,
   switchLocalePath,
 } from '@/lib/seo/locale-path';
 
@@ -102,6 +103,19 @@ describe('localeProxyDecision', () => {
       action: 'redirect',
       pathname: '/',
     });
+  });
+
+  it('sends a translated URL of a Swedish-only page back to the Swedish URL', () => {
+    expect(swedishOnlyRedirectPath('/de/trafikskola/agerskov/unik-trafik')).toBe(
+      '/trafikskola/agerskov/unik-trafik',
+    );
+    expect(swedishOnlyRedirectPath('/en/schools/example')).toBe('/schools/example');
+    expect(swedishOnlyRedirectPath('/de/blog/korkort-b-stockholm')).toBe(
+      '/blog/korkort-b-stockholm',
+    );
+    expect(swedishOnlyRedirectPath('/en/verkstad/fr/paris')).toBeNull();
+    expect(swedishOnlyRedirectPath('/blog/korkort-b-stockholm')).toBeNull();
+    expect(swedishOnlyRedirectPath('/en/blog')).toBeNull();
   });
 
   it('leaves unprefixed Swedish paths alone', () => {

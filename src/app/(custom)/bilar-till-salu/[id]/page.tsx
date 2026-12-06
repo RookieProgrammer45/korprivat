@@ -7,6 +7,7 @@ import { LocaleLink } from '@/components/locale-link';
 import { Button } from '@/components/ui/button';
 import { loginHrefWithNext, signupHrefWithNext } from '@/lib/auth-next';
 import { getSessionUser } from '@/lib/require-auth';
+import { absoluteUrl, publicAlternatesFor } from '@/lib/seo/alternates';
 import { localePath } from '@/lib/seo/locale-path';
 import { siteName } from '@/lib/site';
 import { canUseVehicleChat } from '@/lib/vehicle-sales/conversation-access';
@@ -22,9 +23,25 @@ function money(locale: string, currency: string, amount: number): string {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const listing = await findPublicListing(id);
-  if (!listing) return { title: siteName };
+  if (!listing) return { title: siteName, robots: { index: false, follow: false } };
   const title = `${listing.make} ${listing.model} · ${listing.city}`;
-  return { title, robots: { index: false, follow: false } };
+  const description = (
+    listing.note?.trim() || `${listing.make} ${listing.model}, ${listing.city}.`
+  ).slice(0, 155);
+  const path = `/bilar-till-salu/${listing.id}`;
+  const locale = await getLocale();
+  return {
+    title,
+    description,
+    alternates: await publicAlternatesFor(path),
+    openGraph: {
+      type: 'website',
+      siteName,
+      title: `${title} · ${siteName}`,
+      description,
+      url: absoluteUrl(localePath(locale, path)),
+    },
+  };
 }
 
 export default async function CarForSalePage({ params }: Props) {

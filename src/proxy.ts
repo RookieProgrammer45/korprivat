@@ -16,7 +16,7 @@
 import { type NextRequest, NextResponse } from 'next/server';
 import { buildCsp, createCspNonce } from '@/lib/csp';
 import { cspExtraSources } from '@/lib/csp-extra-sources';
-import { LOCALE_HEADER, localeProxyDecision } from '@/lib/seo/locale-path';
+import { LOCALE_HEADER, localeProxyDecision, swedishOnlyRedirectPath } from '@/lib/seo/locale-path';
 
 export function proxy(request: NextRequest) {
   const nonce = createCspNonce();
@@ -31,6 +31,15 @@ export function proxy(request: NextRequest) {
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set('x-nonce', nonce);
   requestHeaders.set('Content-Security-Policy', csp);
+
+  const swedishOnly = swedishOnlyRedirectPath(request.nextUrl.pathname);
+  if (swedishOnly) {
+    const url = request.nextUrl.clone();
+    url.pathname = swedishOnly;
+    const response = NextResponse.redirect(url, 308);
+    response.headers.set('Content-Security-Policy', csp);
+    return freshDocument(response);
+  }
 
   const decision = localeProxyDecision(request.nextUrl.pathname);
   if (decision.action === 'redirect') {

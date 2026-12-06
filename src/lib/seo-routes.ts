@@ -12,6 +12,7 @@ import { placeSlug } from '@/lib/seo/mapped-places';
 import { NORDIC_LOCATIONS } from '@/lib/seo/nordic-locations';
 import { listIndexableInstructors } from '@/lib/seo/public-instructor';
 import { schoolPath } from '@/lib/seo/school-slugs';
+import { listPublicListings } from '@/lib/vehicle-sales/listings';
 
 /** App-absolute `path` (e.g. /items/aatrox) + optional Next sitemap fields. */
 export type SeoRoute = { path: string } & Omit<MetadataRoute.Sitemap[number], 'url'>;
@@ -149,12 +150,25 @@ export async function seoRoutes(): Promise<SeoRoute[]> {
     instructorRoutes = [];
   }
 
+  let carRoutes: SeoRoute[] = [];
+  try {
+    const cars = await listPublicListings();
+    carRoutes = cars.map((car) => ({
+      path: `/bilar-till-salu/${car.id}`,
+      priority: 0.55,
+      changeFrequency: 'weekly' as const,
+    }));
+  } catch {
+    carRoutes = [];
+  }
+
   return [
     ...EDITORIAL,
     ...locationRoutes,
     ...lessonComparisonRoutes,
     ...catalogueRoutes,
     ...instructorRoutes,
+    ...carRoutes,
     ...publishedCatalogueRoutes(),
   ];
 }

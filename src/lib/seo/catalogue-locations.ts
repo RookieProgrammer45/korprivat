@@ -197,7 +197,7 @@ const REGION_PAGE_CITY_CAP = 80;
 
 /** Cities linked from a region page. A long country keeps the hand-written hubs. */
 export function browseCities(country: NordicCountryCode, regionSlug: string): NordicLocation[] {
-  const all = citiesInRegion(country, regionSlug);
+  const all = citiesInRegion(country, regionSlug).filter((city) => isIndexableLocation(city));
   if (all.length <= REGION_PAGE_CITY_CAP) return all;
   const staticSlugs = new Set(
     NORDIC_LOCATIONS.filter(
@@ -208,8 +208,8 @@ export function browseCities(country: NordicCountryCode, regionSlug: string): No
     ).map((location) => location.slug),
   );
   const featured = all.filter((city) => staticSlugs.has(city.slug));
-  if (featured.length > 0) return featured;
-  return all.slice(0, REGION_PAGE_CITY_CAP);
+  const picked = featured.length > 0 ? featured : all.slice(0, REGION_PAGE_CITY_CAP);
+  return picked.filter((city) => isIndexableLocation(city));
 }
 
 export function schoolsForLocation(location: NordicLocation): InstructorFilteredItem[] {

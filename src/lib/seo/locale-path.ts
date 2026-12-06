@@ -108,6 +108,19 @@ export function isSwedishOnlySeoPath(path: string): boolean {
   return pathname.startsWith('/blog/') && pathname !== '/blog';
 }
 
+/**
+ * A prefixed URL whose body is only published in Swedish.
+ * The proxy redirects it to the unprefixed page so Google indexes that URL.
+ */
+export function swedishOnlyRedirectPath(pathname: string): string | null {
+  const parsed = parseLocalePrefix(pathname);
+  if (!parsed.hadPrefix || parsed.locale === defaultLocale) return null;
+  if (isSchoolProfilePath(parsed.pathname) || isSwedishOnlySeoPath(parsed.pathname)) {
+    return parsed.pathname;
+  }
+  return null;
+}
+
 /** Swedish URL plus prefixed locales, except school profiles and Swedish-only guides. */
 const COUNTRY_LOCALE: Record<string, string> = {
   se: 'sv',

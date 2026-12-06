@@ -114,7 +114,7 @@ export async function LocationHubLanding({
       ? citiesInRegion(location.country, location.slug)
       : location.regionSlug
         ? citiesInRegion(location.country, location.regionSlug).filter(
-            (c) => c.slug !== location.slug,
+            (c) => c.slug !== location.slug && isIndexableLocation(c),
           )
         : [];
   const regions = listRegions(location.country);
