@@ -1,8 +1,15 @@
 {
   "meta": {
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-11",
     "note": "A row stays only when the workshop page published the amount. The monthly refresh reads those pages again and changes an amount only when the page shows a new one. A page that cannot be read leaves the previous amount in place.",
-    "unreadable": []
+    "unreadable": [
+      "https://vianor.se/dackverkstad/dackbyte/",
+      "https://vianor.se/dackverkstad/",
+      "https://vianor.no/dekkverksted/dekkskift/",
+      "https://vianor.no/dekkverksted/",
+      "https://vianor.fi/rengaspalvelut/renkaiden-vaihto/",
+      "https://vianor.fi/rengaspalvelut/"
+    ]
   },
   "rows": [
     {
@@ -20,7 +27,7 @@
         "extrasMayApply"
       ],
       "sourceUrl": "https://www.euromaster.se/bilservice/dack/dackbyte",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-12-11"
     },
     {
       "id": "se-euromaster-van-change",
@@ -37,7 +44,7 @@
         "extrasMayApply"
       ],
       "sourceUrl": "https://www.euromaster.se/bilservice/dack/dackbyte",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-12-11"
     },
     {
       "id": "se-vianor-car-change",
@@ -101,7 +108,7 @@
         "includesCheck"
       ],
       "sourceUrl": "https://www.mekonomen.se/bilverkstad/dackbyte",
-      "checkedAt": "2026-11-28"
+      "checkedAt": "2026-12-11"
     },
     {
       "id": "se-bilia-car-change",
@@ -117,7 +124,7 @@
         "includesCheck"
       ],
       "sourceUrl": "https://www.bilia.se/verkstad/dacktjanster/dackbyte/",
-      "checkedAt": "2026-11-28"
+      "checkedAt": "2026-12-11"
     },
     {
       "id": "se-bilia-car-hotel",
@@ -133,7 +140,7 @@
         "includesChange"
       ],
       "sourceUrl": "https://www.bilia.se/verkstad/dacktjanster/dackbyte/",
-      "checkedAt": "2026-11-28"
+      "checkedAt": "2026-12-11"
     },
     {
       "id": "se-holmgrens-car-change",
@@ -147,7 +154,7 @@
       "currency": "SEK",
       "notes": [],
       "sourceUrl": "https://www.holmgrensbil.se/dackverkstad/dackbyte",
-      "checkedAt": "2026-11-28"
+      "checkedAt": "2026-12-11"
     },
     {
       "id": "se-citydack-car-change",
@@ -164,7 +171,7 @@
         "includesCheck"
       ],
       "sourceUrl": "https://www.citydack.se/vara_tjanster",
-      "checkedAt": "2026-11-28"
+      "checkedAt": "2026-12-11"
     },
     {
       "id": "se-citydack-van-change",
@@ -181,7 +188,7 @@
         "includesCheck"
       ],
       "sourceUrl": "https://www.citydack.se/vara_tjanster",
-      "checkedAt": "2026-11-28"
+      "checkedAt": "2026-12-11"
     },
     {
       "id": "se-citydack-car-hotel",
@@ -197,7 +204,7 @@
         "includesChangeWashAndCheck"
       ],
       "sourceUrl": "https://www.citydack.se/vara_tjanster",
-      "checkedAt": "2026-11-28"
+      "checkedAt": "2026-12-11"
     },
     {
       "id": "se-thansen-car-change",
@@ -213,7 +220,7 @@
         "fourWheels"
       ],
       "sourceUrl": "https://www.thansen.se/bil/dack-och-falgar/montering-och-balansering/n-2084705019",
-      "checkedAt": "2026-11-28"
+      "checkedAt": "2026-12-11"
     },
     {
       "id": "se-meca-car-change",
@@ -229,7 +236,7 @@
         "includesCheck"
       ],
       "sourceUrl": "https://www.meca.se/vara-tjanster/dackbyte/byta-till-sommardack",
-      "checkedAt": "2026-11-28"
+      "checkedAt": "2026-12-11"
     },
     {
       "id": "se-meca-car-hotel",
@@ -246,7 +253,7 @@
         "fourWheels"
       ],
       "sourceUrl": "https://www.meca.se/vara-tjanster/dackhotell",
-      "checkedAt": "2026-11-28"
+      "checkedAt": "2026-12-11"
     },
     {
       "id": "se-mechanum-car-change",
@@ -260,7 +267,7 @@
       "currency": "SEK",
       "notes": [],
       "sourceUrl": "https://mechanum.com/tjanster/dack/hjulskifte/",
-      "checkedAt": "2026-11-28"
+      "checkedAt": "2026-12-11"
     },
     {
       "id": "se-mechanum-car-hotel",
@@ -276,7 +283,7 @@
         "includesChange"
       ],
       "sourceUrl": "https://mechanum.com/tjanster/dack/hjulskifte/",
-      "checkedAt": "2026-11-28"
+      "checkedAt": "2026-12-11"
     },
     {
       "id": "se-brandt-car-change",
@@ -322,7 +329,7 @@
       "currency": "NOK",
       "notes": [],
       "sourceUrl": "https://www.autoria.no/verksted/dekkskift",
-      "checkedAt": "2026-11-28"
+      "checkedAt": "2026-12-11"
     },
     {
       "id": "no-bos-car-change",
@@ -336,7 +343,7 @@
       "currency": "NOK",
       "notes": [],
       "sourceUrl": "https://www.bos.no/bilverksted/dekkskift",
-      "checkedAt": "2026-11-28"
+      "checkedAt": "2026-12-11"
     },
     {
       "id": "no-vianor-car-change",
@@ -433,7 +440,7 @@
         "memberDiscount"
       ],
       "sourceUrl": "https://www.kwik-fit.nl/banden-wisselen",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-12-11"
     },
     {
       "id": "nl-kwikfit-car-mount",
@@ -452,7 +459,7 @@
         "boughtElsewhere"
       ],
       "sourceUrl": "https://www.kwik-fit.nl/banden-wisselen",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-12-11"
     },
     {
       "id": "gb-kwikfit-car-mobile",
@@ -468,7 +475,7 @@
         "slotMaximum"
       ],
       "sourceUrl": "https://www.kwik-fit.com/tyres/mobile-tyre-fitting",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-12-11"
     },
     {
       "id": "gb-kwikfit-van-mobile",
@@ -484,7 +491,7 @@
         "slotMaximum"
       ],
       "sourceUrl": "https://www.kwik-fit.com/tyres/mobile-tyre-fitting",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-12-11"
     }
   ]
 }
