@@ -45,6 +45,12 @@ const EDITORIAL: SeoRoute[] = [
     lastModified: '2026-11-27',
   },
   {
+    path: '/blog/korkort-b-uppsala',
+    priority: 0.75,
+    changeFrequency: 'monthly',
+    lastModified: '2026-12-21',
+  },
+  {
     path: '/blog/korkort-b-stockholm',
     priority: 0.75,
     changeFrequency: 'monthly',
