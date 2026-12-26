@@ -2,9 +2,14 @@
 // Swedish stays unprefixed; other locales use /{locale}/path so each language
 // has a unique URL. x-default points at Swedish.
 
-import { defaultLocale, locales } from '@/i18n/config';
+import { defaultLocale } from '@/i18n/config';
 import { resolveLocale } from '@/lib/i18n';
-import { localeHreflang, localePath, normalizePath } from '@/lib/seo/locale-path';
+import {
+  localeHreflang,
+  localePath,
+  normalizePath,
+  publishedLocalesFor,
+} from '@/lib/seo/locale-path';
 import { siteUrl } from '@/lib/site';
 
 export function absoluteUrl(path: string): string {
@@ -24,7 +29,7 @@ export function publicAlternates(
   const languages: Record<string, string> = {
     'x-default': absoluteUrl(unprefixed),
   };
-  for (const loc of locales) {
+  for (const loc of publishedLocalesFor(unprefixed)) {
     languages[localeHreflang[loc]] = absoluteUrl(localePath(loc, unprefixed));
   }
   return {

@@ -68,6 +68,19 @@ export function createCspNonce(randomUUID: () => string = () => crypto.randomUUI
   return btoa(randomUUID());
 }
 
+/**
+ * Script nonce for pages the CDN stores (src/lib/public-page-cache.ts).
+ *
+ * A stored page keeps the nonce it was rendered with, so the header has to
+ * repeat that same value. It is fixed per deployment and visible in the page
+ * source, which makes it weaker than a per-request nonce: it still blocks
+ * injected scripts that do not carry it, but not an attacker who reads it first.
+ * Never use it on a page that shows account data or text written by users.
+ */
+export function publicPageNonce(cacheKey: string): string {
+  return btoa(`public-${cacheKey}`);
+}
+
 export function buildCsp(
   nonce: string,
   isDev: boolean,

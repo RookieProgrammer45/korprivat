@@ -5,7 +5,7 @@
 // then 404 and CSP never ships.
 //
 // Do NOT create `middleware.ts`. This file owns:
-//   - CSP with per-request nonce
+//   - CSP with per-request nonce (shared nonce on CDN-stored public pages)
 //   - frame-ancestors 'none'
 //   - Optional edge checks (compose carefully; prefer page/API guards for auth)
 //
@@ -14,12 +14,26 @@
 // Posture locked by tests/unit/csp.test.ts.
 
 import { type NextRequest, NextResponse } from 'next/server';
-import { buildCsp, createCspNonce } from '@/lib/csp';
+import { isLocale } from '@/i18n/config';
+import { buildCsp, createCspNonce, publicPageNonce } from '@/lib/csp';
 import { cspExtraSources } from '@/lib/csp-extra-sources';
-import { LOCALE_HEADER, localeProxyDecision, swedishOnlyRedirectPath } from '@/lib/seo/locale-path';
+import {
+  CACHE_LOCALE_PARAM,
+  publicCacheKey,
+  publicCacheSeconds,
+  VERCEL_CACHE_HEADER,
+} from '@/lib/public-page-cache';
+import {
+  LOCALE_HEADER,
+  localeProxyDecision,
+  swedishOnlyRedirectPath,
+  unpublishedLocaleRedirectPath,
+} from '@/lib/seo/locale-path';
 
 export function proxy(request: NextRequest) {
-  const nonce = createCspNonce();
+  const cacheKey = publicCacheKey();
+  const cacheSeconds = cacheKey ? publicCacheSeconds(request.nextUrl.pathname) : null;
+  const nonce = cacheKey && cacheSeconds ? publicPageNonce(cacheKey) : createCspNonce();
   const isDev = process.env.NODE_ENV === 'development';
 
   // Edge contributions (rate-limit, etc.) may be added here intentionally.
@@ -31,11 +45,22 @@ export function proxy(request: NextRequest) {
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set('x-nonce', nonce);
   requestHeaders.set('Content-Security-Policy', csp);
+  if (cacheSeconds) {
+    // On a stored page only the URL may decide the language. A visitor sending
+    // x-locale could otherwise get German stored under the Swedish URL. Reading
+    // the internal parameter back also keeps a second pass through this proxy
+    // (Next does that when the host names differ) on the same language.
+    requestHeaders.delete(LOCALE_HEADER);
+    const stored = request.nextUrl.searchParams.get(CACHE_LOCALE_PARAM);
+    if (stored && isLocale(stored)) requestHeaders.set(LOCALE_HEADER, stored);
+  }
 
-  const swedishOnly = swedishOnlyRedirectPath(request.nextUrl.pathname);
-  if (swedishOnly) {
+  const published =
+    swedishOnlyRedirectPath(request.nextUrl.pathname) ??
+    unpublishedLocaleRedirectPath(request.nextUrl.pathname);
+  if (published) {
     const url = request.nextUrl.clone();
-    url.pathname = swedishOnly;
+    url.pathname = published;
     const response = NextResponse.redirect(url, 308);
     response.headers.set('Content-Security-Policy', csp);
     return freshDocument(response);
@@ -53,20 +78,30 @@ export function proxy(request: NextRequest) {
     requestHeaders.set(LOCALE_HEADER, decision.locale);
     const url = request.nextUrl.clone();
     url.pathname = decision.pathname;
+    // Vercel stores pages by the rewritten URL, where /de/x and /x are the same
+    // path. Without the language in that URL they would share one stored page.
+    if (cacheSeconds) url.searchParams.set(CACHE_LOCALE_PARAM, decision.locale);
     const response = NextResponse.rewrite(url, { request: { headers: requestHeaders } });
     response.headers.set('Content-Security-Policy', csp);
-    return freshDocument(response);
+    return cacheSeconds ? storedDocument(response, cacheSeconds) : freshDocument(response);
   }
 
   const response = NextResponse.next({ request: { headers: requestHeaders } });
   response.headers.set('Content-Security-Policy', csp);
-  return freshDocument(response);
+  return cacheSeconds ? storedDocument(response, cacheSeconds) : freshDocument(response);
+}
+
+/** Vercel keeps a copy, browsers do not. A new deployment starts an empty cache. */
+function storedDocument(response: NextResponse, seconds: number): NextResponse {
+  response.headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
+  response.headers.set(VERCEL_CACHE_HEADER, `max-age=${seconds}`);
+  return response;
 }
 
 /** Phone, desktop, and the store app all open the same host. Do not let any of them keep an old page. */
 function freshDocument(response: NextResponse): NextResponse {
   response.headers.set('Cache-Control', 'private, no-store');
-  response.headers.set('Vercel-CDN-Cache-Control', 'no-store');
+  response.headers.set(VERCEL_CACHE_HEADER, 'no-store');
   return response;
 }
 

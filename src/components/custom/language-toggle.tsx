@@ -17,7 +17,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { locales } from '@/i18n/config';
 import { writeLocaleCookie } from '@/lib/locale-cookie';
-import { switchLocalePath } from '@/lib/seo/locale-path';
+import { selectableLocalesFor, switchLocalePath } from '@/lib/seo/locale-path';
 
 const LOCALE_SHORT: Record<(typeof locales)[number], string> = Object.fromEntries(
   locales.map((locale) => [locale, locale.toUpperCase()]),
@@ -85,13 +85,15 @@ function LanguageToggleMenu({
   const router = useRouter();
   const t = useTranslations('common');
   const search = searchParams.toString();
+  // City pages exist in two or three languages, so offer only those.
+  const available = selectableLocalesFor(pathname);
 
   function hrefFor(locale: (typeof locales)[number]) {
     return switchLocalePath(pathname, locale, search ? `?${search}` : '');
   }
 
   function prefetchLocales() {
-    for (const locale of locales) {
+    for (const locale of available) {
       if (locale === current) continue;
       router.prefetch(hrefFor(locale));
     }
@@ -115,7 +117,7 @@ function LanguageToggleMenu({
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align={align} className="min-w-[12rem]">
-        {locales.map((locale) => {
+        {available.map((locale) => {
           const active = locale === current;
           const label = (
             <>

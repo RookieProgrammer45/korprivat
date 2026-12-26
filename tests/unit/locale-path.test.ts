@@ -8,9 +8,11 @@ import {
   localePath,
   localeProxyDecision,
   parseLocalePrefix,
+  selectableLocalesFor,
   sitemapPathsFor,
   swedishOnlyRedirectPath,
   switchLocalePath,
+  unpublishedLocaleRedirectPath,
 } from '@/lib/seo/locale-path';
 
 describe('parseLocalePrefix', () => {
@@ -63,7 +65,10 @@ describe('localePath and switchLocalePath', () => {
   it('prefixes non-Swedish locales', () => {
     expect(localePath('de', '/faq')).toBe('/de/faq');
     expect(localePath('en', '/')).toBe('/en');
-    expect(localePath('pl', '/locations/se/stockholm')).toBe('/pl/locations/se/stockholm');
+    expect(localePath('pl', '/locations/se')).toBe('/pl/locations/se');
+    // A city page not published in Polish links straight to English.
+    expect(localePath('pl', '/locations/se/stockholm')).toBe('/en/locations/se/stockholm');
+    expect(localePath('pl', '/locations/pl/krakow')).toBe('/pl/locations/pl/krakow');
   });
 
   it('switches locale without stacking prefixes', () => {
@@ -140,6 +145,43 @@ describe('publicAlternates', () => {
     const alts = publicAlternates('/faq', 'sv');
     expect(alts.canonical).toBe('/faq');
     expect(alts.languages['sv-SE']).toBe(alts.languages['x-default']);
+  });
+});
+
+describe('published languages', () => {
+  it('advertises exactly the languages in the sitemap', () => {
+    for (const path of ['/faq', '/verkstad/us', '/verkstad/se/stockholm', '/locations/de/berlin']) {
+      const advertised = Object.entries(publicAlternates(path, 'sv').languages)
+        .filter(([key]) => key !== 'x-default')
+        .map(([, url]) => new URL(url).pathname);
+      expect(advertised.sort()).toEqual([...sitemapPathsFor(path)].sort());
+    }
+  });
+
+  it('sends extra city languages to English and keeps the published ones', () => {
+    expect(unpublishedLocaleRedirectPath('/pl/verkstad/se/stockholm')).toBe(
+      '/en/verkstad/se/stockholm',
+    );
+    expect(unpublishedLocaleRedirectPath('/fr/locations/se/stockholm/korlektion')).toBe(
+      '/en/locations/se/stockholm/korlektion',
+    );
+    for (const path of [
+      '/verkstad/se/stockholm',
+      '/en/verkstad/se/stockholm',
+      '/de/verkstad/de/berlin',
+      '/pl/verkstad/se',
+      '/pl/faq',
+      '/pl',
+    ]) {
+      expect(unpublishedLocaleRedirectPath(path)).toBeNull();
+    }
+  });
+
+  it('offers a visitor only languages the city page exists in', () => {
+    expect(selectableLocalesFor('/de/verkstad/de/berlin')).toEqual(['sv', 'en', 'de']);
+    expect(selectableLocalesFor('/verkstad/se/stockholm')).toEqual(['sv', 'en']);
+    expect(selectableLocalesFor('/verkstad/se')).toHaveLength(locales.length);
+    expect(selectableLocalesFor('/faq')).toHaveLength(locales.length);
   });
 });
 
