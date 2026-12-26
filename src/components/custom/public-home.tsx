@@ -7,7 +7,6 @@ import { headers } from 'next/headers';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { HomeCatalogue, type HomeOfferCard } from '@/components/custom/home-catalogue';
-import type { HeroCatalogueCounts } from '@/components/custom/home-hero';
 import { HOMEPAGE_SCHOOL_PREVIEW_LIMIT } from '@/lib/catalog-preview';
 import { orderCatalogue } from '@/lib/discovery/catalogue-rank-store';
 import {
@@ -18,18 +17,9 @@ import {
   publishedCars,
 } from '@/lib/discovery/dealerships';
 import { pickHomepageCars, pickHomepageParts } from '@/lib/discovery/homepage-offers';
-import {
-  countHeavySchools,
-  countPublicSchools,
-  listHomepageSchools,
-} from '@/lib/discovery/homepage-schools';
-import { publishedInspections } from '@/lib/discovery/inspections';
-import { publishedLeases } from '@/lib/discovery/leasing';
-import { publishedParking } from '@/lib/discovery/parking';
+import { listHomepageSchools } from '@/lib/discovery/homepage-schools';
 import { type ListedPart, listParts } from '@/lib/discovery/parts';
 import { publishedLessonSek } from '@/lib/discovery/published-lesson-order';
-import { publishedTaxiTraining } from '@/lib/discovery/taxi-training';
-import { publishedTires } from '@/lib/discovery/tires';
 import { visitorCatalogueRegionFromHeaders } from '@/lib/discovery/visitor-catalogue-region';
 import { absoluteUrl } from '@/lib/seo/alternates';
 import { dealerSearchPath } from '@/lib/seo/dealer-search-path';
@@ -37,21 +27,6 @@ import { jsonLdScript } from '@/lib/seo/json-ld';
 import { partsSearchPath } from '@/lib/seo/parts-search-path';
 import { parseHeroSearchCategory } from '@/lib/seo/school-search-path';
 import { schoolPath } from '@/lib/seo/school-slugs';
-
-// What the hero panel counts: every school the directory can show, not only
-// the preview below the fold, so the number matches the directory it links to.
-async function heroCounts(): Promise<HeroCatalogueCounts> {
-  const [schools, heavy] = await Promise.all([countPublicSchools(), countHeavySchools()]);
-  return {
-    schools,
-    heavy,
-    inspections: publishedInspections().length,
-    tires: publishedTires().length,
-    taxi: publishedTaxiTraining().length,
-    leasing: publishedLeases().length,
-    parking: publishedParking().length,
-  };
-}
 
 export async function PublicHome({ category }: { category?: string | null } = {}) {
   const t = await getTranslations('publicHome');
@@ -95,7 +70,6 @@ export async function PublicHome({ category }: { category?: string | null } = {}
         cars={await previewCars(region.countryCode)}
         parts={await previewParts(region.countryCode)}
         dealerCities={dealerCities()}
-        counts={await heroCounts().catch(() => null)}
         lessonFrom={lowestLessonSek(schools)}
         vehicleFrom={lowestVehicle()}
         schoolsEmptyLabel={filtered ? t('providers.filteredEmpty') : undefined}

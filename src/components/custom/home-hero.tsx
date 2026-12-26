@@ -21,18 +21,6 @@ const SEARCH_CATEGORIES = ['B', 'A', 'BE'] as const;
 
 // Category A is first among the chips because Swedish schools teach it beside
 // the car licence; the search itself keeps B first as the common case.
-const LIGHT_LICENCES = ['AM', 'A1', 'A2', 'A', 'B', 'BE'] as const;
-
-export type HeroCatalogueCounts = {
-  schools: number;
-  heavy: number;
-  inspections: number;
-  tires: number;
-  taxi: number;
-  leasing: number;
-  parking: number;
-};
-
 const POPULAR_LINKS = [
   { key: 'categoryA', href: schoolSearchPath('', 'A') },
   { key: 'inspection', href: '/besiktning' },
@@ -57,14 +45,12 @@ export function HomeHero({
   dealerCities,
   lessonFrom,
   vehicleFrom,
-  counts,
 }: {
   mode: HomeCatalogueMode;
   onModeChange: (mode: HomeCatalogueMode) => void;
   dealerCities: readonly string[];
   lessonFrom: number | null;
   vehicleFrom: { amount: number; currency: string } | null;
-  counts: HeroCatalogueCounts | null;
 }) {
   const t = useTranslations('publicHome.hero');
   const tHeavy = useTranslations('heavyVehiclesPage');
@@ -112,13 +98,13 @@ export function HomeHero({
 
   return (
     <section className="marketplace-hero dlu-hero border-b border-border">
-      <div className="container-page grid items-start gap-8 pt-4 pb-8 sm:pt-5 lg:grid-cols-[1.05fr_0.95fr] lg:pt-6 lg:pb-10">
+      <div className="container-page flex flex-col gap-8 pt-4 pb-8 sm:pt-5 lg:pt-6 lg:pb-10">
         <div className="dlu-hero-copy flex min-w-0 flex-col">
           <RotatingTitle
             lines={headlines}
-            className="marketplace-hero-title max-w-[16ch] font-display text-[2.6rem] leading-[1.02] tracking-[-0.035em] text-balance text-foreground sm:text-6xl xl:text-[4.25rem]"
+            className="marketplace-hero-title max-w-[26ch] font-display text-[2.6rem] leading-[1.02] tracking-[-0.035em] text-balance text-foreground sm:text-6xl xl:text-[5.5rem]"
           />
-          <p className="marketplace-reveal dlu-hero-in-2 mt-4 max-w-xl text-body text-muted-foreground">
+          <p className="marketplace-reveal dlu-hero-in-2 mt-4 max-w-2xl text-body text-muted-foreground">
             {t('body')}
           </p>
 
@@ -131,7 +117,7 @@ export function HomeHero({
                   ? t('search.labelDealer')
                   : t('search.label')
             }
-            className="marketplace-reveal dlu-hero-in-2 dlu-hero-search mt-8 grid w-full max-w-2xl gap-1 rounded-[1.25rem] border border-border bg-card p-2 sm:grid-cols-[auto_1fr_1.15fr_auto] sm:items-center sm:rounded-full sm:p-1.5 sm:pl-2"
+            className="marketplace-reveal dlu-hero-in-2 dlu-hero-search mt-8 grid w-full gap-1 rounded-[1.25rem] border border-border bg-card p-2 sm:grid-cols-[auto_1fr_1.15fr_auto] sm:items-center sm:rounded-full sm:p-1.5 sm:pl-2"
           >
             <fieldset className="flex min-w-0 flex-wrap gap-1 border-0 px-1 py-1 sm:px-1">
               <legend className="sr-only">{t('search.modeLabel')}</legend>
@@ -262,7 +248,7 @@ export function HomeHero({
                 {tHeavy('subtitle')}
               </p>
             ) : null}
-            <div className="grid gap-3 lg:hidden">
+            <div className="grid gap-3 sm:grid-cols-3">
               <FactLink
                 href="/reservdelar?buyer=owner"
                 label={t('facts.parts')}
@@ -289,7 +275,6 @@ export function HomeHero({
             </div>
           </div>
         </div>
-        <HeroCataloguePanel counts={counts} />
       </div>
     </section>
   );
@@ -304,71 +289,6 @@ function FactLink({ href, label, value }: { href: string; label: string; value: 
       <span className="block text-xs text-muted-foreground">{label}</span>
       <span className="mt-1 block font-display text-xl tracking-tight">{value}</span>
     </Link>
-  );
-}
-
-// Desktop-only: what the catalogue holds. Each line links to the catalogue it
-// counts, so the panel is navigation, not decoration.
-function HeroCataloguePanel({ counts }: { counts: HeroCatalogueCounts | null }) {
-  const t = useTranslations('publicHome.hero');
-  const locale = useLocale();
-  const number = (value: number) => new Intl.NumberFormat(locale).format(value);
-  const catalogues = [
-    { key: 'inspection', href: '/besiktning', count: counts?.inspections ?? 0 },
-    { key: 'tires', href: '/dack', count: counts?.tires ?? 0 },
-    { key: 'taxi', href: '/taxiutbildning', count: counts?.taxi ?? 0 },
-    { key: 'leasing', href: '/privatleasing', count: counts?.leasing ?? 0 },
-    { key: 'parking', href: '/parkering', count: counts?.parking ?? 0 },
-  ] as const;
-
-  return (
-    <aside
-      aria-labelledby="hero-panel-title"
-      className="marketplace-reveal dlu-hero-in-visual dlu-hero-panel hidden lg:block"
-    >
-      <p className="dlu-hero-panel-eyebrow">{t('panelEyebrow')}</p>
-      <h2 id="hero-panel-title" className="dlu-hero-panel-title">
-        {t('panelTitle')}
-      </h2>
-      <p className="dlu-hero-panel-body">{t('panelBody')}</p>
-
-      <div className="dlu-hero-panel-card">
-        <p className="dlu-hero-panel-label">{t('search.modeSchool')}</p>
-        <ul className="dlu-hero-panel-licences">
-          {LIGHT_LICENCES.map((code) => (
-            <li key={code}>
-              <Link href={schoolSearchPath('', code)} className="dlu-hero-licence">
-                {code}
-              </Link>
-            </li>
-          ))}
-        </ul>
-        {counts ? (
-          <p className="dlu-hero-panel-count">
-            <strong>{number(counts.schools)}</strong> {t('schoolLink')}
-          </p>
-        ) : null}
-        <Link href="/tung-trafik" className="dlu-hero-panel-link">
-          {t('popular.links.heavy')}
-          <span aria-hidden>→</span>
-        </Link>
-      </div>
-
-      <ul className="dlu-hero-panel-list">
-        {catalogues.map((item) => (
-          <li key={item.key}>
-            <Link href={item.href} className="dlu-hero-panel-row">
-              <span>{t(`popular.links.${item.key}`)}</span>
-              {counts ? (
-                <span className="dlu-hero-panel-row-count">{number(item.count)}</span>
-              ) : null}
-            </Link>
-          </li>
-        ))}
-      </ul>
-
-      <p className="dlu-hero-panel-note">{t('note')}</p>
-    </aside>
   );
 }
 
