@@ -3,7 +3,11 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { rememberCatalogueOpen } from '@/components/custom/catalogue-outbound-link';
-import { type HomeCatalogueMode, HomeHero } from '@/components/custom/home-hero';
+import {
+  type HeroCatalogueCounts,
+  type HomeCatalogueMode,
+  HomeHero,
+} from '@/components/custom/home-hero';
 import { InstructorPreview } from '@/components/custom/instructor-preview';
 import { SCHOOL_LISTING_GRID_CLASS } from '@/components/custom/school-listing-grid';
 import { LocaleLink as Link } from '@/components/locale-link';
@@ -30,6 +34,7 @@ export function HomeCatalogue({
   dealerCities,
   lessonFrom,
   vehicleFrom,
+  counts,
   schoolsEmptyLabel,
 }: {
   schools: InstructorFilteredItem[] | undefined;
@@ -38,6 +43,7 @@ export function HomeCatalogue({
   dealerCities: readonly string[];
   lessonFrom: number | null;
   vehicleFrom: { amount: number; currency: string } | null;
+  counts: HeroCatalogueCounts | null;
   schoolsEmptyLabel?: string;
 }) {
   const [mode, setMode] = useState<HomeCatalogueMode>('school');
@@ -72,6 +78,7 @@ export function HomeCatalogue({
         dealerCities={dealerCities}
         lessonFrom={lessonFrom}
         vehicleFrom={vehicleFrom}
+        counts={counts}
       />
       <section className="border-t border-border" data-catalogue-mode={mode}>
         <div className="container-page grid min-w-0 gap-6 py-10 lg:py-14">

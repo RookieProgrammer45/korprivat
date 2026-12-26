@@ -54,7 +54,7 @@
       "parking": "Aparcamiento",
       "sellCar": "Vender un coche",
       "workshops": "Talleres",
-    "schoolPlaces": "Autoescuelas"
+      "schoolPlaces": "Autoescuelas"
     },
     "language": {
       "sv": "Svenska",
@@ -2473,8 +2473,8 @@
       "marketplaceTag": "Precios de coches · Autoescuelas",
       "schoolCta": "Dirijo una autoescuela",
       "panelEyebrow": "Cómo funciona",
-      "panelTitle": "La autoescuela responde de la clase",
-      "panelBody": "Explora por ciudad y categoría. Abre la autoescuela y contacta con ella.",
+      "panelTitle": "La autoescuela da la clase",
+      "panelBody": "Explora por ciudad y categoría. Abre la escuela y contacta con ella.",
       "panelPoints": {
         "directory": "Los datos de la autoescuela y el precio publicado.",
         "prices": "Un precio publicado cuando la autoescuela ha añadido uno.",
@@ -2590,7 +2590,7 @@
       },
       "lead": "Gratis para todos. Pagas a la empresa.",
       "note": "Una ficha aquí no es una reserva ni un permiso.",
-      "schoolLink": "Dirijo una autoescuela",
+      "schoolLink": "autoescuelas en el catálogo",
       "chips": {
         "price": "Precio publicado en coronas",
         "cancellation": "Contacta con la autoescuela para las condiciones"
@@ -3931,11 +3931,7 @@
         "La autoescuela es dueña de sus datos. Un distintivo aparece solo cuando la comprobación está almacenada.",
         "Gratis. Pagas el precio de la autoescuela."
       ],
-      "facts": [
-        "Fundado en 2026",
-        "Stockholm, Suecia",
-        "Suecia primero"
-      ],
+      "facts": ["Fundado en 2026", "Stockholm, Suecia", "Suecia primero"],
       "closing": "Somos una empresa joven. Las primeras autoescuelas se están incluyendo ahora, y si nos escribes, responde una persona."
     },
     "promise": {

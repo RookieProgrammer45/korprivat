@@ -2664,3 +2664,167 @@ html.dark .dlu-school-photo {
   width: auto;
   flex: 0 0 auto;
 }
+
+/* ------------------------------------------------------------------ */
+/* Hero catalogue panel (desktop) — counts, not a photo                 */
+/* ------------------------------------------------------------------ */
+
+.dlu-hero-panel {
+  border: 1px solid rgba(19, 19, 18, 0.09);
+  border-radius: 1.25rem;
+  background: #ece9e2;
+  padding: 1.75rem;
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  min-height: 32rem;
+}
+
+html.dark .dlu-hero-panel {
+  background: #1a1a18;
+  border-color: rgba(244, 242, 237, 0.1);
+}
+
+.dlu-hero-panel-eyebrow {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dlu-ink-faint);
+}
+
+html.dark .dlu-hero-panel-eyebrow {
+  color: var(--muted-foreground);
+}
+
+.dlu-hero-panel-title {
+  margin: 0;
+  font-family: var(--font-display-face);
+  font-size: 1.5rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+}
+
+.dlu-hero-panel-body {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+.dlu-hero-panel-card {
+  border: 1px solid rgba(19, 19, 18, 0.09);
+  border-radius: 1rem;
+  background: #fff;
+  padding: 1rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+html.dark .dlu-hero-panel-card {
+  background: var(--card);
+  border-color: rgba(244, 242, 237, 0.1);
+}
+
+.dlu-hero-panel-label {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.dlu-hero-panel-licences {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dlu-hero-licence {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(19, 19, 18, 0.14);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.dlu-hero-licence:hover {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+.dlu-hero-panel-count {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+.dlu-hero-panel-count strong {
+  font-family: var(--font-display-face);
+  font-size: 1.25rem;
+  color: var(--foreground);
+}
+
+.dlu-hero-panel-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.dlu-hero-panel-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(19, 19, 18, 0.09);
+}
+
+html.dark .dlu-hero-panel-list {
+  border-color: rgba(244, 242, 237, 0.1);
+}
+
+.dlu-hero-panel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.75rem;
+  border-bottom: 1px solid rgba(19, 19, 18, 0.09);
+  font-size: 0.9375rem;
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+html.dark .dlu-hero-panel-row {
+  border-color: rgba(244, 242, 237, 0.1);
+}
+
+.dlu-hero-panel-row:hover {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.dlu-hero-panel-row-count {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+}
+
+.dlu-hero-panel-note {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}

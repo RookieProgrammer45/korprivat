@@ -1,12 +1,12 @@
 // Search-first entry. The heading cycles the catalogue lines. The search
 // stays on the catalogue the visitor just chose.
-// Inspection, tires, taxi, leasing and parking stay as chips. The photograph
-// stays on desktop, with those comparison paths on top of it.
+// Desktop shows what the catalogue holds beside the search, not a photograph:
+// the learner can see the training and the comparisons that exist before
+// typing, and no price sits on an image without its collection date.
 
 'use client';
 
 import { ChevronDown, Search, Truck } from 'lucide-react';
-import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { type FormEvent, useId, useState } from 'react';
@@ -19,7 +19,22 @@ import { SEARCH_CITIES, schoolSearchPath } from '@/lib/seo/school-search-path';
 
 const SEARCH_CATEGORIES = ['B', 'A', 'BE'] as const;
 
+// Category A is first among the chips because Swedish schools teach it beside
+// the car licence; the search itself keeps B first as the common case.
+const LIGHT_LICENCES = ['AM', 'A1', 'A2', 'A', 'B', 'BE'] as const;
+
+export type HeroCatalogueCounts = {
+  schools: number;
+  heavy: number;
+  inspections: number;
+  tires: number;
+  taxi: number;
+  leasing: number;
+  parking: number;
+};
+
 const POPULAR_LINKS = [
+  { key: 'categoryA', href: schoolSearchPath('', 'A') },
   { key: 'inspection', href: '/besiktning' },
   { key: 'tires', href: '/dack' },
   { key: 'workshops', href: '/verkstad' },
@@ -42,12 +57,14 @@ export function HomeHero({
   dealerCities,
   lessonFrom,
   vehicleFrom,
+  counts,
 }: {
   mode: HomeCatalogueMode;
   onModeChange: (mode: HomeCatalogueMode) => void;
   dealerCities: readonly string[];
   lessonFrom: number | null;
   vehicleFrom: { amount: number; currency: string } | null;
+  counts: HeroCatalogueCounts | null;
 }) {
   const t = useTranslations('publicHome.hero');
   const tHeavy = useTranslations('heavyVehiclesPage');
@@ -272,75 +289,86 @@ export function HomeHero({
             </div>
           </div>
         </div>
-        <aside className="marketplace-reveal dlu-hero-in-visual dlu-hero-visual relative hidden min-h-[28rem] overflow-hidden rounded-[1.25rem] border border-border lg:block lg:min-h-[32rem]">
-          <Image
-            src="/images/hero-lesson.jpg"
-            alt={t('imageAlt')}
-            fill
-            priority
-            sizes="(min-width: 1024px) 28rem, 0px"
-            className="object-cover"
-          />
-          <div className="absolute inset-x-5 bottom-5 grid gap-3">
-            <FactLink
-              href="/reservdelar?buyer=owner"
-              overlay
-              label={t('facts.parts')}
-              value={t('facts.partsFallback')}
-            />
-            <FactLink
-              href="/locations/se"
-              overlay
-              label={t('facts.lesson')}
-              value={
-                lessonFrom
-                  ? t('facts.from', { price: money(lessonFrom, 'SEK') })
-                  : t('facts.lessonFallback')
-              }
-            />
-            <FactLink
-              href="/bilhandlare"
-              overlay
-              late
-              label={t('facts.vehicle')}
-              value={
-                vehicleFrom
-                  ? t('facts.from', { price: money(vehicleFrom.amount, vehicleFrom.currency) })
-                  : t('facts.vehicleFallback')
-              }
-            />
-          </div>
-        </aside>
+        <HeroCataloguePanel counts={counts} />
       </div>
     </section>
   );
 }
 
-function FactLink({
-  href,
-  label,
-  value,
-  overlay = false,
-  late = false,
-}: {
-  href: string;
-  label: string;
-  value: string;
-  overlay?: boolean;
-  late?: boolean;
-}) {
+function FactLink({ href, label, value }: { href: string; label: string; value: string }) {
   return (
     <Link
       href={href}
-      className={
-        overlay
-          ? `dlu-hero-fact rounded-2xl border border-white/30 bg-white/90 px-4 py-3 text-foreground backdrop-blur-sm ${late ? 'dlu-hero-fact-late' : ''}`
-          : 'rounded-[1.25rem] border border-border bg-card px-4 py-3 text-foreground'
-      }
+      className="rounded-[1.25rem] border border-border bg-card px-4 py-3 text-foreground"
     >
       <span className="block text-xs text-muted-foreground">{label}</span>
       <span className="mt-1 block font-display text-xl tracking-tight">{value}</span>
     </Link>
+  );
+}
+
+// Desktop-only: what the catalogue holds. Each line links to the catalogue it
+// counts, so the panel is navigation, not decoration.
+function HeroCataloguePanel({ counts }: { counts: HeroCatalogueCounts | null }) {
+  const t = useTranslations('publicHome.hero');
+  const locale = useLocale();
+  const number = (value: number) => new Intl.NumberFormat(locale).format(value);
+  const catalogues = [
+    { key: 'inspection', href: '/besiktning', count: counts?.inspections ?? 0 },
+    { key: 'tires', href: '/dack', count: counts?.tires ?? 0 },
+    { key: 'taxi', href: '/taxiutbildning', count: counts?.taxi ?? 0 },
+    { key: 'leasing', href: '/privatleasing', count: counts?.leasing ?? 0 },
+    { key: 'parking', href: '/parkering', count: counts?.parking ?? 0 },
+  ] as const;
+
+  return (
+    <aside
+      aria-labelledby="hero-panel-title"
+      className="marketplace-reveal dlu-hero-in-visual dlu-hero-panel hidden lg:block"
+    >
+      <p className="dlu-hero-panel-eyebrow">{t('panelEyebrow')}</p>
+      <h2 id="hero-panel-title" className="dlu-hero-panel-title">
+        {t('panelTitle')}
+      </h2>
+      <p className="dlu-hero-panel-body">{t('panelBody')}</p>
+
+      <div className="dlu-hero-panel-card">
+        <p className="dlu-hero-panel-label">{t('search.modeSchool')}</p>
+        <ul className="dlu-hero-panel-licences">
+          {LIGHT_LICENCES.map((code) => (
+            <li key={code}>
+              <Link href={schoolSearchPath('', code)} className="dlu-hero-licence">
+                {code}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        {counts ? (
+          <p className="dlu-hero-panel-count">
+            <strong>{number(counts.schools)}</strong> {t('schoolLink')}
+          </p>
+        ) : null}
+        <Link href="/tung-trafik" className="dlu-hero-panel-link">
+          {t('popular.links.heavy')}
+          <span aria-hidden>→</span>
+        </Link>
+      </div>
+
+      <ul className="dlu-hero-panel-list">
+        {catalogues.map((item) => (
+          <li key={item.key}>
+            <Link href={item.href} className="dlu-hero-panel-row">
+              <span>{t(`popular.links.${item.key}`)}</span>
+              {counts ? (
+                <span className="dlu-hero-panel-row-count">{number(item.count)}</span>
+              ) : null}
+            </Link>
+          </li>
+        ))}
+      </ul>
+
+      <p className="dlu-hero-panel-note">{t('note')}</p>
+    </aside>
   );
 }
 

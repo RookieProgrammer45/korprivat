@@ -54,7 +54,7 @@
       "parking": "Pysäköinti",
       "sellCar": "Myy auto",
       "workshops": "Korjaamot",
-    "schoolPlaces": "Autokoulut"
+      "schoolPlaces": "Autokoulut"
     },
     "language": {
       "sv": "Svenska",
@@ -2473,7 +2473,7 @@
       "marketplaceTag": "Auton hinnat · Autokoulut",
       "schoolCta": "Pidän autokoulua",
       "panelEyebrow": "Näin se toimii",
-      "panelTitle": "Koulu vastaa ajotunnista",
+      "panelTitle": "Koulu vastaa oppitunnista",
       "panelBody": "Selaa kaupungin ja luokan mukaan. Avaa koulu ja ota yhteyttä.",
       "panelPoints": {
         "directory": "Koulun tiedot ja julkaistu hinta.",
@@ -2590,7 +2590,7 @@
       },
       "lead": "Ilmainen kaikille. Maksat yritykselle.",
       "note": "Listaus tässä ei ole varaus eikä lupa.",
-      "schoolLink": "Pidän autokoulua",
+      "schoolLink": "koulua luettelossa",
       "chips": {
         "price": "Julkaistu hinta kruunuina",
         "cancellation": "Kysy ehdot koululta"
@@ -3931,11 +3931,7 @@
         "Koulu omistaa tietonsa. Merkki näkyy vain, kun tarkistus on tallennettu.",
         "Ilmainen käyttää. Maksat koulun hinnan."
       ],
-      "facts": [
-        "Perustettu 2026",
-        "Stockholm, Ruotsi",
-        "Ruotsi ensin"
-      ],
+      "facts": ["Perustettu 2026", "Stockholm, Ruotsi", "Ruotsi ensin"],
       "closing": "Olemme nuori yritys. Ensimmäisiä kouluja listataan nyt, ja jos kirjoitat meille, ihminen vastaa."
     },
     "promise": {

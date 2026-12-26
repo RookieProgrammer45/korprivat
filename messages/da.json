@@ -54,7 +54,7 @@
       "parking": "Parkering",
       "sellCar": "Sælg bil",
       "workshops": "Værksteder",
-    "schoolPlaces": "Køreskoler"
+      "schoolPlaces": "Køreskoler"
     },
     "language": {
       "sv": "Svenska",
@@ -2473,8 +2473,8 @@
       "marketplaceTag": "Bilpriser · Køreskoler",
       "schoolCta": "Jeg driver en skole",
       "panelEyebrow": "Sådan fungerer det",
-      "panelTitle": "Skolen står for undervisningen",
-      "panelBody": "Gå efter by og kategori. Åbn skolen, og kontakt dem.",
+      "panelTitle": "Skolen står for lektionen",
+      "panelBody": "Bladr efter by og kategori. Åbn skolen og kontakt dem.",
       "panelPoints": {
         "directory": "Skolens oplysninger og offentliggjorte pris.",
         "prices": "En offentliggjort pris, når skolen har angivet en.",
@@ -2590,7 +2590,7 @@
       },
       "lead": "Gratis for alle. Du betaler virksomheden.",
       "note": "En liste her er hverken en bestilling eller en tilladelse.",
-      "schoolLink": "Jeg driver en skole",
+      "schoolLink": "skoler i kataloget",
       "chips": {
         "price": "Offentliggjort pris i kroner",
         "cancellation": "Kontakt skolen om vilkår"
@@ -3931,11 +3931,7 @@
         "Skolen eier detaljene sine. Et merke vises bare når sjekken er lagret.",
         "Gratis at bruge. Du betaler skolens pris."
       ],
-      "facts": [
-        "Grunnlagt 2026",
-        "Stockholm, Sverige",
-        "Sverige først"
-      ],
+      "facts": ["Grunnlagt 2026", "Stockholm, Sverige", "Sverige først"],
       "closing": "Vi er en ung virksomhed. De første skoler bliver lagt op nu, og hvis du skriver til os, svarer et menneske."
     },
     "promise": {

@@ -54,7 +54,7 @@
       "parking": "Stationnement",
       "sellCar": "Vendre une voiture",
       "workshops": "Garages",
-    "schoolPlaces": "Auto-écoles"
+      "schoolPlaces": "Auto-écoles"
     },
     "language": {
       "sv": "Svenska",
@@ -2473,8 +2473,8 @@
       "marketplaceTag": "Prix des voitures · Auto-écoles",
       "schoolCta": "Je dirige une auto-école",
       "panelEyebrow": "Comment ça marche",
-      "panelTitle": "L’auto-école est responsable de la leçon",
-      "panelBody": "Parcourez par ville et catégorie. Ouvrez l’auto-école et contactez-la.",
+      "panelTitle": "L'auto-école assure la leçon",
+      "panelBody": "Parcourez par ville et catégorie. Ouvrez l'école et contactez-la.",
       "panelPoints": {
         "directory": "Les informations de l’auto-école et le prix publié.",
         "prices": "Un prix publié lorsque l’auto-école en a ajouté un.",
@@ -2590,7 +2590,7 @@
       },
       "lead": "Gratuit pour tous. Vous payez l'entreprise.",
       "note": "Une fiche ici n'est ni une réservation ni une autorisation.",
-      "schoolLink": "Je dirige une auto-école",
+      "schoolLink": "auto-écoles au catalogue",
       "chips": {
         "price": "Prix publié en couronnes",
         "cancellation": "Contactez l’auto-école pour les conditions"
@@ -3931,11 +3931,7 @@
         "L’école est maîtresse de ses informations. Un badge n’apparaît que lorsque le contrôle est enregistré.",
         "Gratuit à utiliser. Vous payez le prix de l’école."
       ],
-      "facts": [
-        "Fondé en 2026",
-        "Stockholm, Suède",
-        "La Suède d’abord"
-      ],
+      "facts": ["Fondé en 2026", "Stockholm, Suède", "La Suède d’abord"],
       "closing": "Nous sommes une jeune entreprise. Les premières écoles sont référencées en ce moment, et si vous nous écrivez, une personne vous répond."
     },
     "promise": {

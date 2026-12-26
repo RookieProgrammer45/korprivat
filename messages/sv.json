@@ -54,7 +54,7 @@
       "parking": "Parkering",
       "sellCar": "Sälj bil",
       "workshops": "Verkstäder",
-    "schoolPlaces": "Trafikskolor"
+      "schoolPlaces": "Trafikskolor"
     },
     "language": {
       "sv": "Svenska",
@@ -2590,7 +2590,7 @@
       },
       "lead": "Gratis för alla. Du betalar företaget.",
       "note": "En lista här är ingen bokning och inget tillstånd.",
-      "schoolLink": "Jag driver en skola",
+      "schoolLink": "skolor i katalogen",
       "chips": {
         "price": "Publicerat pris i kronor",
         "cancellation": "Kontakta skolan för villkor"
@@ -3931,11 +3931,7 @@
         "Skolan äger sina uppgifter. Ett märke visas bara när kontrollen finns sparad.",
         "Gratis att använda. Du betalar skolans pris."
       ],
-      "facts": [
-        "Grundat 2026",
-        "Stockholm, Sverige",
-        "Sverige först"
-      ],
+      "facts": ["Grundat 2026", "Stockholm, Sverige", "Sverige först"],
       "closing": "Vi är ett ungt bolag. De första skolorna listas just nu, och skriver du till oss svarar en människa, inte en robot."
     },
     "promise": {

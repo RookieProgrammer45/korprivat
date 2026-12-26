@@ -54,7 +54,7 @@
       "parking": "Parkowanie",
       "sellCar": "Sprzedaj auto",
       "workshops": "Warsztaty",
-    "schoolPlaces": "Szkoły jazdy"
+      "schoolPlaces": "Szkoły jazdy"
     },
     "language": {
       "sv": "Svenska",
@@ -2473,8 +2473,8 @@
       "marketplaceTag": "Ceny aut · Szkoły jazdy",
       "schoolCta": "Prowadzę szkołę",
       "panelEyebrow": "Jak to działa",
-      "panelTitle": "Szkoła stoi za lekcją",
-      "panelBody": "Przeglądaj według miasta i kategorii. Otwórz szkołę i skontaktuj się z nią.",
+      "panelTitle": "Szkoła prowadzi jazdy",
+      "panelBody": "Przeglądaj według miasta i kategorii. Otwórz szkołę i skontaktuj się.",
       "panelPoints": {
         "directory": "Dane szkoły i opublikowana cena.",
         "prices": "Opublikowana cena, gdy szkoła ją dodała.",
@@ -2590,7 +2590,7 @@
       },
       "lead": "Za darmo dla wszystkich. Płacisz firmie.",
       "note": "Wpis tutaj nie jest rezerwacją ani zezwoleniem.",
-      "schoolLink": "Prowadzę szkołę",
+      "schoolLink": "szkół w katalogu",
       "chips": {
         "price": "Opublikowana cena w koronach",
         "cancellation": "Zapytaj szkołę o warunki"
@@ -3931,11 +3931,7 @@
         "Szkoła jest właścicielem swoich danych. Odznaka pojawia się tylko wtedy, gdy sprawdzenie jest zapisane.",
         "Bezpłatnie. Płacisz cenę szkoły."
       ],
-      "facts": [
-        "Założono w 2026",
-        "Stockholm, Szwecja",
-        "Najpierw Szwecja"
-      ],
+      "facts": ["Założono w 2026", "Stockholm, Szwecja", "Najpierw Szwecja"],
       "closing": "Jesteśmy młodą firmą. Pierwsze szkoły są właśnie wpisywane, a gdy napiszesz, odpowiada człowiek."
     },
     "promise": {

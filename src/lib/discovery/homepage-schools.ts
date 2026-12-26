@@ -10,6 +10,7 @@ import { prisma } from '@/lib/db';
 import { assemblePublicDirectoryItems } from '@/lib/discovery/public-listing';
 import { compareByPublishedLessonPrice } from '@/lib/discovery/published-lesson-order';
 import {
+  heavyListingWhere,
   lightCatalogueWhere,
   motorcycleListingWhere,
   publishesMotorcycle,
@@ -19,6 +20,18 @@ import {
   type VisitorCatalogueRegion,
 } from '@/lib/discovery/visitor-catalogue-region';
 import { heroCategoryMatches, parseHeroSearchCategory } from '@/lib/seo/school-search-path';
+
+/** Schools the public directory can show, for the hero panel count. */
+export async function countPublicSchools(): Promise<number> {
+  return prisma.instructor.count({ where: await buildVerifiedProviderActivationWhere() });
+}
+
+/** Schools that publish truck, bus or YKB training. */
+export async function countHeavySchools(): Promise<number> {
+  return prisma.instructor.count({
+    where: { AND: [await buildVerifiedProviderActivationWhere(), heavyListingWhere('all')] },
+  });
+}
 
 /** Scan enough rows to fill 20 after country/region ranking. */
 const WINDOW = 800;

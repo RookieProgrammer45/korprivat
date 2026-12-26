@@ -54,7 +54,7 @@
       "parking": "Parking",
       "sellCar": "Sell a car",
       "workshops": "Workshops",
-    "schoolPlaces": "Driving schools"
+      "schoolPlaces": "Driving schools"
     },
     "language": {
       "sv": "Svenska",
@@ -2473,8 +2473,8 @@
       "marketplaceTag": "Car prices · Driving schools",
       "schoolCta": "I run a school",
       "panelEyebrow": "How it works",
-      "panelTitle": "The school stands behind the lesson",
-      "panelBody": "Browse by city and category. Open the school and contact them.",
+      "panelTitle": "The school gives the lesson",
+      "panelBody": "Browse by city and category. Open the school and contact it.",
       "panelPoints": {
         "directory": "The school's details and published price.",
         "prices": "A published price when the school has added one.",
@@ -2590,7 +2590,7 @@
       },
       "lead": "Free for everyone. You pay the company.",
       "note": "A listing here is not a booking and not a permit.",
-      "schoolLink": "I run a school",
+      "schoolLink": "schools in the catalogue",
       "chips": {
         "price": "Published price in kronor",
         "cancellation": "Contact the school for terms"
@@ -3931,11 +3931,7 @@
         "The school owns its details. A badge appears only when the check is stored.",
         "Free to use. You pay the school's price."
       ],
-      "facts": [
-        "Founded 2026",
-        "Stockholm, Sweden",
-        "Sweden first"
-      ],
+      "facts": ["Founded 2026", "Stockholm, Sweden", "Sweden first"],
       "closing": "We're a young company. The first schools are being listed now, and if you write to us, a person answers."
     },
     "promise": {
