@@ -3,12 +3,15 @@ name: School prices refresh
 # Re-reads every school's own website and opens a pull request
 # with the new prices. Nothing goes live until the pull request is merged, so
 # a crawl that hit blocked or unreachable sites can be reviewed first.
-# Paused on request: no timer. Restore the commented block to resume.
-# on:
-#   schedule:
-#     - cron: '0 3 1 */2 *'
-#   workflow_dispatch:
+# Timer on for December 2026: a one-off run on the 30th, then the
+# every-other-month pattern resumes in January.
 on:
+  schedule:
+    - cron: '0 3 1 */2 *'
+    # One-off run on 30 December: the pattern above is every other month
+    # starting in January, so December would otherwise be skipped. Remove
+    # this line once the month is over.
+    - cron: '0 3 30 12 *'
   workflow_dispatch:
 
 permissions:

@@ -3,12 +3,15 @@ name: Taxi training prices refresh
 # Re-reads each school or authority price page. A page that cannot
 # be read keeps its previous amount. A successful re-read merges, so the phone
 # app and the desktop load the same prices.
-# Paused on request: no timer. Restore the commented block to resume.
-# on:
-#   schedule:
-#     - cron: '15 5 1 */2 *'
-#   workflow_dispatch:
+# Timer on for December 2026: a one-off run on the 30th, then the
+# every-other-month pattern resumes in January.
 on:
+  schedule:
+    - cron: '15 5 1 */2 *'
+    # One-off run on 30 December: the pattern above is every other month
+    # starting in January, so December would otherwise be skipped. Remove
+    # this line once the month is over.
+    - cron: '15 5 30 12 *'
   workflow_dispatch:
 
 permissions:

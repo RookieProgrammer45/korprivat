@@ -3,12 +3,15 @@ name: Parking prices refresh
 # Re-reads each city and operator page. A page that cannot be read
 # keeps its previous amount and the job stops, so a failed read is not merged.
 # A successful re-read merges, and the phone app and the desktop both load it.
-# Paused on request: no timer. Restore the commented block to resume.
-# on:
-#   schedule:
-#     - cron: '15 6 1 */2 *'
-#   workflow_dispatch:
+# Timer on for December 2026: a one-off run on the 30th, then the
+# every-other-month pattern resumes in January.
 on:
+  schedule:
+    - cron: '15 6 1 */2 *'
+    # One-off run on 30 December: the pattern above is every other month
+    # starting in January, so December would otherwise be skipped. Remove
+    # this line once the month is over.
+    - cron: '15 6 30 12 *'
   workflow_dispatch:
 
 permissions:
