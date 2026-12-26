@@ -65,12 +65,14 @@ function splitPathSuffix(path: string): { pathname: string; suffix: string } {
 export function localePath(locale: string, path: string): string {
   const { pathname, suffix } = splitPathSuffix(path);
   const { pathname: bare } = parseLocalePrefix(pathname || '/');
+  // Link straight to the English city page instead of through a redirect.
+  const target = isLocale(locale) && !selectableLocalesFor(bare).includes(locale) ? 'en' : locale;
   const prefixed =
-    !isLocale(locale) || locale === defaultLocale
+    !isLocale(target) || target === defaultLocale
       ? bare
       : bare === '/'
-        ? `/${locale}`
-        : `/${locale}${bare}`;
+        ? `/${target}`
+        : `/${target}${bare}`;
   return `${prefixed}${suffix}`;
 }
 
@@ -121,8 +123,7 @@ export function swedishOnlyRedirectPath(pathname: string): string | null {
   return null;
 }
 
-/** Swedish URL plus prefixed locales, except school profiles and Swedish-only guides. */
-const COUNTRY_LOCALE: Record<string, string> = {
+const COUNTRY_LOCALE: Record<string, Locale> = {
   se: 'sv',
   no: 'nb',
   dk: 'da',
@@ -139,24 +140,45 @@ const COUNTRY_LOCALE: Record<string, string> = {
   pl: 'pl',
 };
 
+/** Country page, or a city, region or place below it. Group 1 is the country. */
+const PLACE_PAGE =
+  /^\/(?:locations|verkstad|bilhandlare|reservdelar|dack|besiktning|trafikskolor|parkering|privatleasing|taxiutbildning)\/([a-z]{2})(\/[^/]+)?(?:\/|$)/;
+
+/**
+ * Languages a page is published in. The sitemap and hreflang both read this, so
+ * they cannot advertise different URLs.
+ */
+export function publishedLocalesFor(path: string): readonly Locale[] {
+  const { pathname } = parseLocalePrefix(splitPathSuffix(path).pathname);
+  if (isSchoolProfilePath(pathname) || isSwedishOnlySeoPath(pathname)) return [defaultLocale];
+  const country = PLACE_PAGE.exec(pathname)?.[1];
+  if (!country) return locales;
+  // Swedish, English, and the market's own language. All 11 locales per city
+  // is hundreds of thousands of near-duplicate URLs for crawlers to fetch.
+  const wanted = new Set<Locale>([defaultLocale, 'en', COUNTRY_LOCALE[country] ?? 'en']);
+  return locales.filter((locale) => wanted.has(locale));
+}
+
+/**
+ * Languages a visitor can pick on this page. Only city pages are limited:
+ * country pages stay readable in every language, they are just not advertised.
+ */
+export function selectableLocalesFor(path: string): readonly Locale[] {
+  const { pathname } = parseLocalePrefix(splitPathSuffix(path).pathname);
+  return PLACE_PAGE.exec(pathname)?.[2] ? publishedLocalesFor(pathname) : locales;
+}
+
+/** A city URL in a language it is not published in. The proxy sends it to English. */
+export function unpublishedLocaleRedirectPath(pathname: string): string | null {
+  const parsed = parseLocalePrefix(pathname);
+  if (!parsed.hadPrefix || selectableLocalesFor(parsed.pathname).includes(parsed.locale)) {
+    return null;
+  }
+  return `/en${parsed.pathname}`;
+}
+
 export function sitemapPathsFor(path: string): string[] {
   const { pathname: raw, suffix } = splitPathSuffix(path);
   const { pathname } = parseLocalePrefix(raw);
-  if (isSchoolProfilePath(pathname) || isSwedishOnlySeoPath(pathname))
-    return [`${pathname}${suffix}`];
-  const hub = /^\/locations\/([a-z]{2})(?:\/|$)/.exec(pathname);
-  const mapped =
-    /^\/(?:verkstad|bilhandlare|reservdelar|dack|besiktning|trafikskolor|parkering|privatleasing|taxiutbildning)\/([a-z]{2})(?:\/|$)/.exec(
-      pathname,
-    );
-  const country = hub?.[1] ?? mapped?.[1];
-  if (country) {
-    // Swedish, English, and the market's own language. All 11 locales per city
-    // is the same near-duplicate set the location hubs already dropped.
-    const wanted = new Set<string>([defaultLocale, 'en', COUNTRY_LOCALE[country] ?? 'en']);
-    return locales
-      .filter((locale) => wanted.has(locale))
-      .map((locale) => `${localePath(locale, pathname)}${suffix}`);
-  }
-  return locales.map((locale) => `${localePath(locale, pathname)}${suffix}`);
+  return publishedLocalesFor(pathname).map((locale) => `${localePath(locale, pathname)}${suffix}`);
 }

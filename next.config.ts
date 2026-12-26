@@ -28,11 +28,18 @@ import {
 } from './next.user-config';
 // Builds the Permissions-Policy value from appCapabilities (relative path: @/ won't resolve here).
 import { buildPermissionsPolicy } from './src/lib/permissions-policy';
+// Public pages Vercel may store, and the key that ties them to this deployment.
+import { publicCacheHeaderRules } from './src/lib/public-page-cache';
+
+// Empty outside Vercel. Without it nothing is stored and every page keeps its
+// per-request nonce, so the two can never disagree.
+const publicCacheKey = process.env.VERCEL_DEPLOYMENT_ID ?? process.env.VERCEL_GIT_COMMIT_SHA ?? '';
 
 const nextConfig: NextConfig = {
   ...userNextConfig,
   reactStrictMode: true,
   poweredByHeader: false,
+  env: { ...userNextConfig.env, PUBLIC_PAGE_CACHE_KEY: publicCacheKey },
 
   // D17: Cache Components OFF. Do not flip this on without platform review.
   // experimental: { cacheComponents: false } — intentionally omitted; default is off.
@@ -49,7 +56,7 @@ const nextConfig: NextConfig = {
   },
 
   // Security headers — MUST pass on day 1.
-  // CSP is set in `proxy.ts` because the nonce is per-request.
+  // CSP is set in `proxy.ts` because the nonce is chosen per request.
   async headers() {
     return [
       {
@@ -74,6 +81,9 @@ const nextConfig: NextConfig = {
           { key: 'Cross-Origin-Resource-Policy', value: 'same-origin' },
         ],
       },
+      // A page's own no-store header beats one set in the proxy, so the CDN
+      // lifetime has to be declared here as well.
+      ...(publicCacheKey ? publicCacheHeaderRules() : []),
     ];
   },
 };
