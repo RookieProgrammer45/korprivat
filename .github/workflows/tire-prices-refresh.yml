@@ -1,11 +1,14 @@
 name: Tire prices refresh
 
-# Re-reads each workshop price page every other month. A page that cannot be read
+# Re-reads each workshop price page. A page that cannot be read
 # keeps its previous amount. A successful re-read merges, so the phone app
 # and the desktop load the same prices.
+# Paused on request: no timer. Restore the commented block to resume.
+# on:
+#   schedule:
+#     - cron: '45 4 1 */2 *'
+#   workflow_dispatch:
 on:
-  schedule:
-    - cron: '45 4 1 */2 *'
   workflow_dispatch:
 
 permissions:
