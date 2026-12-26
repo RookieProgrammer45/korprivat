@@ -15,7 +15,8 @@ export type DashboardNavItemSpec = {
     | 'schoolInstructorsTab'
     | 'schoolBookingsTab'
     | 'schoolRevenueTab'
-    | 'schoolSettingsTab';
+    | 'schoolSettingsTab'
+    | 'workshopOverviewTab';
 };
 
 /**
@@ -26,6 +27,11 @@ export function buildDashboardNavItems(input: {
   role: MarketplaceRole;
   isSchoolOwner: boolean;
 }): DashboardNavItemSpec[] {
+  // A workshop owns one page: its catalogue details.
+  if (input.role === 'WORKSHOP') {
+    return [{ href: '/dashboard/workshop', labelKey: 'workshopOverviewTab' }];
+  }
+
   if (input.isSchoolOwner || input.role === 'SCHOOL') {
     return [
       { href: '/dashboard/school', labelKey: 'schoolOverviewTab' },

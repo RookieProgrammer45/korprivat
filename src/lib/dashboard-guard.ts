@@ -28,7 +28,8 @@ export type DashboardLeafPath =
   | '/dashboard/student'
   | '/dashboard/instructor'
   | '/dashboard/handledare'
-  | '/dashboard/school';
+  | '/dashboard/school'
+  | '/dashboard/workshop';
 
 /**
  * Map a marketplace role to its dashboard leaf path. Single source of
@@ -39,6 +40,7 @@ export function dashboardPathFor(role: MarketplaceRole): DashboardLeafPath {
   if (role === 'INSTRUCTOR') return '/dashboard/instructor';
   if (role === 'HANDLEDARE') return '/dashboard/handledare';
   if (role === 'SCHOOL') return '/dashboard/school';
+  if (role === 'WORKSHOP') return '/dashboard/workshop';
   return '/dashboard/student';
 }
 
@@ -118,7 +120,7 @@ export async function requireDashboardSession(nextPath: string): Promise<Dashboa
     });
   }
 
-  // UserProfile.role is STUDENT, INSTRUCTOR, HANDLEDARE, or SCHOOL.
+  // UserProfile.role is STUDENT, INSTRUCTOR, HANDLEDARE, SCHOOL or WORKSHOP.
   // Google OAuth still uses the narrower RoleEnum (STUDENT | INSTRUCTOR).
   // HANDLEDARE is committed by the clickwrap flow. A missing profile
   // self-heals to STUDENT.
@@ -130,7 +132,9 @@ export async function requireDashboardSession(nextPath: string): Promise<Dashboa
         ? 'INSTRUCTOR'
         : profile.role === 'SCHOOL'
           ? 'SCHOOL'
-          : 'STUDENT';
+          : profile.role === 'WORKSHOP'
+            ? 'WORKSHOP'
+            : 'STUDENT';
 
   return {
     userId,

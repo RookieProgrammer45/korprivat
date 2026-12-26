@@ -123,6 +123,8 @@ export async function createOrganization(input: {
   postcode?: string;
   ownerUserId: string;
   ownerEmail: string;
+  /** Which catalogue the business belongs to. Defaults to a driving school. */
+  businessType?: 'DRIVING_SCHOOL' | 'WORKSHOP';
 }): Promise<{ organization: Organization; membership: Membership }> {
   const organizationNumber = normalizeOrganizationNumber(input.organizationNumber);
   const name = input.name.trim();
@@ -140,6 +142,7 @@ export async function createOrganization(input: {
           postcode: input.postcode?.trim() || null,
           contactEmail,
           country: 'SE',
+          businessType: input.businessType ?? 'DRIVING_SCHOOL',
           verificationState: 'DRAFT',
         },
       });

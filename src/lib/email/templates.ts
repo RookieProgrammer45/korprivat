@@ -179,7 +179,7 @@ function appendImageUrl(text: string, imageUrl: string): string {
  */
 export function signedUpWelcomeEmail(input: {
   name: string;
-  role: 'STUDENT' | 'INSTRUCTOR' | 'HANDLEDARE' | 'SCHOOL';
+  role: 'STUDENT' | 'INSTRUCTOR' | 'HANDLEDARE' | 'SCHOOL' | 'WORKSHOP';
   dashboardUrl: string;
   imageUrl?: string;
 }): EmailContent {
@@ -197,6 +197,26 @@ export function signedUpWelcomeEmail(input: {
       heading,
       body: baseBody,
       cta: { label: 'Open your school dashboard', url: dashboardUrl },
+      footer: 'DriveLinkUp · launching in Sweden',
+    });
+    return {
+      subject: avatar
+        ? 'Your profile is set up — welcome to DriveLinkUp'
+        : 'Welcome to DriveLinkUp',
+      html: avatar ? injectAvatar(baseHtml, avatar) : baseHtml,
+      text: avatar ? appendImageUrl(baseText, avatar) : baseText,
+    };
+  }
+  if (role === 'WORKSHOP') {
+    const baseBody = [
+      `Your workshop account is live. Next: add the services you carry and the address learners should use, so your workshop shows the right details in the catalogue.`,
+      `DriveLinkUp lists workshops from OpenStreetMap. You do not need to be listed already — your details are reviewed before they replace the mapped entry.`,
+      avatar ? `Your profile is set up.` : null,
+    ].filter((line): line is string => line !== null);
+    const { html: baseHtml, text: baseText } = renderEmail({
+      heading,
+      body: baseBody,
+      cta: { label: 'Open your workshop dashboard', url: dashboardUrl },
       footer: 'DriveLinkUp · launching in Sweden',
     });
     return {

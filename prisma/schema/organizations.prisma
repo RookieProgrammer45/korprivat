@@ -8,6 +8,10 @@ model Organization {
   name               String
   slug               String   @unique
   organizationNumber String   @unique
+  // Which catalogue this business belongs to: DRIVING_SCHOOL or WORKSHOP.
+  // A workshop owns no Instructor listing; it appears in the mapped workshop
+  // catalogue and manages the details shown there.
+  businessType       String   @default("DRIVING_SCHOOL")
   vatNumber          String?
   address            String?
   postcode           String?
@@ -30,6 +34,7 @@ model Organization {
   listingBindings ListingOrgBinding[]
 
   @@index([verificationState])
+  @@index([businessType])
 }
 
 model Membership {

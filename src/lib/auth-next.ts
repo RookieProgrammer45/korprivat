@@ -10,8 +10,17 @@ export function sanitizeNext(raw: string | null | undefined): string | undefined
   return raw;
 }
 
-export function signupHrefWithNext(next: string | undefined): string {
-  return next ? `/signup?next=${encodeURIComponent(next)}` : '/signup';
+/**
+ * Signup URL, optionally pre-selecting a path. `role` matches the values
+ * /signup already understands (`school`, `workshop`, `student`, `instructor`),
+ * so the workshop owner lands on the workshop option instead of the list.
+ */
+export function signupHrefWithNext(next: string | undefined, role?: string): string {
+  const params = new URLSearchParams();
+  if (next) params.set('next', next);
+  if (role) params.set('role', role);
+  const query = params.toString();
+  return query ? `/signup?${query}` : '/signup';
 }
 
 export function loginHrefWithNext(next: string | undefined): string {

@@ -25,9 +25,23 @@ export type SchoolSignupCompleteResult =
   | { ok: true; next: string }
   | { ok: false; reason: 'not_school' | 'missing_fields' | 'org_conflict' };
 
+/** Business signup paths: a driving school or a car workshop. */
+const BUSINESS_PATHS = new Set(['SCHOOL', 'WORKSHOP']);
+
+const BUSINESS_HOME: Record<string, string> = {
+  SCHOOL: '/dashboard/school',
+  WORKSHOP: '/dashboard/workshop',
+};
+
+const BUSINESS_TYPE: Record<string, 'DRIVING_SCHOOL' | 'WORKSHOP'> = {
+  SCHOOL: 'DRIVING_SCHOOL',
+  WORKSHOP: 'WORKSHOP',
+};
+
 /**
- * Idempotent SCHOOL path finish: persist role SCHOOL, then Organization +
- * OWNER Membership if missing.
+ * Idempotent business signup finish: persist the role (SCHOOL or WORKSHOP),
+ * then Organization + OWNER Membership if missing. Both paths collect the same
+ * fields and differ only in the role and the catalogue the org belongs to.
  */
 export async function ensureSchoolSignupComplete(user: {
   id: string;
@@ -44,16 +58,20 @@ export async function ensureSchoolSignupComplete(user: {
       city: true,
     },
   });
-  if (profile?.signupPath !== 'SCHOOL') {
+  const path = profile?.signupPath ?? '';
+  if (!profile || !BUSINESS_PATHS.has(path)) {
     return { ok: false, reason: 'not_school' };
   }
+  const role = path === 'WORKSHOP' ? 'WORKSHOP' : 'SCHOOL';
 
   await prisma.userProfile.update({
     where: { userId: user.id },
-    data: { role: 'SCHOOL' },
+    data: { role },
   });
 
-  const schoolDestination = user.next?.startsWith('/invite/') ? user.next : '/dashboard/school';
+  const schoolDestination = user.next?.startsWith('/invite/')
+    ? user.next
+    : (BUSINESS_HOME[path] ?? '/dashboard/school');
 
   const existing = await listMembershipsForUser(user.id, { onlyActive: true });
   const alreadyMember = existing.some((m) => m.role === 'OWNER' || m.role === 'STAFF');
@@ -70,6 +88,7 @@ export async function ensureSchoolSignupComplete(user: {
         city: profile.city ?? undefined,
         ownerUserId: user.id,
         ownerEmail: user.email,
+        businessType: BUSINESS_TYPE[path] ?? 'DRIVING_SCHOOL',
       });
     } catch (err) {
       if (err instanceof OrgAlreadyExistsError) {
@@ -88,7 +107,7 @@ export async function ensureSchoolSignupComplete(user: {
     userId: user.id,
     email: user.email,
     name: user.name,
-    requestedRole: 'SCHOOL',
+    requestedRole: role,
   });
   return { ok: true, next: schoolDestination };
 }
@@ -106,6 +125,7 @@ async function homeForSignedInUser(userId: string): Promise<string> {
     select: { role: true },
   });
   const memberships = await listMembershipsForUser(userId, { onlyActive: true });
+  if (profile?.role === 'WORKSHOP') return '/dashboard/workshop';
   if (
     memberships.some((m) => m.role === 'OWNER' || m.role === 'STAFF') ||
     profile?.role === 'SCHOOL'
@@ -124,7 +144,7 @@ async function homeForSignedInUser(userId: string): Promise<string> {
 export async function resolveSignedInSignup(
   user: { id: string; email: string; name: string | null | undefined; emailVerified: boolean },
   resumeNext?: string,
-  requestedPath?: 'LEARNER' | 'SCHOOL' | 'INSTRUCTOR',
+  requestedPath?: 'LEARNER' | 'SCHOOL' | 'INSTRUCTOR' | 'WORKSHOP',
 ): Promise<SignedInSignupDisposition> {
   if (!user.emailVerified) {
     return { kind: 'continue_wizard' };
@@ -149,7 +169,7 @@ export async function resolveSignedInSignup(
 
   // A verified account that is not an in-progress school must not enter
   // learner verification from /signup?role=school.
-  if (requestedPath === 'SCHOOL') {
+  if (requestedPath === 'SCHOOL' || requestedPath === 'WORKSHOP') {
     return {
       kind: 'already_signed_in',
       home: await homeForSignedInUser(user.id),
@@ -396,7 +416,8 @@ export async function requireSignupPrerequisites(
     return;
   }
 
-  if (role === 'SCHOOL') {
+  // Businesses (a driving school or a car workshop) enter via Membership.
+  if (role === 'SCHOOL' || role === 'WORKSHOP') {
     return;
   }
 

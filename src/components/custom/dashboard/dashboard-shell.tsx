@@ -41,6 +41,8 @@ const BADGE_TINT: Record<DashboardShellRole, string> = {
     'border-blue-500/25 bg-blue-500/10 text-blue-800 dark:border-blue-400/30 dark:bg-blue-400/10 dark:text-blue-200',
   school:
     'border-stone-500/25 bg-stone-500/10 text-stone-800 dark:border-stone-400/30 dark:bg-stone-400/10 dark:text-stone-200',
+  workshop:
+    'border-amber-500/25 bg-amber-500/10 text-amber-800 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-200',
   admin:
     'border-red-500/25 bg-red-500/10 text-red-800 dark:border-red-400/30 dark:bg-red-400/10 dark:text-red-200',
 };

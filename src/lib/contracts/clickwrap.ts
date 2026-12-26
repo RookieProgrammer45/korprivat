@@ -22,7 +22,7 @@ export const HANDLEDARE_TERMS_VERSION = 'v1.1.0';
  *  @/lib/contracts/auth stays STUDENT | INSTRUCTOR for Google/Facebook
  *  OAuth. SCHOOL is written by POST /api/signup/start. HANDLEDARE still
  *  lands through /api/clickwrap. */
-export type MarketplaceRole = 'STUDENT' | 'INSTRUCTOR' | 'HANDLEDARE' | 'SCHOOL';
+export type MarketplaceRole = 'STUDENT' | 'INSTRUCTOR' | 'HANDLEDARE' | 'SCHOOL' | 'WORKSHOP';
 
 /** POST /api/clickwrap body. */
 export const ClickwrapAccept = z.object({

@@ -26,9 +26,12 @@ export async function generateMetadata(): Promise<Metadata> {
 
 function resolveInitialPath(
   role: string | undefined,
-): 'LEARNER' | 'SCHOOL' | 'INSTRUCTOR' | undefined {
+): 'LEARNER' | 'SCHOOL' | 'INSTRUCTOR' | 'WORKSHOP' | undefined {
+  // "instructor" and "school" both mean the driving-school path: independent
+  // instructors join through a school.
   if (role === 'instructor') return 'SCHOOL';
   if (role === 'school') return 'SCHOOL';
+  if (role === 'workshop' || role === 'bilverkstad') return 'WORKSHOP';
   if (role === 'student') return 'LEARNER';
   return undefined;
 }

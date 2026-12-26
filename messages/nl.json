@@ -1097,21 +1097,18 @@
     "divider": {
       "or": "or"
     },
-    "visual": {
-      "label": "Rijlessen",
-      "role": "carrousel",
-      "goTo": "Toon foto {n}",
-      "lessonAlt": "Een bestuurder die het stuur vasthoudt op een weg in de schemering",
-      "schoolAlt": "{name} in {city}"
-    },
     "signIn": {
-      "title": "Log in",
-      "subtitle": "Welcome back to DriveLinkUp.",
+      "title": "Inloggen bij DriveLinkUp",
+      "subtitle": "Welkom terug. Log in met hetzelfde e-mailadres als waarmee je het account hebt gemaakt.",
       "submit": "Continue",
       "submitting": "Signing in…",
       "forgotPassword": "Forgot password?",
       "switchToSignupLead": "Don't have an account?",
       "switchToSignup": "Sign up",
+      "ownerTitle": "Do you own a business in the catalogue?",
+      "ownerBody": "Create an account for the business instead. Workshops and driving schools each have their own.",
+      "ownerSchool": "I run a driving school",
+      "ownerWorkshop": "I run a car workshop",
       "fields": {
         "emailLabel": "E-mail",
         "emailPlaceholder": "you@example.com",
@@ -1121,11 +1118,6 @@
       "errors": {
         "invalidCredentials": "Email or password didn't match. Try again.",
         "generic": "Could not sign in. Please try again."
-      },
-      "visual": {
-        "label": "Schools in the directory",
-        "fallbackAlt": "Een bestuurder die het stuur vasthoudt op een weg in de schemering",
-        "schoolAlt": "{name} in {city}"
       }
     },
     "forgotPassword": {
@@ -1176,6 +1168,8 @@
       "accountLeadLearner": "Find lessons at driving schools. Compare published prices and contact the school.",
       "accountTitleSchool": "Vermeld je rijschool",
       "accountLeadSchool": "Add your school details so learners can find you.",
+      "accountTitleWorkshop": "Your workshop",
+      "accountLeadWorkshop": "Tell us about the workshop. We review the details before they replace the mapped entry.",
       "accountTitleInstructor": "Create your instructor account",
       "accountLeadInstructor": "Teach as an approved driving instructor (trafiklärare) affiliated with a driving school.",
       "submit": "Continue",
@@ -1202,6 +1196,8 @@
         "roleInstructor": "Ik geef les bij een rijschool",
         "roleLearnerDesc": "Compare driving schools. You must be at least 16.",
         "roleSchoolDesc": "List your driving school with prices and details. Learners compare and contact you.",
+        "roleWorkshop": "I run a car workshop",
+        "roleWorkshopDesc": "Show your workshop in the catalogue. Customers find you and get in touch.",
         "roleInstructorDesc": "You join through the school you teach for. The school's permission sets what you can offer.",
         "learnerSection": "Learner details",
         "schoolSection": "School details",
@@ -1213,6 +1209,8 @@
         "cityLabel": "Stad",
         "cityPlaceholder": "Stockholm…",
         "schoolNameLabel": "Rijschoolnaam",
+        "workshopNameLabel": "Workshop name",
+        "workshopNamePlaceholder": "The workshop in Solna",
         "schoolNamePlaceholder": "Stockholm Trafikskola…",
         "organizationNumberLabel": "Organisatienummer",
         "organizationNumberPlaceholder": "556000-0000…",
@@ -1521,12 +1519,14 @@
         "learner": "My overview",
         "instructor": "Instructor overview",
         "school": "School overview",
+        "workshop": "Workshop overview",
         "admin": "Admin overview"
       },
       "badge": {
         "learner": "Learner",
         "instructor": "Instructor",
         "school": "Rijschool",
+        "workshop": "Workshop",
         "admin": "Admin"
       }
     },
@@ -1543,6 +1543,7 @@
       "overviewTab": "Overview",
       "availabilityTab": "Beschikbaarheid",
       "schoolOverviewTab": "Overview",
+      "workshopOverviewTab": "Workshop",
       "schoolInstructorsTab": "Instructeurs",
       "schoolBookingsTab": "Bookings",
       "schoolRevenueTab": "Revenue",
@@ -4014,6 +4015,28 @@
         "INTENSIVKURS": "Intensieve cursus"
       }
     }
+  },
+  "dashboardWorkshop": {
+    "title": "Workshop dashboard",
+    "eyebrow": "Car workshop",
+    "welcome": "Welcome, {name}",
+    "intro": "This page holds the details shown in the workshop catalogue. It has no booking surface.",
+    "detailsTitle": "Details",
+    "fieldName": "Name",
+    "fieldOrgNumber": "Org. no.",
+    "fieldCity": "Town",
+    "fieldAddress": "Address",
+    "missing": "Missing",
+    "detailsIncomplete": "Add a town and an address so customers find the right place.",
+    "catalogueTitle": "In the catalogue",
+    "catalogueBody": "Workshops are listed from OpenStreetMap. Your details are reviewed before they replace the mapped entry.",
+    "catalogueExpectation": "A listing is not a booking and not a verified permit.",
+    "servicesTitle": "Services",
+    "servicesBody": "Say which services you carry. We show only what you state yourself.",
+    "staffNote": "Only the owner can change the details.",
+    "verificationDraft": "Draft",
+    "verificationPending": "Under review",
+    "verificationApproved": "Verified"
   },
   "dashboardNav": {
     "ariaLabel": "User menu",

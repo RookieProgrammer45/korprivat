@@ -9,11 +9,11 @@ import {
 } from '@/lib/signup-eligibility';
 
 /** Persisted auth role (UserProfile.role). */
-export const SignupRole = z.enum(['STUDENT', 'INSTRUCTOR', 'HANDLEDARE', 'SCHOOL']);
+export const SignupRole = z.enum(['STUDENT', 'INSTRUCTOR', 'HANDLEDARE', 'SCHOOL', 'WORKSHOP']);
 export type SignupRole = z.infer<typeof SignupRole>;
 
 /** UI signup path — learner / school / certified instructor. */
-export const SignupPath = z.enum(['LEARNER', 'SCHOOL', 'INSTRUCTOR']);
+export const SignupPath = z.enum(['LEARNER', 'SCHOOL', 'INSTRUCTOR', 'WORKSHOP']);
 export type SignupPath = z.infer<typeof SignupPath>;
 
 export const SignupPrerequisite = z.enum(['photo', 'license', 'clickwrap', 'complete']);

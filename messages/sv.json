@@ -1097,21 +1097,18 @@
     "divider": {
       "or": "eller"
     },
-    "visual": {
-      "label": "Körlektioner",
-      "role": "karusell",
-      "goTo": "Visa bild {n}",
-      "lessonAlt": "En förare håller ratten i skymning",
-      "schoolAlt": "{name} i {city}"
-    },
     "signIn": {
-      "title": "Logga in",
-      "subtitle": "Välkommen tillbaka till DriveLinkUp.",
+      "title": "Logga in på DriveLinkUp",
+      "subtitle": "Välkommen tillbaka. Logga in med samma e-post som du skapade kontot med.",
       "submit": "Fortsätt",
       "submitting": "Loggar in…",
       "forgotPassword": "Glömt lösenord?",
       "switchToSignupLead": "Inget konto ännu?",
       "switchToSignup": "Skapa konto",
+      "ownerTitle": "Äger du en verksamhet i katalogen?",
+      "ownerBody": "Skapa ett konto för verksamheten i stället. Verkstäder och trafikskolor har egna konton.",
+      "ownerSchool": "Jag driver en trafikskola",
+      "ownerWorkshop": "Jag driver en bilverkstad",
       "fields": {
         "emailLabel": "E-post",
         "emailPlaceholder": "du@example.com",
@@ -1121,11 +1118,6 @@
       "errors": {
         "invalidCredentials": "E-post eller lösenord stämmer inte. Försök igen.",
         "generic": "Kunde inte logga in. Försök igen."
-      },
-      "visual": {
-        "label": "Skolor i katalogen",
-        "fallbackAlt": "En förare håller ratten i skymning",
-        "schoolAlt": "{name} i {city}"
       }
     },
     "forgotPassword": {
@@ -1193,6 +1185,8 @@
         "roleInstructor": "Jag undervisar på en trafikskola",
         "roleLearnerDesc": "Jämför trafikskolor. Du måste vara minst 16 år.",
         "roleSchoolDesc": "Lägg upp skolan med pris och uppgifter. Elever jämför och kontaktar er.",
+        "roleWorkshop": "Jag driver en bilverkstad",
+        "roleWorkshopDesc": "Visa verkstaden i katalogen. Kunder hittar er och kontaktar er.",
         "roleInstructorDesc": "Du går med via skolan du undervisar för. Skolans tillstånd styr vad du kan erbjuda.",
         "learnerSection": "Uppgifter för elev",
         "schoolSection": "Uppgifter för trafikskola",
@@ -1204,6 +1198,8 @@
         "cityLabel": "Stad",
         "cityPlaceholder": "Stockholm…",
         "schoolNameLabel": "Skolans namn",
+        "workshopNameLabel": "Verkstadens namn",
+        "workshopNamePlaceholder": "Bilverkstaden i Solna",
         "schoolNamePlaceholder": "Stockholm Trafikskola…",
         "organizationNumberLabel": "Organisationsnummer",
         "organizationNumberPlaceholder": "556000-0000…",
@@ -1418,6 +1414,8 @@
       "accountLeadLearner": "Hitta lektioner hos trafikskolor. Jämför publicerade priser och kontakta skolan.",
       "accountTitleSchool": "Lista er trafikskola",
       "accountLeadSchool": "Lägg till skolans uppgifter så att elever kan hitta er.",
+      "accountTitleWorkshop": "Din bilverkstad",
+      "accountLeadWorkshop": "Berätta om verkstaden. Vi granskar uppgifterna innan de ersätter den mappade posten.",
       "accountTitleInstructor": "Skapa ditt instruktörskonto",
       "accountLeadInstructor": "Undervisa som godkänd trafiklärare ansluten till en trafikskola.",
       "step": {
@@ -1521,12 +1519,14 @@
         "learner": "Min översikt",
         "instructor": "Läraröversikt",
         "school": "Skolöversikt",
+        "workshop": "Verkstadsöversikt",
         "admin": "Adminöversikt"
       },
       "badge": {
         "learner": "Elev",
         "instructor": "Lärare",
         "school": "Skola",
+        "workshop": "Verkstad",
         "admin": "Admin"
       }
     },
@@ -1543,6 +1543,7 @@
       "overviewTab": "Översikt",
       "availabilityTab": "Tillgänglighet",
       "schoolOverviewTab": "Översikt",
+      "workshopOverviewTab": "Verkstad",
       "schoolInstructorsTab": "Instruktörer",
       "schoolBookingsTab": "Bokningar",
       "schoolRevenueTab": "Intäkter",
@@ -4010,6 +4011,28 @@
         "INTENSIVKURS": "Intensivkurs"
       }
     }
+  },
+  "dashboardWorkshop": {
+    "title": "Verkstadsdashboard",
+    "eyebrow": "Bilverkstad",
+    "welcome": "Välkommen, {name}",
+    "intro": "Den här sidan samlar uppgifterna som visas i verkstadskatalogen. Den har ingen bokningsyta.",
+    "detailsTitle": "Uppgifter",
+    "fieldName": "Namn",
+    "fieldOrgNumber": "Org.nr",
+    "fieldCity": "Ort",
+    "fieldAddress": "Adress",
+    "missing": "Saknas",
+    "detailsIncomplete": "Fyll i ort och adress så att kunder hittar rätt.",
+    "catalogueTitle": "I katalogen",
+    "catalogueBody": "Verkstäder listas från OpenStreetMap. Era uppgifter granskas innan de ersätter den mappade posten.",
+    "catalogueExpectation": "En listning är ingen bokning och ingen verifierad behörighet.",
+    "servicesTitle": "Tjänster",
+    "servicesBody": "Berätta vilka tjänster ni utför. Vi visar bara det ni själva har angett.",
+    "staffNote": "Bara ägaren kan ändra uppgifterna.",
+    "verificationDraft": "Utkast",
+    "verificationPending": "Granskas",
+    "verificationApproved": "Verifierad"
   },
   "dashboardNav": {
     "ariaLabel": "Användarmeny",

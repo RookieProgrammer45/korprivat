@@ -67,7 +67,17 @@ const PATH_OPTIONS = [
     labelKey: 'roleSchool' as const,
     descKey: 'roleSchoolDesc' as const,
   },
+  {
+    value: 'WORKSHOP' as const,
+    labelKey: 'roleWorkshop' as const,
+    descKey: 'roleWorkshopDesc' as const,
+  },
 ];
+
+/** Both business paths collect the same org fields and create an Organization. */
+function isBusinessPath(path: string | null | undefined): boolean {
+  return path === 'SCHOOL' || path === 'WORKSHOP';
+}
 
 type AccountValues = {
   name: string;
@@ -163,12 +173,13 @@ export function SignUpForm({
           // SCHOOL normally lands on the school dashboard so ?signup=1
           // can show the school confirmation banner. Preserve invite
           // acceptance deep-links so invitees can accept first.
-          next:
-            signupPath === 'SCHOOL'
-              ? resumeNext?.startsWith('/invite/')
-                ? resumeNext
+          next: isBusinessPath(signupPath)
+            ? resumeNext?.startsWith('/invite/')
+              ? resumeNext
+              : signupPath === 'WORKSHOP'
+                ? '/dashboard/workshop'
                 : '/dashboard/school'
-              : resumeNext,
+            : resumeNext,
         }),
         schema: SignupCompleteResponse,
       });
@@ -195,7 +206,7 @@ export function SignUpForm({
       }
 
       // SCHOOL: no photo / licence — create org via complete and land on next.
-      if (state.path === 'SCHOOL') {
+      if (isBusinessPath(state.path)) {
         void completeSignup();
         return;
       }
@@ -288,17 +299,21 @@ export function SignUpForm({
   };
 
   const accountTitleKey =
-    selectedPath === 'SCHOOL'
-      ? 'accountTitleSchool'
-      : selectedPath === 'INSTRUCTOR'
-        ? 'accountTitleInstructor'
-        : 'accountTitleLearner';
+    selectedPath === 'WORKSHOP'
+      ? 'accountTitleWorkshop'
+      : selectedPath === 'SCHOOL'
+        ? 'accountTitleSchool'
+        : selectedPath === 'INSTRUCTOR'
+          ? 'accountTitleInstructor'
+          : 'accountTitleLearner';
   const accountLeadKey =
-    selectedPath === 'SCHOOL'
-      ? 'accountLeadSchool'
-      : selectedPath === 'INSTRUCTOR'
-        ? 'accountLeadInstructor'
-        : 'accountLeadLearner';
+    selectedPath === 'WORKSHOP'
+      ? 'accountLeadWorkshop'
+      : selectedPath === 'SCHOOL'
+        ? 'accountLeadSchool'
+        : selectedPath === 'INSTRUCTOR'
+          ? 'accountLeadInstructor'
+          : 'accountLeadLearner';
 
   const submitAccount = form.handleSubmit(
     async (values) => {
@@ -306,7 +321,7 @@ export function SignUpForm({
         form.setError('consent', { message: tConsentForm('signupCheckboxError') });
         return;
       }
-      if (values.path === 'SCHOOL') {
+      if (isBusinessPath(values.path)) {
         if (!values.schoolName.trim()) {
           form.setError('schoolName', { message: t('fields.errors.schoolName') });
           return;
@@ -552,14 +567,14 @@ export function SignUpForm({
         sessionEmail={session?.user?.email ?? pendingEmail ?? form.getValues('email') ?? ''}
         initialStagedUrl={stagedPhotoUrl}
         stepCurrent={4}
-        stepTotal={signupPath === 'SCHOOL' ? 4 : 5}
+        stepTotal={isBusinessPath(signupPath) ? 4 : 5}
         learnerPhoto={isLearnerPhoto}
         photoRequired={!isLearnerPhoto}
         maxBytes={isLearnerPhoto ? LEARNER_PHOTO_MAX_BYTES : MAX_IMAGE_BYTES}
         onBack={() => {
           // SCHOOL (and other email-verified resumes) must not return to a
           // dead account form after verify — finish or go back to path pick.
-          if (signupPath === 'SCHOOL' && session?.user) {
+          if (isBusinessPath(signupPath) && session?.user) {
             void completeSignup();
             return;
           }
@@ -731,7 +746,13 @@ export function SignUpForm({
       <SocialAuthButtons
         mode="signup"
         role={selectedPath === 'SCHOOL' ? 'STUDENT' : 'STUDENT'}
-        next={selectedPath === 'SCHOOL' ? (resumeNext ?? '/for-skolor') : resumeNext}
+        next={
+          selectedPath === 'WORKSHOP'
+            ? (resumeNext ?? '/dashboard/workshop')
+            : selectedPath === 'SCHOOL'
+              ? (resumeNext ?? '/for-skolor')
+              : resumeNext
+        }
       />
 
       <Form {...form}>
@@ -841,7 +862,7 @@ export function SignUpForm({
             </div>
           ) : null}
 
-          {selectedPath === 'SCHOOL' ? (
+          {isBusinessPath(selectedPath) ? (
             <div className="grid gap-4 border-t border-border pt-4">
               <FormField
                 control={form.control}
@@ -849,12 +870,20 @@ export function SignUpForm({
                 rules={{ required: true }}
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('fields.schoolNameLabel')}</FormLabel>
+                    <FormLabel>
+                      {selectedPath === 'WORKSHOP'
+                        ? t('fields.workshopNameLabel')
+                        : t('fields.schoolNameLabel')}
+                    </FormLabel>
                     <FormControl>
                       <Input
                         autoComplete="organization"
                         className="auth-input h-12"
-                        placeholder={t('fields.schoolNamePlaceholder')}
+                        placeholder={
+                          selectedPath === 'WORKSHOP'
+                            ? t('fields.workshopNamePlaceholder')
+                            : t('fields.schoolNamePlaceholder')
+                        }
                         {...field}
                       />
                     </FormControl>

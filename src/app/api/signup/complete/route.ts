@@ -41,8 +41,9 @@ export async function POST(req: Request) {
   const role =
     profile?.role === 'INSTRUCTOR' || profile?.role === 'HANDLEDARE' ? profile.role : 'STUDENT';
 
-  // SCHOOL path: create Organization + OWNER Membership, skip Didit / stateToRoute.
-  if (profile?.signupPath === 'SCHOOL') {
+  // Business paths (school or workshop): create Organization + OWNER
+  // Membership, skip Didit / stateToRoute.
+  if (profile?.signupPath === 'SCHOOL' || profile?.signupPath === 'WORKSHOP') {
     const school = await ensureSchoolSignupComplete({
       id: user.id,
       email: user.email,
