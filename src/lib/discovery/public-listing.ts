@@ -35,7 +35,7 @@ import {
   loadInstructorPaymentEligibilityByListings,
   maskSurfacesForPayment,
 } from '@/lib/scheduling/listing-eligibility';
-import { schoolsForLocation } from '@/lib/seo/catalogue-locations';
+import { citiesInRegion, schoolsForLocation } from '@/lib/seo/catalogue-locations';
 import { cityFilterCandidates, type NordicLocation } from '@/lib/seo/nordic-locations';
 
 const EMPTY_FOLD: FoldedAuthorization = {
@@ -270,8 +270,49 @@ async function listPublicSchoolsForCityUncached(
 
 export const listPublicSchoolsForCity = cache(listPublicSchoolsForCityUncached);
 
+// A region headline opens the same catalogue as the cities inside it: one
+// click from the location list to the schools, no hub in between.
+async function listPublicSchoolsForRegion(
+  location: NordicLocation,
+): Promise<InstructorFilteredItem[]> {
+  const cities = citiesInRegion(location.country, location.slug);
+  if (location.country !== 'se') {
+    const seen = new Set<string>();
+    const schools: InstructorFilteredItem[] = [];
+    for (const city of cities) {
+      for (const school of schoolsForLocation(city)) {
+        if (seen.has(school.id)) continue;
+        seen.add(school.id);
+        schools.push(school);
+      }
+    }
+    return schools;
+  }
+
+  const names = [...new Set(cities.flatMap((city) => cityFilterCandidates(city.name)))];
+  if (names.length === 0) return [];
+  const raw = await prisma.instructor.findMany({
+    where: {
+      AND: [
+        await buildVerifiedProviderActivationWhere(),
+        lightCatalogueWhere(),
+        {
+          OR: names.map((name) => ({
+            city: { equals: name, mode: 'insensitive' as const },
+          })),
+        },
+      ],
+    },
+    select: LISTING_CONTACT_SELECT,
+    orderBy: [{ name: 'asc' }],
+  });
+  const rows = raw.filter((row) => hasCanonicalCategory(row));
+  return assemblePublicDirectoryItems(rows, { includeReviewBodies: false });
+}
+
 export const publicSchoolsForLocation = cache(
   async (location: NordicLocation): Promise<InstructorFilteredItem[]> => {
+    if (location.kind === 'region') return listPublicSchoolsForRegion(location);
     if (location.kind !== 'city') return [];
     if (location.country === 'se') {
       // Multi-city hubs pass their display name; cityFilterCandidates resolves

@@ -150,7 +150,10 @@ export async function LocationHubLanding({
     : [
         {
           q: t('faq1q', { name }),
-          a: showLiveDirectory ? t('faq1aLive', { name }) : t('faq1aExpansion'),
+          a:
+            showLiveDirectory || schools.length > 0
+              ? t('faq1aLive', { name })
+              : t('faq1aExpansion'),
         },
         { q: t('faq2q'), a: t('faq2a') },
         { q: t('faq3q'), a: t('faq3a') },
