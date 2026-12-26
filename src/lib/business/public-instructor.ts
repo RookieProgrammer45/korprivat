@@ -3,11 +3,13 @@ import { withUsualMotorcycleCategories } from '@/lib/business/licence-categories
 import { isProviderActivated } from '@/lib/business/provider-activation';
 import { prisma } from '@/lib/db';
 import { publishedLogo } from '@/lib/discovery/business-logos';
+import { hasOwnGoogleRating } from '@/lib/discovery/google-rating-match';
 import {
   hasWebsitePrice,
   publishedInbox,
   publishedPhone,
   publishedPrices,
+  publishesMotorcycle,
 } from '@/lib/discovery/published-prices';
 import {
   phoneFact,
@@ -133,6 +135,7 @@ export async function loadPublicInstructorAggregates(
 
   const googleByInstructor = new Map<string, PublicGoogleReview[]>();
   for (const review of googleReviews) {
+    if (!hasOwnGoogleRating(review.instructorId)) continue;
     if (!Number.isInteger(review.rating) || review.rating < 1 || review.rating > 5) {
       continue;
     }
@@ -172,10 +175,12 @@ export function toPublicInstructor(
   nextSlotAt: string | null,
   distanceKm?: number,
 ) {
-  const categories = withUsualMotorcycleCategories(row.categories).filter((category) =>
-    isProviderActivated([category]),
-  );
+  // Category A is added only when the school's own website states the training.
+  const categories = withUsualMotorcycleCategories(
+    publishesMotorcycle(row.id) ? [...row.categories, 'A'] : row.categories,
+  ).filter((category) => isProviderActivated([category]));
   const prices = publishedPrices(row.id);
+  const ownGoogleRating = hasOwnGoogleRating(row.id);
   const contactInput = {
     providerRole: row.providerRole,
     email: row.email,
@@ -203,9 +208,9 @@ export function toPublicInstructor(
     verificationStatus: aggregate.verificationStatus,
     reviewSummary: aggregate.reviewSummary,
     // Google Places snapshot (cached; the backfill job refreshes weekly).
-    googleRating: row.googleRating ?? null,
-    googleReviewCount: row.googleReviewCount ?? null,
-    googleMapsUri: row.googleMapsUri ?? null,
+    googleRating: ownGoogleRating ? (row.googleRating ?? null) : null,
+    googleReviewCount: ownGoogleRating ? (row.googleReviewCount ?? null) : null,
+    googleMapsUri: ownGoogleRating ? (row.googleMapsUri ?? null) : null,
     ...(aggregate.googleReviews ? { googleReviews: aggregate.googleReviews } : {}),
     publishedPrices: prices,
     nextSlotAt,

@@ -38,7 +38,11 @@ import {
 import { prisma } from '@/lib/db';
 import { listNordicInstructors, nordicCatalogueCities } from '@/lib/discovery/nordic-catalogue';
 import { omitListingReviewBodies } from '@/lib/discovery/public-listing';
-import { heavyListingWhere, lightCatalogueWhere } from '@/lib/discovery/published-prices';
+import {
+  heavyListingWhere,
+  lightCatalogueWhere,
+  motorcycleListingWhere,
+} from '@/lib/discovery/published-prices';
 import { sendEmail } from '@/lib/email/send';
 import { instructorProfileLiveEmail } from '@/lib/email/templates';
 import { env } from '@/lib/env';
@@ -535,10 +539,11 @@ async function buildWhere(q: InstructorQuery): Promise<Prisma.InstructorWhereInp
   if (q.categories && q.categories.length > 0) {
     // Postgres `String[]` exposes per-value `has` (single); the canonical
     // "any-of" idiom is `OR` of `has`. No-op when the array is empty.
-    // Motorcycle searches also match stored B-only listings.
-    filters.OR = categoryFilterMatches(q.categories).map((code) => ({
-      categories: { has: code },
-    }));
+    // Motorcycle searches also match schools whose website states the training.
+    filters.OR = [
+      ...categoryFilterMatches(q.categories).map((code) => ({ categories: { has: code } })),
+      ...(q.categories.includes('A') ? [motorcycleListingWhere()] : []),
+    ];
   }
   if (typeof q.minRate === 'number' || typeof q.maxRate === 'number') {
     filters.hourlyRateSek = {

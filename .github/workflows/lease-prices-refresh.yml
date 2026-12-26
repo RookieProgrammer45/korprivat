@@ -1,11 +1,11 @@
 name: Lease prices refresh
 
-# Re-reads each lessor price page every day. A page that cannot be read keeps
+# Re-reads each lessor price page every other month. A page that cannot be read keeps
 # its previous amount and the job stops, so a failed read is not merged.
 # A successful re-read merges, and the phone app and the desktop both load it.
 on:
   schedule:
-    - cron: '45 5 * * *'
+    - cron: '45 5 1 */2 *'
   workflow_dispatch:
 
 permissions:
@@ -30,8 +30,8 @@ jobs:
           branch: data/lease-prices-refresh
           delete-branch: true
           add-paths: data/leasing/published.json
-          commit-message: 'data: daily lease price refresh'
-          title: 'data: daily lease price refresh'
+          commit-message: 'data: lease price refresh'
+          title: 'data: lease price refresh'
           body: |
             Prices re-read from each lessor page.
 

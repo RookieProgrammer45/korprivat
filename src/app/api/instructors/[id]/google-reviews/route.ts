@@ -7,6 +7,7 @@ import 'server-only';
 import { NextResponse } from 'next/server';
 import { GoogleReviewList } from '@/lib/contracts/google-reviews';
 import { prisma } from '@/lib/db';
+import { hasOwnGoogleRating } from '@/lib/discovery/google-rating-match';
 import { requireAuth } from '@/lib/require-auth';
 
 export const dynamic = 'force-dynamic';
@@ -33,6 +34,9 @@ export async function GET(req: Request, ctx: Ctx) {
     // Same envelope the client islands detect as "not found" without a
     // bespoke shape (mirrors the [id] handler above).
     return NextResponse.json({ errors: { id: 'Not found' } }, { status: 404 });
+  }
+  if (!hasOwnGoogleRating(id)) {
+    return NextResponse.json(GoogleReviewList.parse({ items: [], summary: null }));
   }
   const rows = await prisma.googleReview.findMany({
     where: { instructorId: id },

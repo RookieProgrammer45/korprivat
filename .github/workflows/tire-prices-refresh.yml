@@ -1,11 +1,11 @@
 name: Tire prices refresh
 
-# Re-reads each workshop price page every day. A page that cannot be read
+# Re-reads each workshop price page every other month. A page that cannot be read
 # keeps its previous amount. A successful re-read merges, so the phone app
 # and the desktop load the same prices.
 on:
   schedule:
-    - cron: '45 4 * * *'
+    - cron: '45 4 1 */2 *'
   workflow_dispatch:
 
 permissions:
@@ -30,8 +30,8 @@ jobs:
           branch: data/tire-prices-refresh
           delete-branch: true
           add-paths: data/tires/published.json
-          commit-message: 'data: daily tire price refresh'
-          title: 'data: daily tire price refresh'
+          commit-message: 'data: tire price refresh'
+          title: 'data: tire price refresh'
           body: |
             Prices re-read from each workshop page.
 

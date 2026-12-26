@@ -1,11 +1,11 @@
 name: Taxi training prices refresh
 
-# Re-reads each school or authority price page every day. A page that cannot
+# Re-reads each school or authority price page every other month. A page that cannot
 # be read keeps its previous amount. A successful re-read merges, so the phone
 # app and the desktop load the same prices.
 on:
   schedule:
-    - cron: '15 5 * * *'
+    - cron: '15 5 1 */2 *'
   workflow_dispatch:
 
 permissions:
@@ -30,8 +30,8 @@ jobs:
           branch: data/taxi-training-prices-refresh
           delete-branch: true
           add-paths: data/taxi-training/published.json
-          commit-message: 'data: daily taxi training price refresh'
-          title: 'data: daily taxi training price refresh'
+          commit-message: 'data: taxi training price refresh'
+          title: 'data: taxi training price refresh'
           body: |
             Prices re-read from each school or authority page.
 

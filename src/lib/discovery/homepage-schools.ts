@@ -1,6 +1,7 @@
 // Homepage school grid: same public card shape as the directory, ranked for the
 // visitor's catalogue country (Vercel geo headers) up to HOMEPAGE_SCHOOL_PREVIEW_LIMIT.
 import 'server-only';
+import type { Prisma } from '@prisma/client';
 import { buildVerifiedProviderActivationWhere } from '@/lib/business/provider-activation';
 import { hasCanonicalCategory } from '@/lib/business/public-instructor';
 import { HOMEPAGE_SCHOOL_PREVIEW_LIMIT } from '@/lib/catalog-preview';
@@ -8,7 +9,11 @@ import { type InstructorFilteredItem, LISTING_CONTACT_SELECT } from '@/lib/contr
 import { prisma } from '@/lib/db';
 import { assemblePublicDirectoryItems } from '@/lib/discovery/public-listing';
 import { compareByPublishedLessonPrice } from '@/lib/discovery/published-lesson-order';
-import { lightCatalogueWhere } from '@/lib/discovery/published-prices';
+import {
+  lightCatalogueWhere,
+  motorcycleListingWhere,
+  publishesMotorcycle,
+} from '@/lib/discovery/published-prices';
 import {
   homepageSchoolRegionScore,
   type VisitorCatalogueRegion,
@@ -24,8 +29,12 @@ export async function listHomepageSchools(
   category?: string | null,
 ): Promise<InstructorFilteredItem[]> {
   const licence = parseHeroSearchCategory(category);
-  const where = [await buildVerifiedProviderActivationWhere(), lightCatalogueWhere()];
-  if (licence && licence !== 'B') where.push({ categories: { has: licence } });
+  const where: Prisma.InstructorWhereInput[] = [
+    await buildVerifiedProviderActivationWhere(),
+    lightCatalogueWhere(),
+  ];
+  if (licence === 'A') where.push({ OR: [{ categories: { has: 'A' } }, motorcycleListingWhere()] });
+  else if (licence && licence !== 'B') where.push({ categories: { has: licence } });
 
   const raw = await prisma.instructor.findMany({
     where: { AND: where },
@@ -36,7 +45,12 @@ export async function listHomepageSchools(
 
   const rows = raw
     .filter((row) => hasCanonicalCategory(row))
-    .filter((row) => heroCategoryMatches(row.categories, category))
+    .filter((row) =>
+      heroCategoryMatches(
+        publishesMotorcycle(row.id) ? [...row.categories, 'A'] : row.categories,
+        category,
+      ),
+    )
     .map((row) => ({ row, score: homepageSchoolRegionScore(row.id, region) }))
     .sort((a, b) => {
       if (b.score !== a.score) return b.score - a.score;

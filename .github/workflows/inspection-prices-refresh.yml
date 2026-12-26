@@ -1,11 +1,11 @@
 name: Inspection prices refresh
 
-# Re-reads each station or authority price page every day. A page that cannot
+# Re-reads each station or authority price page every other month. A page that cannot
 # be read keeps its previous amount. A successful re-read merges, so the phone
 # app and the desktop load the same prices.
 on:
   schedule:
-    - cron: '15 4 * * *'
+    - cron: '15 4 1 */2 *'
   workflow_dispatch:
 
 permissions:
@@ -30,8 +30,8 @@ jobs:
           branch: data/inspection-prices-refresh
           delete-branch: true
           add-paths: data/inspections/published.json
-          commit-message: 'data: daily inspection price refresh'
-          title: 'data: daily inspection price refresh'
+          commit-message: 'data: inspection price refresh'
+          title: 'data: inspection price refresh'
           body: |
             Prices re-read from each station or authority page.
 

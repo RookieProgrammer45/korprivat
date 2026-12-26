@@ -6,6 +6,8 @@
 //   Options: --limit N, --ids id1,id2, --concurrency N, --model NAME
 //   --heavy   run the same stages for heavy vehicles (C1/C1E/C/CE, D1/D1E/D/DE,
 //             YKB) into school.heavy; B prices are left untouched
+//   --motorcycle  with --fetch and --write: record schools whose own pages state
+//             motorcycle training into school.motorcycle; no AI, prices untouched
 //   --linked  only schools linked to a DriveLinkUp listing
 //   --phones  only refresh school.phone from the cached pages (--write also does)
 //
@@ -16,6 +18,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import OpenAI from 'openai';
 import { emailFromPages, type Inbox } from './email';
+import { MOTORCYCLE_LINK, type Motorcycle, motorcycleFromPages } from './motorcycle';
 import { type Phone, phoneFromPages } from './phone';
 
 const DATA_DIR = path.join(process.cwd(), 'data/school-prices');
@@ -65,6 +68,7 @@ type School = {
   sourceUrl: string | null;
   checkedAt?: string;
   heavy?: Heavy | null;
+  motorcycle?: (Motorcycle & { checkedAt: string }) | null;
   phone?: Phone | null;
   inbox?: Inbox | null;
 };
@@ -86,6 +90,7 @@ type HeavyExtraction = {
 type Heavy = HeavyExtraction & { checkedAt: string };
 type Dataset = { meta: Record<string, unknown> & { collectedAt: string }; schools: School[] };
 
+type Mode = 'car' | 'heavy' | 'motorcycle';
 type CachedPage = { url: string; text: string };
 type FetchCache = {
   fetchedAt: string;
@@ -119,6 +124,8 @@ async function main() {
   const limit = Number(option('limit') ?? Number.POSITIVE_INFINITY);
   const concurrency = Number(option('concurrency') ?? 8);
   const heavy = flag('heavy');
+  const motorcycle = flag('motorcycle');
+  const mode: Mode = motorcycle ? 'motorcycle' : heavy ? 'heavy' : 'car';
   const targets = dataset.schools
     .filter(
       (school) =>
@@ -131,8 +138,8 @@ async function main() {
 
   if (flag('fetch')) {
     await pool(targets, concurrency, async (school, index) => {
-      const cache = await crawlSchool(school, heavy);
-      writeFileSync(cachePath(school.id, 'fetch', heavy), JSON.stringify(cache));
+      const cache = await crawlSchool(school, mode);
+      writeFileSync(cachePath(school.id, 'fetch', mode), JSON.stringify(cache));
       log(
         index,
         targets.length,
@@ -144,18 +151,18 @@ async function main() {
     });
   }
 
-  if (flag('extract')) {
+  if (flag('extract') && !motorcycle) {
     if (!process.env.OPENAI_API_KEY) throw new Error('OPENAI_API_KEY is not set in this shell.');
     const client = new OpenAI();
     const model = option('model') ?? 'gpt-4.1-mini';
     await pool(targets, Math.min(concurrency, 6), async (school, index) => {
-      const fetched = readJson<FetchCache>(cachePath(school.id, 'fetch', heavy));
+      const fetched = readJson<FetchCache>(cachePath(school.id, 'fetch', mode));
       if (!fetched?.ok || fetched.pages.length === 0) return;
       if (heavy && !fetched.heavySignal) return;
       try {
         if (heavy) {
           const extraction = sanitizeHeavy(await extractHeavy(client, model, school, fetched));
-          writeFileSync(cachePath(school.id, 'extract', true), JSON.stringify(extraction));
+          writeFileSync(cachePath(school.id, 'extract', 'heavy'), JSON.stringify(extraction));
           log(index, targets.length, school.id, heavySummary(extraction));
         } else {
           const extraction = sanitize(await extract(client, model, school, fetched));
@@ -180,6 +187,20 @@ async function main() {
       ...(dataset.meta.counts as Record<string, number>),
       withPhone: dataset.schools.filter((s) => s.phone).length,
       withInbox: dataset.schools.filter((s) => s.inbox).length,
+    };
+    writeFileSync(JSON_PATH, `${JSON.stringify(dataset, null, 2)}\n`);
+    writeFileSync(CSV_PATH, toCsv(dataset.schools));
+    console.log('wrote', JSON_PATH, dataset.meta.counts);
+  } else if (flag('write') && motorcycle) {
+    for (const school of dataset.schools) {
+      const fetched = readJson<FetchCache>(cachePath(school.id, 'fetch', 'motorcycle'));
+      if (!fetched?.ok) continue;
+      const found = motorcycleFromPages(fetched.pages);
+      school.motorcycle = found ? { ...found, checkedAt: fetched.fetchedAt.slice(0, 10) } : null;
+    }
+    dataset.meta.counts = {
+      ...(dataset.meta.counts as Record<string, number>),
+      withMotorcycleTraining: dataset.schools.filter((s) => s.motorcycle).length,
     };
     writeFileSync(JSON_PATH, `${JSON.stringify(dataset, null, 2)}\n`);
     writeFileSync(CSV_PATH, toCsv(dataset.schools));
@@ -218,7 +239,7 @@ async function main() {
 
 // --- crawl -------------------------------------------------------------------
 
-async function crawlSchool(school: School, heavy: boolean): Promise<FetchCache> {
+async function crawlSchool(school: School, mode: Mode): Promise<FetchCache> {
   const fetchedAt = new Date().toISOString();
   const home = normalizeUrl(school.website);
   if (!home) return { fetchedAt, ok: false, error: 'bad url', pages: [], social: [] };
@@ -236,9 +257,11 @@ async function crawlSchool(school: School, heavy: boolean): Promise<FetchCache> 
       ),
     ].slice(0, 5);
     const own = links.filter((link) => sameHost(link.url, home));
-    const candidates = heavy
+    const trainingLink =
+      mode === 'heavy' ? HEAVY_LINK : mode === 'motorcycle' ? MOTORCYCLE_LINK : null;
+    const candidates = trainingLink
       ? [
-          ...own.filter((link) => matchesLink(link, HEAVY_LINK)).map((link) => link.url),
+          ...own.filter((link) => matchesLink(link, trainingLink)).map((link) => link.url),
           ...(school.sourceUrl ? [school.sourceUrl] : []),
           ...own.filter((link) => matchesLink(link, PRICE_LINK)).map((link) => link.url),
         ]
@@ -253,7 +276,7 @@ async function crawlSchool(school: School, heavy: boolean): Promise<FetchCache> 
       const html = await getHtml(url, disallow);
       if (html) pages.push({ url, text: htmlToText(html) });
     }
-    if (!heavy) return { fetchedAt, ok: true, pages, social };
+    if (mode !== 'heavy') return { fetchedAt, ok: true, pages, social };
     const heavySignal =
       pages.some((page) => HEAVY_SIGNAL.test(page.text)) ||
       own.some((link) => matchesLink(link, HEAVY_LINK));
@@ -729,10 +752,10 @@ function onlyPricesOnPage(extraction: HeavyExtraction, fetched: FetchCache): Hea
 // A fresh heavy crawl replaces school.heavy entirely, so training a school no
 // longer advertises disappears instead of lingering from an older run.
 function mergeHeavy(school: School) {
-  const fetched = readJson<FetchCache>(cachePath(school.id, 'fetch', true));
+  const fetched = readJson<FetchCache>(cachePath(school.id, 'fetch', 'heavy'));
   if (!fetched?.ok) return;
   const cached = fetched.heavySignal
-    ? readJson<HeavyExtraction>(cachePath(school.id, 'extract', true))
+    ? readJson<HeavyExtraction>(cachePath(school.id, 'extract', 'heavy'))
     : null;
   if (fetched.heavySignal && !cached) return;
   const extraction = cached ? sanitizeHeavy(onlyPricesOnPage(cached, fetched)) : null;
@@ -766,6 +789,7 @@ function toCsv(schools: School[]): string {
     'Tung trafik (pris)',
     'Telefon',
     'E-post',
+    'Motorcykel (källa)',
   ];
   const cell = (value: unknown) => {
     const text = value == null ? '' : String(value);
@@ -812,6 +836,7 @@ function toCsv(schools: School[]): string {
         .join(' | '),
       school.phone?.display,
       school.inbox?.address,
+      school.motorcycle?.sourceUrl,
     ]
       .map(cell)
       .join(';'),
@@ -863,8 +888,8 @@ function sameHost(url: string, home: string): boolean {
   return site(url) != null && site(url) === site(home);
 }
 
-function cachePath(id: string, stage: 'fetch' | 'extract', heavy = false): string {
-  return path.join(CACHE_DIR, `${id}.${heavy ? 'heavy-' : ''}${stage}.json`);
+function cachePath(id: string, stage: 'fetch' | 'extract', mode: Mode = 'car'): string {
+  return path.join(CACHE_DIR, `${id}.${mode === 'car' ? '' : `${mode}-`}${stage}.json`);
 }
 
 function readJson<T>(file: string): T | null {

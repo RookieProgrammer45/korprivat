@@ -18,7 +18,8 @@
       "withHeavyTraining": 111,
       "withHeavyPrice": 59,
       "withPhone": 383,
-      "withInbox": 422
+      "withInbox": 422,
+      "withMotorcycleTraining": 117
     }
   },
   "schools": [
@@ -224,7 +225,8 @@
       "packages": [],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "kungsplantrafikskola-se",
@@ -318,7 +320,8 @@
       "inbox": {
         "address": "info@kungsplantrafikskola.se",
         "sourceUrl": "https://kungsplantrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "trossotrafikskola-se",
@@ -374,7 +377,8 @@
       "inbox": {
         "address": "info@trossotrafikskola.se",
         "sourceUrl": "https://elev.trossotrafikskola.se/shop"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "walkindriveout-se",
@@ -484,6 +488,11 @@
       "inbox": {
         "address": "info@hagbergs.com",
         "sourceUrl": "https://trafikolof.se/"
+      },
+      "motorcycle": {
+        "evidence": "Vi är en körskola som erbjuder körkortsutbildning för: Personbil, Tungt släp och Mc.",
+        "sourceUrl": "https://trafikolof.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -659,7 +668,8 @@
       "inbox": {
         "address": "info@blekingetrafikskola.se",
         "sourceUrl": "https://blekingetrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "hagbergs-com",
@@ -703,6 +713,11 @@
       "inbox": {
         "address": "info@hagbergs.com",
         "sourceUrl": "https://hagbergs.com/"
+      },
+      "motorcycle": {
+        "evidence": "Vi är en körskola som erbjuder körkortsutbildning för: Personbil, Tungt släp och Mc.",
+        "sourceUrl": "https://hagbergs.com/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -761,7 +776,8 @@
       "inbox": {
         "address": "info@ronnebytrafikskola.se",
         "sourceUrl": "https://ronnebytrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "blombergstrafikskola-se",
@@ -809,7 +825,8 @@
       "inbox": {
         "address": "info@blombergstrafikskola.se",
         "sourceUrl": "https://blombergstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "citytrafikskolasbg-se",
@@ -888,7 +905,8 @@
         "e164": "+4645641600",
         "sourceUrl": "https://citytrafikskolasbg.se/"
       },
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "nisses-o-kickans-trafikskola-ab-solvesborgs-trafikskola",
@@ -988,7 +1006,8 @@
       ],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "abdulfatah-hussein-ahmed-ef-barseye-trafikskola",
@@ -1267,7 +1286,8 @@
       "inbox": {
         "address": "info@forssa-trafikskola.se",
         "sourceUrl": "https://forssa-trafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "ia-trafikskola-se",
@@ -1351,7 +1371,12 @@
       ],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": {
+        "evidence": "MC-Körkort",
+        "sourceUrl": "https://ia-trafikskola.se/",
+        "checkedAt": "2026-12-26"
+      }
     },
     {
       "id": "ibrahim-amer-ef-ia-trafikskola",
@@ -1469,7 +1494,8 @@
       "inbox": {
         "address": "kontor@jsontrafikskola.se",
         "sourceUrl": "https://jsontrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "ytsdalarna-se",
@@ -1652,7 +1678,8 @@
       "inbox": {
         "address": "info@ytsdalarna.se",
         "sourceUrl": "https://www.ytsdalarna.se/riskutbildning"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "bergmastarens-trafikskola-ab",
@@ -1893,7 +1920,8 @@
       "inbox": {
         "address": "nordstans@nordstans.se",
         "sourceUrl": "https://nordstans.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "sakertrafikdalarna-se",
@@ -1984,7 +2012,8 @@
       "inbox": {
         "address": "info@sakertrafikdalarna.se",
         "sourceUrl": "https://sakertrafikdalarna.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "tmtrafikskola-se",
@@ -2033,7 +2062,8 @@
       "inbox": {
         "address": "info@tmtrafikskola.se",
         "sourceUrl": "https://tmtrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "tm-utbildningsservice-dalarna-ab",
@@ -2216,7 +2246,8 @@
       "inbox": {
         "address": "servicecenter@ya.se",
         "sourceUrl": "https://ya.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "yrkesakademin-ab-ya-trafikskola-falun",
@@ -2408,7 +2439,8 @@
       "inbox": {
         "address": "info@krylbotrafikskola.se",
         "sourceUrl": "https://krylbotrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "leksandstrafikskola-se",
@@ -2502,7 +2534,12 @@
         "checkedAt": "2026-10-26"
       },
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": {
+        "evidence": "Vi utbildar på A1, A2 &A-behörighet.",
+        "sourceUrl": "https://rosakortettrafikskola.se/mc/",
+        "checkedAt": "2026-12-26"
+      }
     },
     {
       "id": "rosa-kortet-trafikskola-ab-leksand",
@@ -2637,6 +2674,11 @@
       "inbox": {
         "address": "reception@mattiastrafikskola.se",
         "sourceUrl": "https://mattiastrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "Ta A körkort för MC | Mattias Trafikskola",
+        "sourceUrl": "https://mattiastrafikskola.se/utbildningar/mc/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -2769,7 +2811,8 @@
       "inbox": {
         "address": "malungs.trafikskola@telia.com",
         "sourceUrl": "https://malungstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "bengts-trafikskola",
@@ -2864,7 +2907,8 @@
       "inbox": {
         "address": "info@dalatrafikskola.se",
         "sourceUrl": "https://dalatrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "mora-trafikskola-se",
@@ -2946,7 +2990,8 @@
       "inbox": {
         "address": "info@mora-trafikskola.se",
         "sourceUrl": "https://mora-trafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "visitdalarna-se",
@@ -2988,7 +3033,8 @@
       "packages": [],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "dala-trafikskola-i-mora-ab-rattvik",
@@ -3163,7 +3209,12 @@
         "checkedAt": "2026-10-26"
       },
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": {
+        "evidence": "Fasta kurspriser för bil, lastbil, moped och MC.",
+        "sourceUrl": "https://ntssmedjebacken.se/",
+        "checkedAt": "2026-12-26"
+      }
     },
     {
       "id": "maskin-trafikutbildningar-i-gustafs-ab",
@@ -3258,7 +3309,8 @@
       "inbox": {
         "address": "info@trafikcenter.nu",
         "sourceUrl": "https://trafikcenter.nu/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "bjorkmansbilskola-se",
@@ -3322,7 +3374,8 @@
       "inbox": {
         "address": "info@bjorkmansbilskola.se",
         "sourceUrl": "https://bjorkmansbilskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "gotlandstrafikskola-se",
@@ -3407,6 +3460,11 @@
       "inbox": {
         "address": "info@gotlandstrafikskola.se",
         "sourceUrl": "https://gotlandstrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "MC-körkort",
+        "sourceUrl": "https://gotlandstrafikskola.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -3533,6 +3591,11 @@
       "inbox": {
         "address": "abetrafikskolor@gmail.com",
         "sourceUrl": "https://abetrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "Körlektion MC 80 min",
+        "sourceUrl": "https://abetrafikskola.se/mc/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -3727,7 +3790,8 @@
         "checkedAt": "2026-10-26"
       },
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "ansans-nu",
@@ -3837,7 +3901,8 @@
         "e164": "+4626653525",
         "sourceUrl": "https://ansans.nu/"
       },
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "bomhustrafikskola-se",
@@ -3934,6 +3999,11 @@
       "inbox": {
         "address": "info@bomhustrafikskola.se",
         "sourceUrl": "https://bomhustrafikskola.se/news/view/sveriges-intensivaste-mc-utbildning-trana-fran-morgon-till-kvall/"
+      },
+      "motorcycle": {
+        "evidence": "KURSER MC Körkort",
+        "sourceUrl": "https://bomhustrafikskola.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -4298,7 +4368,8 @@
       "inbox": {
         "address": "info@youdrive.se",
         "sourceUrl": "https://youdrive.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "yrkesakademin-ab-ya-trafikskola-gavle",
@@ -4490,6 +4561,11 @@
       "inbox": {
         "address": "info@trafikhuset.se",
         "sourceUrl": "https://trafikhuset.se/"
+      },
+      "motorcycle": {
+        "evidence": "Mc körkort",
+        "sourceUrl": "https://trafikhuset.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -4748,7 +4824,12 @@
         "e164": "+4626256179",
         "sourceUrl": "https://lovens.se/"
       },
-      "inbox": null
+      "inbox": null,
+      "motorcycle": {
+        "evidence": "Med lång erfarenhet utbildar vi idag både privatpersoner och företag inom bil, moped, MC och snöskoter.",
+        "sourceUrl": "https://lovens.se/",
+        "checkedAt": "2026-12-26"
+      }
     },
     {
       "id": "nyatrafikskolan-nu",
@@ -4828,7 +4909,8 @@
       "inbox": {
         "address": "kontakt@nyatrafikskolan.nu",
         "sourceUrl": "https://nyatrafikskolan.nu/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "valbokorkortsutbildning-se",
@@ -5022,7 +5104,8 @@
       "inbox": {
         "address": "info@murtans.se",
         "sourceUrl": "https://murtans.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "nyatrafikskolan-net",
@@ -5134,7 +5217,8 @@
       "inbox": {
         "address": "info@naringslivetfalkenberg.se",
         "sourceUrl": "https://naringslivetfalkenberg.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "yrkesakademin-ab-ya-trafikskola-falkenberg",
@@ -5203,7 +5287,8 @@
       "packages": [],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "albertstrafikskola-se",
@@ -5271,7 +5356,8 @@
       "inbox": {
         "address": "info@albertstrafikskola.se",
         "sourceUrl": "https://albertstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "brogatanstrafikskola-se",
@@ -5345,6 +5431,11 @@
       "inbox": {
         "address": "info@brogatanstrafikskola.se",
         "sourceUrl": "https://brogatanstrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "MC-körkort",
+        "sourceUrl": "https://brogatanstrafikskola.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -5417,7 +5508,8 @@
       "inbox": {
         "address": "info@citytrafikskolahalmstad.se",
         "sourceUrl": "https://citytrafikskolahalmstad.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "fartvinden-se",
@@ -5479,6 +5571,11 @@
       "inbox": {
         "address": "info@fartvinden.se",
         "sourceUrl": "https://fartvinden.se/"
+      },
+      "motorcycle": {
+        "evidence": "MC-körkort (A1, A2, A) Halmstads största MC-skola",
+        "sourceUrl": "https://fartvinden.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -5657,6 +5754,11 @@
       "inbox": {
         "address": "info@korkortcenter.com",
         "sourceUrl": "https://korkortcenter.com/"
+      },
+      "motorcycle": {
+        "evidence": "MC körkort 2026 via JR’s i Falkenberg | Körkortcenter",
+        "sourceUrl": "https://korkortcenter.com/utbildningar/mc/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -5742,6 +5844,11 @@
       "inbox": {
         "address": "info@nyhemstrafikskola.se",
         "sourceUrl": "https://nyhemstrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "MC-lektion 60 min.",
+        "sourceUrl": "https://nyhemstrafikskola.se/prislista/mc/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -5814,7 +5921,8 @@
       "inbox": {
         "address": "info@active24.cz",
         "sourceUrl": "https://vallastrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "bengtssonstrafikskola-se",
@@ -5882,6 +5990,11 @@
       "inbox": {
         "address": "info@bengtssonstrafikskola.se",
         "sourceUrl": "https://bengtssonstrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "För att kunna övningsköra på skolan och hemma med handledare krävs det ett giltigt körkortstillstånd.",
+        "sourceUrl": "https://bengtssonstrafikskola.se/motorcykel/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -5998,7 +6111,8 @@
       "inbox": {
         "address": "info@kackab.se",
         "sourceUrl": "https://kackab.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "aktiv-trafik-i-halmstad-ab-pilens-trafikskola-i-laholm",
@@ -6161,6 +6275,11 @@
       "inbox": {
         "address": "info@onvia.se",
         "sourceUrl": "https://onvia.se/"
+      },
+      "motorcycle": {
+        "evidence": "Hos On Via erbjuder vi en professionell och komplett MC-utbildning som ger dig den kunskap och praktiska erfarenhet du behöver",
+        "sourceUrl": "https://onvia.se/behorigheter/motorcykel/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -6231,7 +6350,8 @@
       "inbox": {
         "address": "info@pilenstrafikskola.se",
         "sourceUrl": "https://pilenstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "crutbildning-se",
@@ -6290,7 +6410,8 @@
       "inbox": {
         "address": "kundservice@crutbildning.se",
         "sourceUrl": "https://crutbildning.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "varberg-cylex-se",
@@ -6403,7 +6524,8 @@
       "inbox": {
         "address": "info@korskolanvarberg.se",
         "sourceUrl": "https://korskolanvarberg.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "postrafikskola-se",
@@ -6464,7 +6586,8 @@
       ],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "trafikcenter-varberg-se",
@@ -6640,7 +6763,8 @@
       "inbox": {
         "address": "trafikskola.h-strand@hotmail.com",
         "sourceUrl": "https://hammarstrandstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "veronica-karlsson-ef-hammarstrands-trafikskola",
@@ -6788,6 +6912,11 @@
       "inbox": {
         "address": "kontor@ljusdalstrafikskola.se",
         "sourceUrl": "https://elev.ljusdalstrafikskola.se/shop"
+      },
+      "motorcycle": {
+        "evidence": "A-KÖRKORT (MC)",
+        "sourceUrl": "https://ljusdalstrafikskola.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -6917,6 +7046,11 @@
       "inbox": {
         "address": "anderzon.trafikskola@telia.com",
         "sourceUrl": "https://anderzonstrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "Körlektioner för Mc-Moped-Tungt släp",
+        "sourceUrl": "https://anderzonstrafikskola.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -7136,7 +7270,8 @@
       "inbox": {
         "address": "info@jamthalka.se",
         "sourceUrl": "https://jamthalka.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "jamtlandstrafikskola-se",
@@ -7204,7 +7339,8 @@
       "inbox": {
         "address": "info@jamtlandstrafikskola.se",
         "sourceUrl": "https://jamtlandstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "lillianstrafikskola-se",
@@ -7252,7 +7388,8 @@
       "inbox": {
         "address": "info@lillianstrafikskola.se",
         "sourceUrl": "https://lillianstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "lulen-se",
@@ -7304,7 +7441,8 @@
       "inbox": {
         "address": "info@lulen.se",
         "sourceUrl": "https://lulen.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "mangestrafikskola-se",
@@ -7361,7 +7499,8 @@
       "inbox": {
         "address": "info@mangestrafikskola.se",
         "sourceUrl": "https://mangestrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "reveljens-se",
@@ -7410,6 +7549,11 @@
       "inbox": {
         "address": "info@reveljens.se",
         "sourceUrl": "https://reveljens.se/"
+      },
+      "motorcycle": {
+        "evidence": "Ta ditt motorcykelkörkort och upplev friheten på vägen.",
+        "sourceUrl": "https://reveljens.se/motorcykel/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -7471,7 +7615,8 @@
       "inbox": {
         "address": "info@ostersundstrafikskola.se",
         "sourceUrl": "https://ostersundstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "bankerydstrafikskola-se",
@@ -7532,7 +7677,8 @@
       "inbox": {
         "address": "kontakt@bankerydstrafikskola.se",
         "sourceUrl": "https://bankerydstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "eksjotrafikskola-se",
@@ -7605,7 +7751,8 @@
       "inbox": {
         "address": "info@eksjotrafikskola.se",
         "sourceUrl": "https://eksjotrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "eksjotrafikutbildning-se",
@@ -7703,6 +7850,11 @@
       "inbox": {
         "address": "info@eksjotrafikutbildning.se",
         "sourceUrl": "https://eksjotrafikutbildning.se/"
+      },
+      "motorcycle": {
+        "evidence": "Ta A körkort för MC | Eksjö Trafikutbildning",
+        "sourceUrl": "https://eksjotrafikutbildning.se/utbildningar/mc/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -7778,7 +7930,8 @@
       "inbox": {
         "address": "info@gislavedtrafikskola.se",
         "sourceUrl": "https://gislavedtrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "rattmuffen-com",
@@ -7824,7 +7977,8 @@
       "inbox": {
         "address": "rattmuffen@bahnhof.se",
         "sourceUrl": "https://rattmuffen.com/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "huskvarnatrafikskola-se",
@@ -7922,6 +8076,11 @@
       "inbox": {
         "address": "info@huskvarnatrafikskola.se",
         "sourceUrl": "https://huskvarnatrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "Huskvarna Trafikskola erbjuder körkortsutbildning för bil, mc, moped och tungt släp.",
+        "sourceUrl": "https://huskvarnatrafikskola.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -8018,7 +8177,8 @@
       "inbox": {
         "address": "info@ba-trafikskola.se",
         "sourceUrl": "https://ba-trafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "centrala-jkpg-se",
@@ -8236,7 +8396,8 @@
       "inbox": {
         "address": "info@egertulfs.se",
         "sourceUrl": "https://egertulfs.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "grand-trafik-ab-grand-trafikskola",
@@ -8347,7 +8508,8 @@
       "inbox": {
         "address": "info@johanstrafikskola.com",
         "sourceUrl": "https://johanstrafikskola.com/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "korsmarttrafikskola-se",
@@ -8494,7 +8656,8 @@
       "inbox": {
         "address": "info@korsmarttrafikskola.se",
         "sourceUrl": "https://korsmarttrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "korkortsproffs-se",
@@ -8576,7 +8739,8 @@
       "inbox": {
         "address": "info@korkortsproffs.se",
         "sourceUrl": "https://korkortsproffs.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "cs3trafikguiden-se",
@@ -8739,7 +8903,8 @@
       "inbox": {
         "address": "tomas@tomastrafikskola.se",
         "sourceUrl": "https://tomastrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "tomas-ostergren-ef-tomas-trafikskola",
@@ -8870,7 +9035,8 @@
       "inbox": {
         "address": "info@vatternstrafikskola.se",
         "sourceUrl": "https://vatternstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "yosef-mirtene-ef-vatterns-trafikskola",
@@ -8977,7 +9143,8 @@
       "inbox": {
         "address": "info@lasses.nu",
         "sourceUrl": "https://lasses.nu/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "nassjotrafikskola-se",
@@ -9048,6 +9215,11 @@
       "inbox": {
         "address": "info@nassjotrafikskola.se",
         "sourceUrl": "https://nassjotrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "Körlektion MC: 1 750 kr",
+        "sourceUrl": "https://nassjotrafikskola.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -9124,7 +9296,8 @@
       "inbox": {
         "address": "kontakt@korkortspartners.se",
         "sourceUrl": "https://korkortpartners.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "korkortspartners-sverige-ab",
@@ -9330,6 +9503,11 @@
       "inbox": {
         "address": "info@ingvars.nu",
         "sourceUrl": "https://ingvars.nu/"
+      },
+      "motorcycle": {
+        "evidence": "Ta A körkort för MC | Ingvars Trafikutbildning",
+        "sourceUrl": "https://ingvars.nu/utbildningar/mc/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -9403,6 +9581,11 @@
       "inbox": {
         "address": "info@mattssons-trafikskola.se",
         "sourceUrl": "https://mattssons-trafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "MC-körkort",
+        "sourceUrl": "https://mattssons-trafikskola.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -9479,7 +9662,12 @@
       "packages": [],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": {
+        "evidence": "MC-körkort",
+        "sourceUrl": "https://xn--krskola-90a.nu/",
+        "checkedAt": "2026-12-26"
+      }
     },
     {
       "id": "10958-str-se",
@@ -9562,7 +9750,8 @@
       ],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "anders-trafikskola",
@@ -9678,7 +9867,8 @@
       "inbox": {
         "address": "info@berglundstrafikskola.se",
         "sourceUrl": "https://berglundstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "citytrafikskolakalmar-se",
@@ -9746,7 +9936,8 @@
       "inbox": {
         "address": "citytrafikskola-kalmar@outlook.com",
         "sourceUrl": "https://elev.citytrafikskolakalmar.se/shop"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "gustafssonstrafikskola-se",
@@ -9814,7 +10005,8 @@
       "inbox": {
         "address": "info@gustafssonstrafikskola.se",
         "sourceUrl": "https://gustafssonstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "gustafssons-trafikskola-vid-kalmarsund-ab",
@@ -9940,7 +10132,8 @@
       "inbox": {
         "address": "kontoret@lassestrafikskola.nu",
         "sourceUrl": "https://lassestrafikskola.nu/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "linne-trafikskola-i-kalmar-ab",
@@ -10070,7 +10263,8 @@
         "e164": "+4648013740",
         "sourceUrl": "https://syab.se/"
       },
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "kalmarsund-trafikskola-ab",
@@ -10151,6 +10345,11 @@
       "inbox": {
         "address": "info@novatrafik.nu",
         "sourceUrl": "https://novatrafik.nu/"
+      },
+      "motorcycle": {
+        "evidence": "Ta motorcykelkörkort hos Nova.",
+        "sourceUrl": "https://novatrafik.nu/motorcykel/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -10366,6 +10565,11 @@
       "inbox": {
         "address": "info@tkstrafikskola.se",
         "sourceUrl": "https://tkstrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "Ta A körkort för MC | TKs Trafikskola",
+        "sourceUrl": "https://tkstrafikskola.se/utbildningar/mc/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -10446,7 +10650,8 @@
       "packages": [],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "asedatrafikskola-se",
@@ -10621,7 +10826,8 @@
       "inbox": {
         "address": "info@citytrafikskolavastervik.se",
         "sourceUrl": "https://citytrafikskolavastervik.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "alvesta-trafikskola-se",
@@ -10674,7 +10880,8 @@
       "inbox": {
         "address": "kontoret@alvesta-trafikskola.se",
         "sourceUrl": "https://alvesta-trafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "10969-str-se",
@@ -10781,7 +10988,8 @@
       "packages": [],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "14952-str-se",
@@ -10898,7 +11106,8 @@
       "inbox": {
         "address": "info@ljungbytrafikcenter.se",
         "sourceUrl": "https://ljungbytrafikcenter.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "trafikskolan-ljungby-se",
@@ -11030,7 +11239,8 @@
       "inbox": {
         "address": "ulrika@vaxjotrafikskola.se",
         "sourceUrl": "https://vaxjotrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "dahlstrafikskola-com",
@@ -11091,7 +11301,8 @@
       "inbox": {
         "address": "info@dahlstrafikskola.se",
         "sourceUrl": "https://dahlstrafikskola.com/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "davidsons-trafikskola-se",
@@ -11189,6 +11400,11 @@
       "inbox": {
         "address": "info@davidsons-trafikskola.se",
         "sourceUrl": "https://davidsons-trafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "Mats, MC-körkort",
+        "sourceUrl": "https://davidsons-trafikskola.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -11269,7 +11485,8 @@
       "inbox": {
         "address": "info@ke-trafikskola.se",
         "sourceUrl": "https://ke-trafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "kenth-svensson-ef-kenths-forarutbildning",
@@ -11357,7 +11574,8 @@
       "inbox": {
         "address": "info@ljungkviststrafikskola.se",
         "sourceUrl": "https://ljungkviststrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "vaxjo-kronoberg-cylex-se",
@@ -11500,7 +11718,8 @@
       "packages": [],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "utuab-se",
@@ -11732,7 +11951,8 @@
       "inbox": {
         "address": "info@almhulttrafikskola.se",
         "sourceUrl": "https://almhulttrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "swillos-trafikskola-aboaeaeoa-tctabs-se",
@@ -11819,6 +12039,11 @@
       "inbox": {
         "address": "info@trafikutbildarna-arvidsjaur.com",
         "sourceUrl": "https://trafikutbildarna-arvidsjaur.com/"
+      },
+      "motorcycle": {
+        "evidence": "Körprov: (Trafikverket)",
+        "sourceUrl": "https://www.trafikutbildarna-arvidsjaur.com/utbildningar/mc/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -11911,7 +12136,8 @@
         "e164": "+46706300704",
         "sourceUrl": "https://expansa.se/"
       },
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "15412-str-se",
@@ -11987,7 +12213,8 @@
       "inbox": {
         "address": "info@ranheimers.se",
         "sourceUrl": "https://ranheimers.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "gymnasium-kunskapscompaniet-se",
@@ -12109,7 +12336,8 @@
       "inbox": {
         "address": "info@asastrafikskola.se",
         "sourceUrl": "https://asastrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "helena-alina-zetterlund-aboaeaeoa-tctabs-se",
@@ -12215,7 +12443,8 @@
       "inbox": {
         "address": "info@zetterlundtrafikskola.se",
         "sourceUrl": "https://zetterlundtrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "edugruppen-se",
@@ -12314,7 +12543,8 @@
       "inbox": {
         "address": "info@edugruppen.se",
         "sourceUrl": "https://edugruppen.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "jannestrafikskola-com",
@@ -12379,7 +12609,8 @@
       "inbox": {
         "address": "jannestrafikskola@gmail.com",
         "sourceUrl": "https://jannestrafikskola.com/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "volnys-se",
@@ -12457,7 +12688,8 @@
         "e164": "+46771990000",
         "sourceUrl": "https://llt.lulea.se/"
       },
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "mt-trafikskola-ab-lulea",
@@ -12626,7 +12858,8 @@
       "inbox": {
         "address": "info@norratrafikskolan.se",
         "sourceUrl": "https://norratrafikskolan.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "p-o-s-trafikskola",
@@ -12719,7 +12952,8 @@
         }
       ],
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "po-s-trafikskola-i-lulea-ab",
@@ -12840,7 +13074,8 @@
       "inbox": {
         "address": "info@vagelindstrafikskola.se",
         "sourceUrl": "https://vagelindstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "yrkesakademin-fi",
@@ -12991,7 +13226,8 @@
       "inbox": {
         "address": "info@3050.se",
         "sourceUrl": "https://3050.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "centralainorr-se",
@@ -13077,6 +13313,11 @@
       "inbox": {
         "address": "info@centralainorr.se",
         "sourceUrl": "https://centralainorr.se/"
+      },
+      "motorcycle": {
+        "evidence": "Ta MC-kort hos oss!",
+        "sourceUrl": "https://centralainorr.se/mc-yamaha",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -13172,7 +13413,8 @@
       "inbox": {
         "address": "info@norrahalkbanan.se",
         "sourceUrl": "https://norrahalkbanan.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "danstrafikskola-se",
@@ -13255,6 +13497,11 @@
       "inbox": {
         "address": "dan@danstrafikskola.se",
         "sourceUrl": "https://danstrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "Motorcykel körkort/ AM",
+        "sourceUrl": "https://danstrafikskola.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -13407,7 +13654,8 @@
       ],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "mattsons-trafikskola",
@@ -13501,6 +13749,11 @@
       "inbox": {
         "address": "info@atcenter.se",
         "sourceUrl": "http://www.atcenter.se/"
+      },
+      "motorcycle": {
+        "evidence": "MC-KÖRKORT ”A1/A2/A”",
+        "sourceUrl": "http://www.atcenter.se/a-motorcykel",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -13706,7 +13959,8 @@
       "inbox": {
         "address": "info@anderssonstrafikskola.se",
         "sourceUrl": "https://anderssonstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "vn-kompass-com",
@@ -13802,7 +14056,8 @@
       ],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "everysteptrafikskola-com",
@@ -14013,7 +14268,8 @@
       "inbox": {
         "address": "info@guidentrafikskola.se",
         "sourceUrl": "https://guidentrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "htakademi-com",
@@ -14086,7 +14342,8 @@
       "inbox": {
         "address": "info@htakademi.com",
         "sourceUrl": "https://htakademi.com/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "karleriks-nu",
@@ -14156,6 +14413,11 @@
       "inbox": {
         "address": "info@karleriks.nu",
         "sourceUrl": "https://elev.karleriks.nu/shop"
+      },
+      "motorcycle": {
+        "evidence": "Karl-Eriks Trafikskola erbjuder utbildning för både bil och MC i Helsingborg.",
+        "sourceUrl": "https://karleriks.nu/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -14228,6 +14490,11 @@
       "inbox": {
         "address": "info@lantztrafikskola.se",
         "sourceUrl": "https://lantztrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "Ta A körkort för MC | Lantz Trafikskola",
+        "sourceUrl": "https://lantztrafikskola.se/utbildningar/mc/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -14672,7 +14939,8 @@
       "inbox": {
         "address": "info@greenlight-trafikskola.se",
         "sourceUrl": "https://greenlight-trafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "goingetrafikskola-com",
@@ -14724,7 +14992,8 @@
       "inbox": {
         "address": "info@goingetrafikskola.com",
         "sourceUrl": "https://goingetrafikskola.com/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "jchtrafikskola-se",
@@ -14766,7 +15035,12 @@
         "e164": "+46709519954",
         "sourceUrl": "https://jchtrafikskola.se/"
       },
-      "inbox": null
+      "inbox": null,
+      "motorcycle": {
+        "evidence": "Vi erbjuder professionell körutbildning för en rad olika körkortstyper, inklusive bil , motorcykel , BE och B96 .",
+        "sourceUrl": "https://jchtrafikskola.se/",
+        "checkedAt": "2026-12-26"
+      }
     },
     {
       "id": "ta-kortet-se",
@@ -14846,7 +15120,8 @@
       "inbox": {
         "address": "info@trafikteamet.se",
         "sourceUrl": "https://trafikteamet.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "wolfmc-konsult-se",
@@ -14896,6 +15171,11 @@
       "inbox": {
         "address": "info@wolfmc-konsult.se",
         "sourceUrl": "https://wolfmc-konsult.se/"
+      },
+      "motorcycle": {
+        "evidence": "* VI UTBILDAR PÅ MC, PERSONBIL, PERSONBIL & SLÄP SAMT TERRÄNGHJULING *",
+        "sourceUrl": "https://wolfmc-konsult.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -15064,7 +15344,8 @@
       ],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "klippans-kommun-tegelbruksskolan-tunga-trafikskola",
@@ -15170,7 +15451,8 @@
       "inbox": {
         "address": "c4trafikskola@gmail.com",
         "sourceUrl": "https://c4trafik.com/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "citytrafikskola-net",
@@ -15260,7 +15542,8 @@
       "inbox": {
         "address": "info@citytrafikskola.net",
         "sourceUrl": "https://citytrafikskola.net/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "gronlunds-se",
@@ -15349,7 +15632,8 @@
         "checkedAt": "2026-10-26"
       },
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "korkortikristianstad-se",
@@ -15503,7 +15787,8 @@
       },
       "status": "SITE_BLOCKED",
       "sourceUrl": "https://nyacitytrafikskola.se",
-      "checkedAt": "2026-10-26"
+      "checkedAt": "2026-10-26",
+      "motorcycle": null
     },
     {
       "id": "praktiska-se",
@@ -15628,6 +15913,11 @@
       "inbox": {
         "address": "kristianstad@takortet.se",
         "sourceUrl": "https://takortet.se/"
+      },
+      "motorcycle": {
+        "evidence": "Vårt populära utbildningskoncept ligger i framkant, och vi erbjuder utbildning för alla, oavsett om du vill köra lätt MC (A1), begränsad (A2) eller tung (A) .",
+        "sourceUrl": "https://takortet.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -15704,7 +15994,8 @@
       "inbox": {
         "address": "info@sodratrafikskolan.com",
         "sourceUrl": "https://sodratrafikskolan.com/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "walterstrafikskola-se",
@@ -15790,7 +16081,8 @@
       "inbox": {
         "address": "info@walterstrafikskola.se",
         "sourceUrl": "https://walterstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "erikssons-trafikskola-i-malmo-ab-kavlinge",
@@ -16013,7 +16305,8 @@
       "inbox": {
         "address": "info@wedrivetrafikskola.se",
         "sourceUrl": "https://wedrivetrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "erikssons-trafikskola-i-malmo-ab-limhamn",
@@ -16177,7 +16470,8 @@
         "e164": "+4646188188",
         "sourceUrl": "https://lommastrands.se/"
       },
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "lommastrands-trafikutbildning-ab-lommastrands-trafikskola-i-lomma",
@@ -16614,7 +16908,8 @@
       "inbox": {
         "address": "info@skaneutbildarna.se",
         "sourceUrl": "https://skaneutbildarna.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "sydtrafikskola-com",
@@ -16741,7 +17036,8 @@
         "e164": "+4646131573",
         "sourceUrl": "https://trafikpedagogerna.com/"
       },
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "tunatrafikskola-com",
@@ -16851,7 +17147,8 @@
       "inbox": {
         "address": "info@tunatrafikskola.com",
         "sourceUrl": "https://tunatrafikskola.com/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "ykskane-se",
@@ -17024,7 +17321,8 @@
         "checkedAt": "2026-10-26"
       },
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "leif-svahn-ef-drive-cool-traffic-school-sweden-loddekopinge",
@@ -17351,7 +17649,12 @@
         "e164": "+46406566060",
         "sourceUrl": "https://carolitrafikskola.se/"
       },
-      "inbox": null
+      "inbox": null,
+      "motorcycle": {
+        "evidence": "Körkort motorcykel",
+        "sourceUrl": "https://carolitrafikskola.se/",
+        "checkedAt": "2026-12-26"
+      }
     },
     {
       "id": "challenger-trafikskola-ab",
@@ -17460,7 +17763,8 @@
       "inbox": {
         "address": "info@dalaplans.se",
         "sourceUrl": "https://dalaplans.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "trafikskola-malmo-com",
@@ -17532,7 +17836,8 @@
       "inbox": {
         "address": "info@trafikskola-malmo.com",
         "sourceUrl": "https://trafikskola-malmo.com/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "e4trafikskola-se",
@@ -17602,7 +17907,8 @@
       "inbox": {
         "address": "kontakt@e4trafikskola.se",
         "sourceUrl": "https://e4trafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "entretrafikskola-se",
@@ -17680,7 +17986,8 @@
         "e164": "+4640181888",
         "sourceUrl": "https://entretrafikskola.se/"
       },
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "erikslust-se",
@@ -18060,6 +18367,11 @@
       "inbox": {
         "address": "info@erikssonstrafikskola.se",
         "sourceUrl": "https://erikssonstrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "Kontor som utbildar på Motorcykel:",
+        "sourceUrl": "https://www.erikssonstrafikskola.se/utbildning/motorcykel/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -18312,7 +18624,8 @@
       "packages": [],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "malmohus-trafikskola",
@@ -18561,7 +18874,8 @@
       "inbox": {
         "address": "info@utbildningar.com",
         "sourceUrl": "https://utbildningar.com/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "nordisk-ts-ab-nordisk-trafikskola",
@@ -18690,7 +19004,8 @@
       "inbox": {
         "address": "info@persborgs.se",
         "sourceUrl": "https://persborgs.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "rasktrafikskola-se",
@@ -18729,7 +19044,8 @@
       "packages": [],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "sami-kelmendi-ef-mobilia-trafikskola",
@@ -19071,7 +19387,8 @@
         "e164": "+46767634116",
         "sourceUrl": "https://osterlenstrafikskola.nu/"
       },
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "lassestrafikskolasjobo-se",
@@ -19143,7 +19460,8 @@
       "inbox": {
         "address": "lasses.trafikskola@sjobo.nu",
         "sourceUrl": "https://lassestrafikskolasjobo.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "sts-trafikskola-ab",
@@ -19461,7 +19779,8 @@
       "inbox": {
         "address": "info@svedalatrafikskola.se",
         "sourceUrl": "https://svedalatrafikskola.se/kursoversikt"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "svenssons-trafikskola-eftr",
@@ -19558,7 +19877,8 @@
       "inbox": {
         "address": "info@sandbytrafikskola.se",
         "sourceUrl": "https://sandbytrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "erikssons-trafikskola-i-malmo-ab-trelleborg",
@@ -19722,7 +20042,12 @@
         "checkedAt": "2026-10-26"
       },
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": {
+        "evidence": "MC-körkort Malmö - Mårtenssons Trafikskola",
+        "sourceUrl": "https://trafikskolan.com/utbildningar/motorcykel/",
+        "checkedAt": "2026-12-26"
+      }
     },
     {
       "id": "soderslatts-trafikskola",
@@ -19905,7 +20230,8 @@
       "inbox": {
         "address": "info@trafikexperterna.se",
         "sourceUrl": "https://trafikexperterna.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "ystadtrafikutbildning-se",
@@ -20026,7 +20352,8 @@
         "e164": "+4643117800",
         "sourceUrl": "https://affes-trafikskola.org/"
       },
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "berndtssons-nu",
@@ -20067,7 +20394,8 @@
       "packages": [],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "citytrafik-nu",
@@ -20161,7 +20489,8 @@
       "inbox": {
         "address": "info@citytrafik.nu",
         "sourceUrl": "https://citytrafik.nu/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "hallestrafikskola-se",
@@ -20240,7 +20569,8 @@
       "inbox": {
         "address": "andreas@hallestrafikskola.se",
         "sourceUrl": "https://hallestrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "hedistrafikskola-se",
@@ -20599,7 +20929,8 @@
       "inbox": {
         "address": "hikmet180@hotmail.com",
         "sourceUrl": "https://bandhagenstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "hikmet-noraddin-abdullah-ef-bandhagens-trafikskola",
@@ -20782,7 +21113,8 @@
       "inbox": {
         "address": "info@korkortia.se",
         "sourceUrl": "https://korkortia.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "korkortsbolaget-stockholm-hogdalens-trafikskola-ab",
@@ -21188,7 +21520,12 @@
       ],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": {
+        "evidence": "MC Körkort för MC",
+        "sourceUrl": "https://jarlatrafikskola.se/",
+        "checkedAt": "2026-12-26"
+      }
     },
     {
       "id": "nockeby-trafikskola-ab",
@@ -21337,7 +21674,8 @@
       "inbox": {
         "address": "info@danderydstrafikskola.se",
         "sourceUrl": "https://danderydstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "kullens-trafikskola-ab-morby",
@@ -21426,7 +21764,8 @@
       "inbox": {
         "address": "info@korkort247.se",
         "sourceUrl": "https://korkort247.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "dalenstrafikskola-com",
@@ -21569,7 +21908,12 @@
         "e164": "+468949900",
         "sourceUrl": "https://www.farstatrafikskola.com/risk-1-bil/"
       },
-      "inbox": null
+      "inbox": null,
+      "motorcycle": {
+        "evidence": "Säsongen för mc körkort startar oftast i mitten på mars men det är helt beroende på",
+        "sourceUrl": "https://farstatrafikskola.com/",
+        "checkedAt": "2026-12-26"
+      }
     },
     {
       "id": "elev-hokis-se",
@@ -21691,7 +22035,8 @@
       "inbox": {
         "address": "info@hokis.se",
         "sourceUrl": "https://hokis.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "korkortsbutiken-se",
@@ -21920,7 +22265,8 @@
       "inbox": {
         "address": "info@korkortspedagogen.se",
         "sourceUrl": "https://korkortspedagogen.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "mcstockholm-se",
@@ -21988,6 +22334,11 @@
       "inbox": {
         "address": "info@mcstockholm.se",
         "sourceUrl": "https://mcstockholm.se/"
+      },
+      "motorcycle": {
+        "evidence": "Ta MC-kort",
+        "sourceUrl": "https://mcstockholm.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -22130,7 +22481,8 @@
       "inbox": {
         "address": "info@gtuab.se",
         "sourceUrl": "https://gtuab.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "handenstrafikskolakampanj-se",
@@ -22247,7 +22599,8 @@
       "packages": [],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "yvonnestrafikskola-se",
@@ -22288,7 +22641,8 @@
       "packages": [],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "bokakorning-se",
@@ -22439,7 +22793,8 @@
       "inbox": {
         "address": "kontoret@huddingetrafikskola.se",
         "sourceUrl": "https://huddingetrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "huddingemopedskola-se",
@@ -22577,7 +22932,8 @@
       "inbox": {
         "address": "info@interbus.se",
         "sourceUrl": "https://interbus.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "rekotrafikskola-se",
@@ -22665,7 +23021,8 @@
       "inbox": {
         "address": "info@rekotrafikskola.se",
         "sourceUrl": "https://rekotrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "stockholm-super-trafikskola-ab",
@@ -22794,7 +23151,8 @@
       "inbox": {
         "address": "info@stuvstatrafikskola.se",
         "sourceUrl": "https://stuvstatrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "tomtberga-trafikskola-ab",
@@ -22973,7 +23331,8 @@
       },
       "status": "SITE_BLOCKED",
       "sourceUrl": "https://hagerstenstrafikskola.nu",
-      "checkedAt": "2026-10-26"
+      "checkedAt": "2026-10-26",
+      "motorcycle": null
     },
     {
       "id": "kransenstrafikskola-se",
@@ -23042,7 +23401,8 @@
       ],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "midsommarkransens-trafikskola-ab",
@@ -23186,7 +23546,8 @@
       "inbox": {
         "address": "info@telefonplantrafikskola.se",
         "sourceUrl": "https://telefonplantrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "vastertorpstrafikskola-com",
@@ -23399,7 +23760,8 @@
       "inbox": {
         "address": "info@globenstrafikskola.se",
         "sourceUrl": "https://globenstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "gullmarsplans-trafikskola",
@@ -23562,7 +23924,8 @@
       "inbox": {
         "address": "reception@johanneshovstrafikskola.nu",
         "sourceUrl": "https://johanneshovstrafikskola.nu/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "korkortsstudio-se",
@@ -23654,7 +24017,8 @@
       "inbox": {
         "address": "info@korkortsstudio.se",
         "sourceUrl": "https://korkortsstudio.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "s-k-a-se",
@@ -23759,6 +24123,11 @@
       "inbox": {
         "address": "info@s-k-a.se",
         "sourceUrl": "https://s-k-a.se/"
+      },
+      "motorcycle": {
+        "evidence": "Ta MC-kort",
+        "sourceUrl": "https://s-k-a.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -24060,7 +24429,8 @@
       "inbox": {
         "address": "info@fredansson.se",
         "sourceUrl": "https://fredansson.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "gabriels-trafikskola-ab",
@@ -24212,7 +24582,8 @@
       "inbox": {
         "address": "info@jarfallatrafikskola.se",
         "sourceUrl": "https://jarfallatrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "kallhalls-bilskola-ab",
@@ -24337,7 +24708,8 @@
         "checkedAt": "2026-10-26"
       },
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "muffistrafikskola-com",
@@ -24728,7 +25100,8 @@
       "inbox": {
         "address": "info@brea-trafikskola.se",
         "sourceUrl": "https://brea-trafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "husbytrafikskolan-se",
@@ -25024,7 +25397,8 @@
       "packages": [],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "kungsangens-trafikskola-ab",
@@ -25149,7 +25523,8 @@
       "inbox": {
         "address": "info@upplandsbrotrafikskola.se",
         "sourceUrl": "https://upplandsbrotrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "henrik-och-manuel-s-trafikskola-lidingo-ab",
@@ -25221,7 +25596,8 @@
       "packages": [],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "lidingotrafikskola-se",
@@ -25259,7 +25635,8 @@
       "packages": [],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "b-korkort-trafikskola9-webnode-se",
@@ -25620,6 +25997,11 @@
       "inbox": {
         "address": "info@ntrafikskola.se",
         "sourceUrl": "https://ntrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "Intensivkurs MC",
+        "sourceUrl": "https://ntrafikskola.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -25706,7 +26088,8 @@
       "inbox": {
         "address": "info@lappen.nu",
         "sourceUrl": "https://lappen.nu/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "saltsjotrafikskola-se",
@@ -25744,7 +26127,8 @@
       "packages": [],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "stlu-se",
@@ -25789,6 +26173,11 @@
       "inbox": {
         "address": "info@stlu.se",
         "sourceUrl": "https://stlu.se/"
+      },
+      "motorcycle": {
+        "evidence": "cka Trafikskola är en STR-ansluten körskola i Stockholm som erbjuder körkortsutbildning för personbil och motorcykel.",
+        "sourceUrl": "https://stlu.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -25834,6 +26223,11 @@
       "inbox": {
         "address": "info@martenstrafikskola.se",
         "sourceUrl": "https://martenstrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "KÖRKORTSUTBILDNINGAR I NORRTÄLJE FÖR PERSONBIL, MOPED, MC OCH SLÄP",
+        "sourceUrl": "https://martenstrafikskola.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -26084,7 +26478,8 @@
       "inbox": {
         "address": "skargardenstrafikskola@hotmail.com",
         "sourceUrl": "https://skargardenstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "dinkorskola-se",
@@ -26180,7 +26575,8 @@
         "e164": "+46851255000",
         "sourceUrl": "https://dinkorskola.se/"
       },
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "folkes-korskola-ab",
@@ -26572,7 +26968,8 @@
       "inbox": {
         "address": "info@saltistrafikskola.se",
         "sourceUrl": "https://saltistrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "alternativutbildning-se",
@@ -26969,7 +27366,8 @@
       "inbox": {
         "address": "info@skarholmenstrafikskola.se",
         "sourceUrl": "https://skarholmenstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "yasin-alp-ef-satra-trafikskola",
@@ -27187,7 +27585,8 @@
       "inbox": {
         "address": "info@edsbergstrafikskola.se",
         "sourceUrl": "https://edsbergstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "edsvikenstrafikskola-se",
@@ -27279,7 +27678,8 @@
       "inbox": {
         "address": "kontakt@edsvikenstrafikskola.se",
         "sourceUrl": "https://edsvikenstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "haggvikstrafikskola-se",
@@ -27341,7 +27741,8 @@
       "inbox": {
         "address": "tordastommy@gmail.com",
         "sourceUrl": "https://haggvikstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "kullens-trafikskola-ab",
@@ -27477,7 +27878,8 @@
       "inbox": {
         "address": "rotebrotrafik.skola@hotmail.com",
         "sourceUrl": "https://rotebrotrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "silverdaltrafikskola-se",
@@ -27522,7 +27924,8 @@
       "inbox": {
         "address": "info@silverdaltrafikskola.se",
         "sourceUrl": "https://silverdaltrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "sollentuna-trafikskola-ab",
@@ -27722,7 +28125,8 @@
       "inbox": {
         "address": "info@stinsentrafikskola.se",
         "sourceUrl": "https://stinsentrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "trafikskolaupplandsvasby-se",
@@ -27816,7 +28220,8 @@
       "inbox": {
         "address": "info@trafikskolaupplandsvasby.se",
         "sourceUrl": "https://trafikskolaupplandsvasby.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "arenastadens-trafikskola-i-solna-ab",
@@ -28041,7 +28446,8 @@
       "inbox": {
         "address": "info@rembjer.se",
         "sourceUrl": "https://rembjer.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "rasunda-trafikskola-ab",
@@ -28437,7 +28843,8 @@
         "e164": "+4686731200",
         "sourceUrl": "https://fogelstrafikskola.com/"
       },
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "hammarbysjostadstrafikskola-se",
@@ -28502,7 +28909,8 @@
       "inbox": {
         "address": "info@hammarbytrafikskola.se",
         "sourceUrl": "https://hammarbysjostadstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "hornstullstrafikskola-com",
@@ -28579,7 +28987,8 @@
         "e164": "+468847220",
         "sourceUrl": "https://hornstullstrafikskola.com/"
       },
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "jarlaab-tctabs-se",
@@ -28774,7 +29183,12 @@
         "checkedAt": "2026-10-26"
       },
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": {
+        "evidence": "Vi erbjuder handledarkurs/handledarutbildning och körkort för bil, mc och tungt släp.",
+        "sourceUrl": "https://www.korkortsexperten.se/vara-utbildningar/handledarkurs-a-handledarutbildning-i-stockholm-alby-trafikskola/",
+        "checkedAt": "2026-12-26"
+      }
     },
     {
       "id": "korkortshuset-se",
@@ -28870,6 +29284,11 @@
       "inbox": {
         "address": "info@korkortshuset.se",
         "sourceUrl": "https://korkortshuset.se/"
+      },
+      "motorcycle": {
+        "evidence": "MC-utbildning",
+        "sourceUrl": "https://korkortshuset.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -29150,6 +29569,11 @@
       "inbox": {
         "address": "hej@mydrivingacademy.com",
         "sourceUrl": "https://mydrivingacademy.com/"
+      },
+      "motorcycle": {
+        "evidence": "emy hjälper dig att förverkliga drömmen om ett moped- eller motorcykelkörkort.",
+        "sourceUrl": "https://mydrivingacademy.com/two-wheels/home/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -29653,7 +30077,8 @@
       "inbox": {
         "address": "info@omts.se",
         "sourceUrl": "https://ostermalmstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "trafikcity-se",
@@ -29901,6 +30326,11 @@
       "inbox": {
         "address": "info@jpstrafikskola.nu",
         "sourceUrl": "https://jpstrafikskola.se/priser/bil/"
+      },
+      "motorcycle": {
+        "evidence": "MC-körkort i Sundbyberg – A1, A2 och A | JP's",
+        "sourceUrl": "https://jpstrafikskola.se/mc-korkort-sundbyberg/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -30410,7 +30840,8 @@
       "inbox": {
         "address": "info@kringlanstrafikskola.se",
         "sourceUrl": "https://kringlanstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "marens-trafikskola-ab",
@@ -30664,7 +31095,8 @@
       "inbox": {
         "address": "info@sodertaljetrafikskola.se",
         "sourceUrl": "https://sodertaljetrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "telgetrafikskola-se",
@@ -30758,6 +31190,11 @@
       "inbox": {
         "address": "info@telgetrafikskola.se",
         "sourceUrl": "https://telgetrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "MC Utbildning",
+        "sourceUrl": "https://telgetrafikskola.se/page/mc-utbildning/?m=110",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -30845,7 +31282,8 @@
       "inbox": {
         "address": "anders@ykb.nu",
         "sourceUrl": "https://ykb.nu/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "korkortsutbildarna-i-tumba-ab",
@@ -30982,7 +31420,8 @@
         "checkedAt": "2026-10-26"
       },
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "geidenstam-trafikskola-ab",
@@ -31176,7 +31615,8 @@
       "inbox": {
         "address": "info@korkortsakuten.se",
         "sourceUrl": "https://korkortsakuten.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "trollbackenstrafikskola-se",
@@ -31246,7 +31686,8 @@
       "inbox": {
         "address": "kontakt@trollbackenstrafikskola.se",
         "sourceUrl": "https://trollbackenstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "tyresotrafikskola-se",
@@ -31295,7 +31736,8 @@
       "inbox": {
         "address": "reception@tyresotrafikskola.se",
         "sourceUrl": "https://tyresotrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "viccec-ab-trollbackens-trafikskola",
@@ -31462,7 +31904,8 @@
       "inbox": {
         "address": "info@mt-utbildning.se",
         "sourceUrl": "https://mt-utbildning.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "bilskola-se",
@@ -31550,7 +31993,8 @@
         "e164": "+4687686900",
         "sourceUrl": "https://bilskola.se/"
       },
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "tibbletrafikskola-se",
@@ -31621,6 +32065,11 @@
       "inbox": {
         "address": "info@tibbletrafikskola.se",
         "sourceUrl": "https://tibbletrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "Motorcykelutbildning",
+        "sourceUrl": "https://tibbletrafikskola.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -31750,7 +32199,8 @@
       "inbox": {
         "address": "vasby@ellstroms.se",
         "sourceUrl": "https://vasby.ellstroms.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "gladjenstrafikskola-com",
@@ -31918,7 +32368,8 @@
       "inbox": {
         "address": "info@kptrafikskola.se",
         "sourceUrl": "https://kptrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "gillinge-se",
@@ -31982,7 +32433,8 @@
       "inbox": {
         "address": "info@gillinge.se",
         "sourceUrl": "https://gillinge.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "svensktrafikutbildning-se",
@@ -32042,6 +32494,11 @@
       "inbox": {
         "address": "hej@svensktrafikutbildning.se",
         "sourceUrl": "https://www.svensktrafikutbildning.se/priser"
+      },
+      "motorcycle": {
+        "evidence": "MC Körkort",
+        "sourceUrl": "https://svensktrafikutbildning.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -32373,7 +32830,8 @@
       "inbox": {
         "address": "info@mcparken.se",
         "sourceUrl": "https://mcparken.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "kerstinstrafikskola-se",
@@ -32465,7 +32923,8 @@
       "inbox": {
         "address": "info@kerstinstrafikskola.se",
         "sourceUrl": "https://elev.kerstinstrafikskola.se/shop"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "qdrive-ab-osterakers-trafikskola",
@@ -32967,7 +33426,8 @@
       "inbox": {
         "address": "info@pedalenstrafikskola.se",
         "sourceUrl": "https://pedalen.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "engstroms-trafikskola-ab",
@@ -33382,6 +33842,11 @@
       "inbox": {
         "address": "info@leostrafikskola.se",
         "sourceUrl": "https://leostrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "Mc körkort",
+        "sourceUrl": "https://leostrafikskola.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -33474,7 +33939,8 @@
         "e164": "+4616510059",
         "sourceUrl": "https://poastrafikskola.nu/"
       },
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "flen-trafikutbildningscentrum-ab",
@@ -33732,7 +34198,8 @@
       "inbox": {
         "address": "info@trosatrafikskola.se",
         "sourceUrl": "https://trosatrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "se-trafikskolan-se",
@@ -33861,7 +34328,12 @@
       "status": "SITE_BLOCKED",
       "sourceUrl": "https://sjogrenstrafikskola.se",
       "checkedAt": "2026-10-26",
-      "heavy": null
+      "heavy": null,
+      "motorcycle": {
+        "evidence": "Övningsköra privat",
+        "sourceUrl": "https://www.sjogrenstrafikskola.se/mc/",
+        "checkedAt": "2026-12-26"
+      }
     },
     {
       "id": "adrian-karlsson-ef-froggys-trafikskola",
@@ -34022,7 +34494,8 @@
       "inbox": {
         "address": "info@blommenhofutbildning.se",
         "sourceUrl": "https://blommenhofutbildning.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "centrums-trafikskola-i-nykoping-ab",
@@ -34149,6 +34622,11 @@
       "inbox": {
         "address": "korkortscenter@korkortscenter.se",
         "sourceUrl": "https://korkortscenter.nu/"
+      },
+      "motorcycle": {
+        "evidence": "Mc Intensivkurs",
+        "sourceUrl": "https://korkortscenter.nu/A-Mc",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -34295,7 +34773,8 @@
       "inbox": {
         "address": "info@ekostrafikskola.se",
         "sourceUrl": "https://ekostrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "ekos-trafikskola-e-d-ab",
@@ -34482,7 +34961,8 @@
       "inbox": {
         "address": "info@strangnastrafikskola.se",
         "sourceUrl": "https://strangnastrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "gnesta-trafikskola-ab-trosa-trafikskola",
@@ -34582,7 +35062,8 @@
       "packages": [],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "vehbi-esen-ef-esens-trafikskola",
@@ -34658,7 +35139,8 @@
       "inbox": {
         "address": "info@enkopingtrafikskola.se",
         "sourceUrl": "https://enkopingtrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "fjardhundratrafikskola-com",
@@ -34792,7 +35274,8 @@
       "inbox": {
         "address": "info@fjardhundratrafikskola.com",
         "sourceUrl": "https://elev.fjardhundratrafikskola.com/shop"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "kullens-trafikskola-ab-knivsta",
@@ -34884,7 +35367,8 @@
         "e164": "+46705951085",
         "sourceUrl": "https://026-76079.se/"
       },
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "alvkarleby-skutskars-trafikskola-localo-site",
@@ -34992,7 +35476,8 @@
       ],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "tierps-trafikskola-hb",
@@ -35397,7 +35882,8 @@
       ],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "lindbackens-trafikskola-ab",
@@ -35520,7 +36006,8 @@
       "inbox": {
         "address": "info@nordlanders.se",
         "sourceUrl": "https://nordlanders.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "nybronstrafikskola-se",
@@ -35619,7 +36106,8 @@
       "inbox": {
         "address": "info@nybronstrafikskola.se",
         "sourceUrl": "https://www.nybronstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "nybrons-trafikskola-ab",
@@ -35784,6 +36272,11 @@
       "inbox": {
         "address": "info@upplandstrafikskola.com",
         "sourceUrl": "https://upplandstrafikskola.com/"
+      },
+      "motorcycle": {
+        "evidence": "MC-paket 5-pack á 80 min 8,750,-",
+        "sourceUrl": "https://www.upplandstrafikskola.com/prislista/mc/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -35898,7 +36391,8 @@
       "inbox": {
         "address": "info@uppsalatrafikskola.se",
         "sourceUrl": "https://uppsalatrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "vaksalatrafikskola-se",
@@ -35978,7 +36472,8 @@
       "inbox": {
         "address": "info@vaksalatrafikskola.se",
         "sourceUrl": "https://vaksalatrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "wiklund-armnazi-ab",
@@ -36060,7 +36555,8 @@
       "inbox": {
         "address": "osthammar@connys.nu",
         "sourceUrl": "https://connys.nu/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "connys-trafikskola-osthammar-ab",
@@ -36167,7 +36663,8 @@
       "inbox": {
         "address": "info@arvikatrafikskola.se",
         "sourceUrl": "https://arvikatrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "nyavagar-nu",
@@ -36604,7 +37101,8 @@
       "packages": [],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "citytrafikskolakarlstad-se",
@@ -36692,7 +37190,8 @@
       "inbox": {
         "address": "info@citytrafikskolakarlstad.se",
         "sourceUrl": "https://citytrafikskolakarlstad.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "imaginex-se",
@@ -37053,7 +37552,8 @@
       "inbox": {
         "address": "info@kristinehamnsbilskola.se",
         "sourceUrl": "https://kristinehamnsbilskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "malin-andersson-ef-din-trafikskola-kristinehamn",
@@ -37175,7 +37675,8 @@
       "inbox": {
         "address": "info@sunnetrafikskola.se",
         "sourceUrl": "https://sunnetrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "amazonetrafikskola-se",
@@ -37213,7 +37714,8 @@
       "packages": [],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "centralatrafikskolan-info",
@@ -37318,6 +37820,11 @@
       "inbox": {
         "address": "centralatrafikskolan@hotmail.com",
         "sourceUrl": "https://centralatrafikskolan.info/"
+      },
+      "motorcycle": {
+        "evidence": "Nästa lediga kurs för MC är vecka 22 2027",
+        "sourceUrl": "https://centralatrafikskolan.info/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -37364,7 +37871,8 @@
       "inbox": {
         "address": "info@i-center.se",
         "sourceUrl": "http://www.i-center.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "johans-trafikskola-ab-saffle",
@@ -37503,7 +38011,8 @@
       "packages": [],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "christian-carlsson-ef-vast-varmlands-trafikskola",
@@ -37579,7 +38088,8 @@
       "inbox": {
         "address": "license@telia.com",
         "sourceUrl": "https://vastvarmlandstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "asa-strandhem-fredriksson-ef-arjangs-trafikskola",
@@ -37663,7 +38173,8 @@
       "inbox": {
         "address": "info@htc.nu",
         "sourceUrl": "https://htc.nu/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "umea-trafiksakerhetscenter-hornefors-ab",
@@ -37842,6 +38353,11 @@
       "inbox": {
         "address": "trafikskola.0910@hotmail.com",
         "sourceUrl": "https://0910trafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "MC- Utbildning",
+        "sourceUrl": "https://0910trafikskola.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -37935,7 +38451,8 @@
       "inbox": {
         "address": "info@ahatrafikskola.se",
         "sourceUrl": "https://ahatrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "citytrafikskola-wordpress-com",
@@ -38005,6 +38522,11 @@
       "inbox": {
         "address": "skelleftea@citytrafikskola.se",
         "sourceUrl": "https://citytrafikskola.wordpress.com/"
+      },
+      "motorcycle": {
+        "evidence": "MC lektion 1250 kr",
+        "sourceUrl": "https://citytrafikskola.wordpress.com/priser/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -38110,6 +38632,11 @@
       "inbox": {
         "address": "info@mk-trafikskola.se",
         "sourceUrl": "https://mk-trafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "Vi skräddarsyr din motorcykelutbildning efter dina behov och kunskaper.",
+        "sourceUrl": "https://www.mk-trafikskola.se/utbildningar/motorcykel/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -38226,6 +38753,11 @@
       "inbox": {
         "address": "staans.trafikskola@gmail.com",
         "sourceUrl": "https://staanstrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "MC-utbildning",
+        "sourceUrl": "https://staanstrafikskola.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -38568,6 +39100,11 @@
       "inbox": {
         "address": "mail@bilobage.se",
         "sourceUrl": "https://bilobage.se/"
+      },
+      "motorcycle": {
+        "evidence": "Vi utbildar främst inom personbil och motorcykel, men vi har även kontinuerligt nya kurstillfällen för dig s",
+        "sourceUrl": "https://bilobage.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -38671,6 +39208,11 @@
       "inbox": {
         "address": "office@tops.nu",
         "sourceUrl": "https://elev.tops.nu/shop/personbil-2/korlektion-b"
+      },
+      "motorcycle": {
+        "evidence": "Motorcykelkort",
+        "sourceUrl": "https://tops.nu/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -38741,6 +39283,11 @@
       "inbox": {
         "address": "info@umeatrafikskola.se",
         "sourceUrl": "https://umeatrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "Dags att ta MC-körkort?",
+        "sourceUrl": "https://umeatrafikskola.se/mc/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -38907,7 +39454,12 @@
         "e164": "+4690133553",
         "sourceUrl": "https://umeavannas-trafikskola.se/"
       },
-      "inbox": null
+      "inbox": null,
+      "motorcycle": {
+        "evidence": "Är du på väg att ta motorcykelkörkort?",
+        "sourceUrl": "https://umeavannas-trafikskola.se/",
+        "checkedAt": "2026-12-26"
+      }
     },
     {
       "id": "visitvilhelmina-com",
@@ -38952,7 +39504,8 @@
       "inbox": {
         "address": "turist@vilhelmina.se",
         "sourceUrl": "https://visitvilhelmina.com/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "korkortivannas-se",
@@ -39021,7 +39574,8 @@
       "inbox": {
         "address": "korkortivannas@outlook.com",
         "sourceUrl": "http://elev.korkortivannas.se/shop"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "arne-wikholm-ef-fransta-trafikskola",
@@ -39128,7 +39682,8 @@
       "inbox": {
         "address": "micke@franstatrafikskola.se",
         "sourceUrl": "https://franstatrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "ab-harnosands-trafikskola",
@@ -39251,7 +39806,8 @@
       "inbox": {
         "address": "info@lottastrafikskola.se",
         "sourceUrl": "https://lottastrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "norrstans-se",
@@ -39380,7 +39936,8 @@
       "inbox": {
         "address": "info@norrstans.se",
         "sourceUrl": "https://norrstans.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "kramforsbilskola-se",
@@ -39415,7 +39972,12 @@
       },
       "status": "SITE_BLOCKED",
       "sourceUrl": "https://kramforsbilskola.se",
-      "checkedAt": "2026-10-26"
+      "checkedAt": "2026-10-26",
+      "motorcycle": {
+        "evidence": "Förberedelse inför teoriprov och körprov.",
+        "sourceUrl": "https://www.kramforsbilskola.se/mc/",
+        "checkedAt": "2026-12-26"
+      }
     },
     {
       "id": "billstatrafikskola-se",
@@ -39540,7 +40102,8 @@
       "inbox": {
         "address": "info@billstatrafikskola.se",
         "sourceUrl": "https://billstatrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "billsta-trafikskola-ab-solleftea",
@@ -39765,6 +40328,11 @@
       "inbox": {
         "address": "info@citytrafikskola.nu",
         "sourceUrl": "https://citytrafikskola.nu/"
+      },
+      "motorcycle": {
+        "evidence": "Läs mer om vår MC-utbildning.",
+        "sourceUrl": "https://citytrafikskola.nu/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -39870,6 +40438,11 @@
       "inbox": {
         "address": "desk@mtrafikskola.se",
         "sourceUrl": "https://mtrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "Mc Kort | Från körkortstillstånd till körkort - steg för steg",
+        "sourceUrl": "https://www.mtrafikskola.se/utbildningar/mc-kort/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -40071,7 +40644,8 @@
       "inbox": {
         "address": "info@halkbanasoderhamn.se",
         "sourceUrl": "https://halkbanasoderhamn.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "hudiksvallstrafikskola-se",
@@ -40159,7 +40733,8 @@
       "inbox": {
         "address": "reception@hudiksvallstrafikskola.se",
         "sourceUrl": "https://hudiksvallstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "hudiksvalls-trafikskola-ab-sportvagen-sorberge",
@@ -40311,6 +40886,11 @@
       "inbox": {
         "address": "sundsvall@stenstans.com",
         "sourceUrl": "https://stenstans.com/"
+      },
+      "motorcycle": {
+        "evidence": "Vägen till MC-körkort",
+        "sourceUrl": "https://stenstans.com/mc-korkort/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -40410,7 +40990,8 @@
       "inbox": {
         "address": "info@angetrafikskola.se",
         "sourceUrl": "https://angetrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "barmans-nu",
@@ -40506,6 +41087,11 @@
       "inbox": {
         "address": "info@barmans.nu",
         "sourceUrl": "https://barmans.nu/"
+      },
+      "motorcycle": {
+        "evidence": "MC kort?!",
+        "sourceUrl": "https://barmans.nu/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -40601,6 +41187,11 @@
       "inbox": {
         "address": "info@nolaskogstrafikskola.se",
         "sourceUrl": "https://nolaskogstrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "MC-körkort i Örnsköldsvik – Nolaskogs Trafikskola",
+        "sourceUrl": "https://www.nolaskogstrafikskola.se/motorcykel/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -40693,7 +41284,8 @@
       "inbox": {
         "address": "info@thomas-trafikskola.se",
         "sourceUrl": "https://thomas-trafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "dintrafikskolaiarboga-se",
@@ -40808,7 +41400,8 @@
       "inbox": {
         "address": "info@dintrafikskolaiarboga.se",
         "sourceUrl": "https://dintrafikskolaiarboga.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "ftsfagersta-se",
@@ -40856,7 +41449,8 @@
       "inbox": {
         "address": "info@ftsfagersta.se",
         "sourceUrl": "https://ftsfagersta.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "nyatrafikskolanavesta-se",
@@ -40950,7 +41544,8 @@
       "inbox": {
         "address": "info@nyatrafikskolanavesta.se",
         "sourceUrl": "https://nyatrafikskolanavesta.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "patric-torelli-ef-brinells-trafikskola",
@@ -41070,7 +41665,8 @@
       "inbox": {
         "address": "info@trafikskolanifagersta.se",
         "sourceUrl": "https://trafikskolanifagersta.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "korkortexpress-se",
@@ -41158,6 +41754,11 @@
       "inbox": {
         "address": "info@korkortexpress.se",
         "sourceUrl": "https://www.korkortexpress.se/priser"
+      },
+      "motorcycle": {
+        "evidence": "Hjälpt galet många att ta mc-kort!",
+        "sourceUrl": "https://korkortexpress.se/pagemc",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -41421,7 +42022,8 @@
         "e164": "+4622320013",
         "sourceUrl": "https://www.trafikskolaninorberg.se/handledarkurs/"
       },
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "gimmeshelter-ab-linas-trafikskola",
@@ -41513,7 +42115,8 @@
       "inbox": {
         "address": "info@jjtrafikskola.se",
         "sourceUrl": "https://jjtrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "nisses-trafikskola-i-sala",
@@ -41781,7 +42384,8 @@
       "inbox": {
         "address": "info@arostrafikskola.se",
         "sourceUrl": "https://arostrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "axts-se",
@@ -41900,7 +42504,8 @@
         "checkedAt": "2026-10-26"
       },
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "borjesbilskola-se",
@@ -42105,6 +42710,11 @@
       "inbox": {
         "address": "info@gruvegards.se",
         "sourceUrl": "https://gruvegards.se/"
+      },
+      "motorcycle": {
+        "evidence": "Vi erbjuder en heltäckande körkortsutbildning för bil, MC, moped och släp.",
+        "sourceUrl": "https://gruvegards.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -42230,6 +42840,11 @@
       "inbox": {
         "address": "info@hasslotrafikskola.se",
         "sourceUrl": "https://hasslotrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "Intensivkurs MC",
+        "sourceUrl": "https://hasslotrafikskola.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -42347,6 +42962,11 @@
       "inbox": {
         "address": "info@malarstadenstrafikskola.se",
         "sourceUrl": "https://malarstadenstrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "Körkort för MC",
+        "sourceUrl": "https://malarstadenstrafikskola.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -42482,7 +43102,8 @@
       "packages": [],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "vasterasbilmcskola-se",
@@ -42687,6 +43308,11 @@
       "inbox": {
         "address": "info@alingsastrafikskola.se",
         "sourceUrl": "https://alingsastrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "MC-utbildning med erfarna lärare.",
+        "sourceUrl": "https://alingsastrafikskola.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -42765,7 +43391,8 @@
       "inbox": {
         "address": "info@hedinstrafikskola.se",
         "sourceUrl": "https://hedinstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "hedins-trafikskola-ab-alingsas",
@@ -42908,7 +43535,8 @@
       "inbox": {
         "address": "trafikskolanmariab@gmail.com",
         "sourceUrl": "https://trafikskolanmariab.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "cityangered-se",
@@ -43064,7 +43692,8 @@
       "inbox": {
         "address": "info@cityangered.se",
         "sourceUrl": "https://cityangered.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "omar-mohamud-ef-angereds-trafikskola",
@@ -43329,7 +43958,8 @@
       "inbox": {
         "address": "info@7htrafikskola.se",
         "sourceUrl": "https://7htrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "almas-trafikskola-ab",
@@ -43618,6 +44248,11 @@
       "inbox": {
         "address": "info@ntib.se",
         "sourceUrl": "https://ntib.se/"
+      },
+      "motorcycle": {
+        "evidence": "rig har suttit bakom ratten på en bil, vill uppgradera ditt mc-kort eller ta körkort för tungt släp så hjälper vi dig från star",
+        "sourceUrl": "https://ntib.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -43718,7 +44353,8 @@
       "inbox": {
         "address": "info@sjobotrafikskola.se",
         "sourceUrl": "https://sjobotrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "stiftelsen-braheskolan-boras",
@@ -43847,7 +44483,8 @@
       "inbox": {
         "address": "info@viskantrafikskola.se",
         "sourceUrl": "https://viskantrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "xn-brmhulttrafikskola-mtb-se",
@@ -44016,7 +44653,8 @@
       "inbox": {
         "address": "info@flinkstrafikskola.se",
         "sourceUrl": "https://flinkstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "thorellstrafikskola-se",
@@ -44061,7 +44699,8 @@
       "inbox": {
         "address": "info@thorellstrafikskola.se",
         "sourceUrl": "https://thorellstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "grastorps-trafikskola",
@@ -44211,7 +44850,8 @@
       "inbox": {
         "address": "info@aleso.se",
         "sourceUrl": "https://aleso.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "almas-trafikskola-ab-2",
@@ -44397,6 +45037,11 @@
       "inbox": {
         "address": "info@aminstrafikskola.se",
         "sourceUrl": "https://aminstrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "rar starkt Amin’s Trafikskola till alla som planerar att ta MC-körkort!",
+        "sourceUrl": "https://aminstrafikskola.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -44505,7 +45150,8 @@
       "packages": [],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "danas-trafikskola-ab",
@@ -44723,7 +45369,8 @@
         "e164": "+46317115039",
         "sourceUrl": "https://durges.se/"
       },
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "e6trafikskola-se",
@@ -44831,7 +45478,8 @@
       "inbox": {
         "address": "info@e6trafikskola.se",
         "sourceUrl": "https://e6trafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "eketra-se",
@@ -44935,6 +45583,11 @@
       "inbox": {
         "address": "folkes.trafikutb@telia.com",
         "sourceUrl": "https://folkestrafikutb.se/"
+      },
+      "motorcycle": {
+        "evidence": "-5 st körlektioner á 110 min",
+        "sourceUrl": "https://www.folkestrafikutb.se/korkort/a-korkort/priser-a/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -45007,7 +45660,8 @@
       "inbox": {
         "address": "info@gotalorensbergbilskola.se",
         "sourceUrl": "https://gotalorensbergbilskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "hamlans-trafikskola-hb",
@@ -45138,7 +45792,8 @@
       "inbox": {
         "address": "info@htig.se",
         "sourceUrl": "https://htig.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "trustmary-com",
@@ -45464,7 +46119,8 @@
       "inbox": {
         "address": "hello@korkoncepttrafikskola.se",
         "sourceUrl": "https://korkoncepttrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "korkortscentergbg-se",
@@ -45694,7 +46350,8 @@
       "inbox": {
         "address": "support@korkortscentergbg.se",
         "sourceUrl": "https://korkortscentergbg.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "linngatanstrafikskola-tctabs-se",
@@ -45812,6 +46469,11 @@
       "inbox": {
         "address": "info@majvallenstrafikskola.se",
         "sourceUrl": "https://majvallenstrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "MC Utbildning MC-körkort",
+        "sourceUrl": "https://majvallenstrafikskola.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -46021,6 +46683,11 @@
       "inbox": {
         "address": "info@oogtrafikskola.se",
         "sourceUrl": "https://oogtrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "MC-körkort",
+        "sourceUrl": "https://oogtrafikskola.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -46134,7 +46801,8 @@
       "inbox": {
         "address": "info@storaholm.se",
         "sourceUrl": "https://storaholm.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "stlletstrafikutbildningab-tctabs-se",
@@ -46247,6 +46915,11 @@
       "inbox": {
         "address": "info@tommys.se",
         "sourceUrl": "https://tommys.se/"
+      },
+      "motorcycle": {
+        "evidence": "Oavsett om du siktar på bil- eller mc-kort guidar vi dig genom varje steg.",
+        "sourceUrl": "https://tommys.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -46329,7 +47002,8 @@
       ],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "wieselgrenstrafikskola-se",
@@ -46426,7 +47100,8 @@
       "inbox": {
         "address": "info@wieselgrenstrafikskola.se",
         "sourceUrl": "https://wieselgrenstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "wright-se",
@@ -46553,6 +47228,11 @@
       "inbox": {
         "address": "info@ztrafik.se",
         "sourceUrl": "https://ztrafik.se/"
+      },
+      "motorcycle": {
+        "evidence": "MC-körkort",
+        "sourceUrl": "https://ztrafik.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -46799,6 +47479,11 @@
       "inbox": {
         "address": "info@bergmanstrafikskola.se",
         "sourceUrl": "https://bergmanstrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "Körkort för Mc",
+        "sourceUrl": "https://bergmanstrafikskola.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -47056,7 +47741,8 @@
         "e164": "+4631525454",
         "sourceUrl": "https://korkarlenstrafikskola.se/"
       },
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "mahmood-reza-khalkhali-ef-korkarlens-trafikskola",
@@ -47250,7 +47936,8 @@
       "inbox": {
         "address": "info@karrarodbotrafikskola.se",
         "sourceUrl": "https://karrarodbotrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "kinnatrafikskola-se",
@@ -47314,6 +48001,11 @@
       "inbox": {
         "address": "kinnatrafik@telia.com",
         "sourceUrl": "https://kinnatrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "A1 lätt, A2 mellan och A tung — fullständig MC-utbildning på våra egna cyklar.",
+        "sourceUrl": "https://www.kinnatrafikskola.se/utbildningar/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -47499,6 +48191,11 @@
       "inbox": {
         "address": "info@utbildarna.com",
         "sourceUrl": "https://utbildarna.com/"
+      },
+      "motorcycle": {
+        "evidence": "MC-körkort",
+        "sourceUrl": "https://utbildarna.com/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -47634,7 +48331,8 @@
       "inbox": {
         "address": "trafikskolan@dittkorkort.se",
         "sourceUrl": "https://dittkorkort.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "forsbergstrafikskola-nu",
@@ -47713,6 +48411,11 @@
       "inbox": {
         "address": "forsbergstrafikskola@gmail.com",
         "sourceUrl": "https://forsbergstrafikskola.nu/"
+      },
+      "motorcycle": {
+        "evidence": "Utbildning MC",
+        "sourceUrl": "https://forsbergstrafikskola.nu/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -47816,7 +48519,8 @@
       "inbox": {
         "address": "info@hannastrafikskola.se",
         "sourceUrl": "https://hannastrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "kongahallatrafikskola-com",
@@ -47969,7 +48673,8 @@
       "packages": [],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "mindedu-se",
@@ -48017,7 +48722,8 @@
       "inbox": {
         "address": "receptionen@ardinstrafikskola.se",
         "sourceUrl": "https://mindedu.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "inges-trafikskola-oaeaeoa-tctabs-se",
@@ -48209,6 +48915,11 @@
       "inbox": {
         "address": "lisa@nya.se",
         "sourceUrl": "https://nya.se/"
+      },
+      "motorcycle": {
+        "evidence": "Vi hjälper dig att ta MC-kort, alla behörigheter.",
+        "sourceUrl": "https://www.nya.se/utbildning/motorcykel/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -48375,6 +49086,11 @@
       "inbox": {
         "address": "info@trafikskolanfocus.se",
         "sourceUrl": "http://www.trafikskolanfocus.se/"
+      },
+      "motorcycle": {
+        "evidence": "Körlektion MC 70min 1500kr (1600kr)",
+        "sourceUrl": "https://www.trafikskolanfocus.se/prislista/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -48423,7 +49139,8 @@
         "e164": "+46708329700",
         "sourceUrl": "https://www.widellstu.se/kurser/"
       },
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "widells-trafik-och-utbildning-i-lidkoping-ab-widells-tu",
@@ -48543,7 +49260,8 @@
       "inbox": {
         "address": "info@lysekilstrafikskola.se",
         "sourceUrl": "https://lysekilstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "sotenas-trafikskola-ab",
@@ -48645,7 +49363,8 @@
       "inbox": {
         "address": "vadsbotrafikskola@gmail.com",
         "sourceUrl": "https://anderssons-trafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "sjostadenstrafikskola-se",
@@ -48694,7 +49413,8 @@
       "inbox": {
         "address": "info@sjostadenstrafikskola.se",
         "sourceUrl": "https://sjostadenstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "sjostadens-trafikskolaoaeaeoa-tctabs-se",
@@ -48771,7 +49491,8 @@
       "inbox": {
         "address": "stenakestrafikskola@gmail.com",
         "sourceUrl": "https://stenakes.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "vadsbo-trafikskola-ab-anderssons-tsk-i-mariestad",
@@ -48936,7 +49657,8 @@
       "inbox": {
         "address": "info@molndalstrafikskola.se",
         "sourceUrl": "https://molndalstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "yrkesforarcentrum-se",
@@ -48985,7 +49707,8 @@
         "checkedAt": "2026-10-26"
       },
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "dintrafikskolapartille-se",
@@ -49200,7 +49923,8 @@
       "inbox": {
         "address": "kontakt@partilletrafikskola.se",
         "sourceUrl": "https://partilletrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "conny-lindgren-ef-lindgrens-trafikskola",
@@ -49302,7 +50026,8 @@
         "e164": "+46705250425",
         "sourceUrl": "https://lindgrenstrafikskola.se/"
       },
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "nya-trafikskolan-se",
@@ -49432,6 +50157,11 @@
       "inbox": {
         "address": "asplundstrafikskola@telia.com",
         "sourceUrl": "https://asplundstrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "MC-utbildningar",
+        "sourceUrl": "https://asplundstrafikskola.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -49667,7 +50397,12 @@
         "checkedAt": "2026-10-26"
       },
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": {
+        "evidence": "Jag drömmer om MC-kort",
+        "sourceUrl": "https://trafikutbildarna.nu/",
+        "checkedAt": "2026-12-26"
+      }
     },
     {
       "id": "potrafikskola-se",
@@ -49759,7 +50494,8 @@
       "inbox": {
         "address": "kontakt@potrafikskola.se",
         "sourceUrl": "https://potrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "peter-westerberg-ef-norrmalms-trafikskola",
@@ -49857,7 +50593,8 @@
       "inbox": {
         "address": "info@skovdebygdens.se",
         "sourceUrl": "https://skovdebygdens.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "str-se",
@@ -50022,6 +50759,11 @@
       "inbox": {
         "address": "ujs@skovdetrafikskola.se",
         "sourceUrl": "https://skovdetrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "Anmäl dig för att ta körkort för motorcykel.",
+        "sourceUrl": "https://skovdetrafikskola.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -50071,7 +50813,8 @@
       "inbox": {
         "address": "sotenas.trafikskola@outlook.com",
         "sourceUrl": "https://sotenastrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "lerumstrafikskola-se",
@@ -50138,7 +50881,8 @@
       ],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "bossestrafikskola-se",
@@ -50213,7 +50957,8 @@
         "checkedAt": "2026-10-26"
       },
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "bosses-trafikskola-ab-stenungsund",
@@ -50289,7 +51034,8 @@
       "inbox": {
         "address": "info@bastkustenstrafikskola.se",
         "sourceUrl": "https://bastkustenstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "stenungsund-cylex-se",
@@ -50381,7 +51127,8 @@
       "inbox": {
         "address": "kontakt@kjellstrafikskola.se",
         "sourceUrl": "https://kjellstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "kjells-trafikskola",
@@ -50853,7 +51600,12 @@
         "e164": "+4650212155",
         "sourceUrl": "https://centrala.nu/"
       },
-      "inbox": null
+      "inbox": null,
+      "motorcycle": {
+        "evidence": "Utforska våra MC utbildningar",
+        "sourceUrl": "https://centrala.nu/",
+        "checkedAt": "2026-12-26"
+      }
     },
     {
       "id": "10909-str-se",
@@ -50937,7 +51689,8 @@
         "e164": "+46704108834",
         "sourceUrl": "https://elmbys.se/"
       },
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "gotalands-trafikskola-ab",
@@ -51084,6 +51837,11 @@
       "inbox": {
         "address": "info@kungsportenstrafikskola.se",
         "sourceUrl": "https://kungsportenstrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "Kungsportens Trafikskola utbildar på ALLA körkortsklasser och är centralt belägen nära tåg- och busst",
+        "sourceUrl": "https://kungsportenstrafikskola.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -51144,7 +51902,8 @@
       "inbox": {
         "address": "korkortsskolanivast@telia.com",
         "sourceUrl": "https://korkortsskolanivast.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "nollvisiontrafikskola-se",
@@ -51206,7 +51965,8 @@
       "inbox": {
         "address": "ali@nollvisiontrafikskola.se",
         "sourceUrl": "https://nollvisiontrafikskola.se/priser/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "nollvision-i-fokus-trafikskola-trollhattan-ab",
@@ -51357,6 +52117,11 @@
       "inbox": {
         "address": "info@obergstk.se",
         "sourceUrl": "https://obergstk.se/"
+      },
+      "motorcycle": {
+        "evidence": "MC utbildning",
+        "sourceUrl": "https://obergstk.se/utbildningar/motorcykel.html",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -51470,7 +52235,12 @@
         "e164": "+4652218000",
         "sourceUrl": "https://centralatrafikskolan.com/"
       },
-      "inbox": null
+      "inbox": null,
+      "motorcycle": {
+        "evidence": "MC - A1, A2, A KÖRKORT FÖR MOTORCYKEL",
+        "sourceUrl": "https://www.centralatrafikskolan.com/services/",
+        "checkedAt": "2026-12-26"
+      }
     },
     {
       "id": "einarsvenssontrafikskola-se",
@@ -51560,6 +52330,11 @@
       "inbox": {
         "address": "trafikskolan@einarsvensson.se",
         "sourceUrl": "https://einarsvenssontrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "MC Utbildning",
+        "sourceUrl": "https://einarsvenssontrafikskola.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -51631,7 +52406,12 @@
         "e164": "+4652215710",
         "sourceUrl": "https://falcks.se/"
       },
-      "inbox": null
+      "inbox": null,
+      "motorcycle": {
+        "evidence": "Jag utbildar på behörigheter för bil, moped, MC och släp samt håller våra handledarkurser och arbetar med u",
+        "sourceUrl": "https://falcks.se/priser/",
+        "checkedAt": "2026-12-26"
+      }
     },
     {
       "id": "korcoachen-se",
@@ -51818,7 +52598,8 @@
       "inbox": {
         "address": "salekarrs.trafikskola@gmail.com",
         "sourceUrl": "https://salekarrstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "trestadstrafikskola-se",
@@ -51901,7 +52682,8 @@
       "inbox": {
         "address": "info@trestadstrafikskola.se",
         "sourceUrl": "https://trestadstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "trestads-trafikskola-i-uddevalla-ab",
@@ -52031,7 +52813,8 @@
       "inbox": {
         "address": "info@utbildarnavast.se",
         "sourceUrl": "https://utbildarnavast.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "vastkustentrafikskola-se",
@@ -52098,7 +52881,8 @@
       "inbox": {
         "address": "info@vastkustentrafikskola.se",
         "sourceUrl": "https://vastkustentrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "abatv-se",
@@ -52232,7 +53016,12 @@
         "e164": "+4632116680",
         "sourceUrl": "https://trafikskola-ulricehamn.se/"
       },
-      "inbox": null
+      "inbox": null,
+      "motorcycle": {
+        "evidence": "Här finns information för dig som vill ta ett motorcykelkörkort.",
+        "sourceUrl": "https://trafikskola-ulricehamn.se/motorcykel-a-a2-a1/",
+        "checkedAt": "2026-12-26"
+      }
     },
     {
       "id": "korkortsjouren-se",
@@ -52287,7 +53076,8 @@
       "inbox": {
         "address": "info@korkortsjouren.se",
         "sourceUrl": "https://korkortsjouren.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "hillengardtrafikskola-se",
@@ -52373,6 +53163,11 @@
       "inbox": {
         "address": "info@hillengardtrafikskola.se",
         "sourceUrl": "https://hillengardtrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "AM/MC - Körkort för moped och motorcykel",
+        "sourceUrl": "https://hillengardtrafikskola.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -52600,7 +53395,8 @@
       "inbox": {
         "address": "jrzachrisson@gmail.com",
         "sourceUrl": "https://langedragsbilskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "frolundabilskola-se",
@@ -52743,7 +53539,8 @@
       "inbox": {
         "address": "info@otterwalls.se",
         "sourceUrl": "https://otterwalls.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "tkivast-se",
@@ -52784,7 +53581,8 @@
       "inbox": {
         "address": "info@tkivast.se",
         "sourceUrl": "https://tkivast.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "johanstrafikskola-se",
@@ -52843,6 +53641,11 @@
       "inbox": {
         "address": "info@johanstrafikskola.se",
         "sourceUrl": "https://johanstrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "MC-paket",
+        "sourceUrl": "https://johanstrafikskola.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -53059,7 +53862,8 @@
       "inbox": {
         "address": "info@centrala-trafikskolan.se",
         "sourceUrl": "https://centrala-trafikskolan.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "citytrafikskola-com",
@@ -53127,7 +53931,8 @@
       "inbox": {
         "address": "citytrafikskola@outlook.com",
         "sourceUrl": "https://citytrafikskola.com/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "bilskola24-se",
@@ -53320,7 +54125,12 @@
         "checkedAt": "2026-10-26"
       },
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": {
+        "evidence": "Kurser för MC kort",
+        "sourceUrl": "https://josefssonstrafikskola.se/",
+        "checkedAt": "2026-12-26"
+      }
     },
     {
       "id": "trafikcenter-scantec-ab",
@@ -53436,7 +54246,8 @@
       "inbox": {
         "address": "info@korskolan.nu",
         "sourceUrl": "https://korskolan.nu/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "roger-almgren-ab-korkortscenter-lindesberg",
@@ -53539,7 +54350,8 @@
         "e164": "+4642280135",
         "sourceUrl": "https://krafman.se/"
       },
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "adtrafikskola-se",
@@ -53621,6 +54433,11 @@
       "inbox": {
         "address": "a.d.trafikskola@gmail.com",
         "sourceUrl": "https://adtrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "VÄGEN TILL DITT MC-KORT",
+        "sourceUrl": "https://adtrafikskola.se/utbildningar/mc",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -53715,7 +54532,8 @@
       "inbox": {
         "address": "info@citytrafikskolan.se",
         "sourceUrl": "https://citytrafikskolan.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "azad-aziz-ef-eurokor-trafikskola",
@@ -53828,7 +54646,8 @@
       "packages": [],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "dintrafikskolaiorebro-se",
@@ -53919,7 +54738,8 @@
       "inbox": {
         "address": "info@dintrafikskolaiorebro.se",
         "sourceUrl": "https://dintrafikskolaiorebro.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "drivelife-se",
@@ -53999,7 +54819,8 @@
       "inbox": {
         "address": "info@drivelife.se",
         "sourceUrl": "https://drivelife.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "eurokortrafikskola-se",
@@ -54066,7 +54887,8 @@
       "inbox": {
         "address": "info@eurokortrafikskola.se",
         "sourceUrl": "https://eurokortrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "framtidenstrafikskola-se",
@@ -54104,7 +54926,8 @@
       "packages": [],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "intensivatrafikskolan-se",
@@ -54171,7 +54994,8 @@
       "inbox": {
         "address": "info@intensivatrafikskolan.se",
         "sourceUrl": "https://www.intensivatrafikskolan.se/kontakta-oss/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "kallesbilskola-se",
@@ -54216,7 +55040,8 @@
       "inbox": {
         "address": "info@kallesbilskola.se",
         "sourceUrl": "https://kallesbilskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "korebro-se",
@@ -54285,7 +55110,8 @@
       "inbox": {
         "address": "info@korebro.se",
         "sourceUrl": "https://korebro.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "lowendahlstrafikskola-se",
@@ -54323,7 +55149,8 @@
       "packages": [],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "maestrautbildningar-nu",
@@ -54441,6 +55268,11 @@
       "inbox": {
         "address": "info@ottossons.nu",
         "sourceUrl": "https://elev.ottossons.nu/shop"
+      },
+      "motorcycle": {
+        "evidence": "Det första du ska göra när du ska börja ta motorcykelkörkort är att ansöka om körkortsstillstånd.",
+        "sourceUrl": "https://www.ottossons.nu/utbildningar/mc/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -54527,7 +55359,8 @@
       "inbox": {
         "address": "info@rattaratt.se",
         "sourceUrl": "https://elev.rattaratt.se/shop"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "tmaorebro-se",
@@ -54578,7 +55411,8 @@
       "inbox": {
         "address": "info@tmaorebro.se",
         "sourceUrl": "https://tmaorebro.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "bilhoj-se",
@@ -54673,6 +55507,11 @@
       "inbox": {
         "address": "info@trafikskolan.nu",
         "sourceUrl": "https://trafikskolan.nu/"
+      },
+      "motorcycle": {
+        "evidence": "Hos Trafikskolan Här Går Man får du personlig körkortsutbildning för bil och MC.",
+        "sourceUrl": "https://trafikskolan.nu/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -54861,7 +55700,8 @@
       "inbox": {
         "address": "info@orebrotrafikskola.se",
         "sourceUrl": "https://orebrotrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "axelhed-com",
@@ -55074,6 +55914,11 @@
       "inbox": {
         "address": "info@axelhed.com",
         "sourceUrl": "https://axelhed.com/"
+      },
+      "motorcycle": {
+        "evidence": "KÖRLEKTION MC",
+        "sourceUrl": "https://axelhed.com/utbildning/motorcykel-a1-a2-a/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -55460,6 +56305,11 @@
       "inbox": {
         "address": "info@ingelas.se",
         "sourceUrl": "https://ingelas.se/"
+      },
+      "motorcycle": {
+        "evidence": "Ta MC körkort för motorcykel - Ingelas för Körkort",
+        "sourceUrl": "https://ingelas.se/motorcykel/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -55552,7 +56402,8 @@
       "inbox": {
         "address": "info@koreco.se",
         "sourceUrl": "https://koreco.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "korkortsintensiven-com",
@@ -55741,6 +56592,11 @@
       "inbox": {
         "address": "kontakt@linkopingstrafikskola.se",
         "sourceUrl": "https://linkopingstrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "På Linköpings Trafikskola erbjuder vi körkortsutbildningar i Linköping för bil (B), motorcykel (A), moped (AM), släp (B96 och BE) samt taxi .",
+        "sourceUrl": "https://linkopingstrafikskola.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -55891,7 +56747,12 @@
         "e164": "+4613145221",
         "sourceUrl": "https://magnusons.se/"
       },
-      "inbox": null
+      "inbox": null,
+      "motorcycle": {
+        "evidence": "Trafikskola, körskola, körkort & mc kort i Linköping | Magnusons",
+        "sourceUrl": "https://magnusons.se/",
+        "checkedAt": "2026-12-26"
+      }
     },
     {
       "id": "thorestrafikskola-se",
@@ -55953,6 +56814,11 @@
       "inbox": {
         "address": "info@thorestrafikskola.se",
         "sourceUrl": "https://thorestrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "Vi erbjuder ett komplett utbud av körkortsutbildningar för bil, motorcykel, moped och släp.",
+        "sourceUrl": "https://thorestrafikskola.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -56022,7 +56888,8 @@
       "packages": [],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "emctrafik-tctabs-se",
@@ -56089,6 +56956,11 @@
       "inbox": {
         "address": "info@emctrafik.se",
         "sourceUrl": "https://emctrafik.tctabs.se/"
+      },
+      "motorcycle": {
+        "evidence": "Paket - Motorcykel (A)",
+        "sourceUrl": "https://emctrafik.tctabs.se/shop",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -56225,7 +57097,8 @@
       "inbox": {
         "address": "info@artrafikskola.se",
         "sourceUrl": "https://artrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "bilskolanmotala-se",
@@ -56321,7 +57194,8 @@
       "inbox": {
         "address": "korkort@magnusonstrafikskola.se",
         "sourceUrl": "https://magnusonstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "hans-magnuson-trafikskola-i-motala-ab",
@@ -56390,7 +57264,8 @@
       "packages": [],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "arreshalkbana-se",
@@ -56435,7 +57310,8 @@
       "inbox": {
         "address": "info@arres.se",
         "sourceUrl": "https://arreshalkbana.se/kontakt/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "arres-se",
@@ -56501,6 +57377,11 @@
       "inbox": {
         "address": "info@arres.se",
         "sourceUrl": "https://arres.se/"
+      },
+      "motorcycle": {
+        "evidence": "Körkort för motorcykel",
+        "sourceUrl": "https://arres.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -56587,7 +57468,8 @@
       "inbox": {
         "address": "trafikskola@basses.se",
         "sourceUrl": "https://basses.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "bravalla-halkbana",
@@ -56726,7 +57608,8 @@
       ],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "centrums-trafikskola-i-norrkoping-ab",
@@ -56852,7 +57735,8 @@
       "inbox": {
         "address": "info@citytrafikskolannorrkoping.se",
         "sourceUrl": "https://citytrafikskolannorrkoping.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "din-trafikskola-i-norrkoping-ab",
@@ -56958,7 +57842,8 @@
       "inbox": {
         "address": "info@elittrafikskola.se",
         "sourceUrl": "https://elittrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "fia-o-carros-trafikskola",
@@ -57175,6 +58060,11 @@
       "inbox": {
         "address": "info@helensforkorkort.se",
         "sourceUrl": "https://helensforkorkort.se/"
+      },
+      "motorcycle": {
+        "evidence": "MC-kort – Ta Motorcykelkörkort hos Helens för Körkort",
+        "sourceUrl": "https://helensforkorkort.se/mc/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -57241,7 +58131,8 @@
       "status": "SITE_BLOCKED",
       "sourceUrl": "https://korkortscenternorrkoping.se",
       "checkedAt": "2026-10-26",
-      "heavy": null
+      "heavy": null,
+      "motorcycle": null
     },
     {
       "id": "nftrafikskola-se",
@@ -57320,7 +58211,8 @@
       "inbox": {
         "address": "info@nftrafikskola.se",
         "sourceUrl": "https://nftrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "optimaltrafikskola-se",
@@ -57416,7 +58308,8 @@
       "inbox": {
         "address": "optimaltrafikskola@gmail.com",
         "sourceUrl": "https://elev.optimaltrafikskola.se/shop"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "primatrafikskola-se",
@@ -57569,6 +58462,11 @@
       "inbox": {
         "address": "info@primatrafikskola.se",
         "sourceUrl": "https://primatrafikskola.se/"
+      },
+      "motorcycle": {
+        "evidence": "MC Intensivkurs 2 v",
+        "sourceUrl": "https://primatrafikskola.se/",
+        "checkedAt": "2026-12-26"
       }
     },
     {
@@ -57723,7 +58621,8 @@
       "inbox": {
         "address": "info@samstrafikskola.com",
         "sourceUrl": "https://samstrafikskola.com/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "trafikskolanevelina-se",
@@ -57783,7 +58682,8 @@
       ],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "vectrum-se",
@@ -57821,7 +58721,8 @@
       "packages": [],
       "heavy": null,
       "phone": null,
-      "inbox": null
+      "inbox": null,
+      "motorcycle": null
     },
     {
       "id": "victors-transport-ab",
@@ -57931,7 +58832,8 @@
       "inbox": {
         "address": "info@ornerdals.se",
         "sourceUrl": "https://ornerdalstrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "helens-for-korkort-aboaeaeoa-tctabs-se",
@@ -58111,7 +59013,8 @@
       "inbox": {
         "address": "info@vadstenatrafikskola.se",
         "sourceUrl": "https://vadstenatrafikskola.se/"
-      }
+      },
+      "motorcycle": null
     },
     {
       "id": "kor-eco-trafikskola-i-linkoping-ab-atvidabergs-trafikskola",

@@ -65,6 +65,7 @@ type DatasetSchool = {
     sourceUrl: string | null;
     checkedAt: string;
   } | null;
+  motorcycle?: { evidence: string; sourceUrl: string; checkedAt: string } | null;
   phone?: { display: string; e164: string; sourceUrl: string } | null;
   inbox?: { address: string; sourceUrl: string } | null;
 };
@@ -99,8 +100,12 @@ function toHeavy(school: DatasetSchool): PublishedHeavy | null {
 const byListing = new Map<string, PublishedPrices>();
 const phoneByListing = new Map<string, { display: string; e164: string }>();
 const inboxByListing = new Map<string, string>();
+const motorcycleIds = new Set<string>();
 for (const school of dataset.schools as DatasetSchool[]) {
   if (school.listingIds.length === 0) continue;
+  if (school.motorcycle) {
+    for (const listingId of school.listingIds) motorcycleIds.add(listingId);
+  }
   if (school.phone) {
     const phone = { display: school.phone.display, e164: school.phone.e164 };
     for (const listingId of school.listingIds) phoneByListing.set(listingId, phone);
@@ -198,7 +203,10 @@ const heavyIds: Record<HeavyFilter, string[]> = {
 };
 
 const heavyOnlyIds = [...byListing]
-  .filter(([, prices]) => offersHeavy(prices, 'all') && !hasLightWebsitePrice(prices))
+  .filter(
+    ([id, prices]) =>
+      offersHeavy(prices, 'all') && !hasLightWebsitePrice(prices) && !motorcycleIds.has(id),
+  )
   .map(([id]) => id);
 
 function idIn(ids: string[]): { id: { in: string[] } } {
@@ -207,6 +215,15 @@ function idIn(ids: string[]): { id: { in: string[] } } {
 
 export function heavyListingWhere(filter: HeavyFilter): { id: { in: string[] } } {
   return idIn(heavyIds[filter] ?? []);
+}
+
+/** True when the school's own website states that it teaches motorcycle (category A). */
+export function publishesMotorcycle(listingId: string): boolean {
+  return motorcycleIds.has(listingId);
+}
+
+export function motorcycleListingWhere(): { id: { in: string[] } } {
+  return idIn([...motorcycleIds]);
 }
 
 // Light catalogue: B/A/BE schools. C/D-only rows stay on /tung-trafik.

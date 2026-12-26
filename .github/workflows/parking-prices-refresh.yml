@@ -1,11 +1,11 @@
 name: Parking prices refresh
 
-# Re-reads each city and operator page once a week. A page that cannot be read
+# Re-reads each city and operator page every other month. A page that cannot be read
 # keeps its previous amount and the job stops, so a failed read is not merged.
 # A successful re-read merges, and the phone app and the desktop both load it.
 on:
   schedule:
-    - cron: '15 6 * * 1'
+    - cron: '15 6 1 */2 *'
   workflow_dispatch:
 
 permissions:
@@ -30,8 +30,8 @@ jobs:
           branch: data/parking-prices-refresh
           delete-branch: true
           add-paths: data/parking/published.json
-          commit-message: 'data: weekly parking price refresh'
-          title: 'data: weekly parking price refresh'
+          commit-message: 'data: parking price refresh'
+          title: 'data: parking price refresh'
           body: |
             Hour prices re-read from each city or operator page.
 

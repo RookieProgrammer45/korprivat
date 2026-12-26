@@ -46,6 +46,7 @@ vi.mock('@/lib/require-auth', () => ({ getSessionUser: mockGetSessionUser }));
 
 import { NextRequest } from 'next/server';
 import { GET } from '@/app/api/instructors/route';
+import { motorcycleListingWhere } from '@/lib/discovery/published-prices';
 
 function req(query = ''): NextRequest {
   return new NextRequest(
@@ -465,6 +466,7 @@ describe('GET /api/instructors — next-open-slot projection', () => {
     expect(res.status).toBe(200);
     expect(whereField(mockInstructorFindMany.mock.calls[0]?.[0]?.where, 'OR')).toEqual([
       { categories: { has: 'A' } },
+      motorcycleListingWhere(),
     ]);
     const body = (await res.json()) as { items: Array<{ id: string; categories: string[] }> };
     expect(body.items.find((item) => item.id === 'instructor_erik')?.categories).toEqual(['B']);
