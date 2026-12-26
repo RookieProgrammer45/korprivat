@@ -10,6 +10,7 @@ data/catalogue-freshness.json; nothing in the catalogue files is changed.
 """
 
 import argparse
+import html as htmlmod
 import json
 import re
 import ssl
@@ -56,10 +57,21 @@ def fetch(url: str, timeout: int = 15) -> tuple[int, str]:
 
 
 def price_on_page(html: str, price: float) -> bool:
-    text = DIGIT_GAP.sub("", TAG.sub(" ", html))
+    """Whether the amount is still printed on the page.
+
+    Entities are decoded first, because "850&nbsp;kr" and "1&#160;250 kr" are
+    ordinary prices. The amount counts both written plainly and with a
+    thousands separator ("1 250", "1.250"), and a longer number that merely
+    ends in the same digits ("21 499" for 499) does not count.
+    """
+    text = htmlmod.unescape(TAG.sub(" ", html)).replace("\u00a0", " ").replace("\u202f", " ")
     whole = int(price)
+    plain = DIGIT_GAP.sub("", text)
     pattern = rf"(?<![\d.,]){whole}(?:[.,]\d{{1,2}})?(?![\d])"
-    return re.search(pattern, text) is not None
+    if re.search(pattern, plain) is not None:
+        return True
+    grouped = f"{whole:,}".replace(",", " ")
+    return re.search(rf"(?<![\d.,]){re.escape(grouped)}(?![\d])", text) is not None
 
 
 def rows() -> list[dict]:
@@ -143,8 +155,15 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--workers", type=int, default=48)
+    parser.add_argument("--only-prices", action="store_true", help="check only data/school-prices")
+    parser.add_argument("--ids", default="", help="comma-separated catalogue ids to re-check")
     args = parser.parse_args()
     todo = rows()
+    if args.only_prices:
+        todo = [row for row in todo if row["file"] == "school-prices"]
+    if args.ids:
+        wanted = {part.strip() for part in args.ids.split(",") if part.strip()}
+        todo = [row for row in todo if row["id"] in wanted]
     if args.limit:
         todo = todo[: args.limit]
     results = []

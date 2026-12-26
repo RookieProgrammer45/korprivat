@@ -107,15 +107,45 @@ terms forbid automated collection, so only profile links are recorded.
 Add `--heavy` to run the same three steps for C/D and YKB into `heavy` (B
 prices are left untouched) and `--linked` to limit a run to schools linked to
 a listing. `--write` also refreshes `phone` from the cached pages; `--phones`
-does only that. `.github/workflows/school-prices-refresh.yml` runs both on the 1st
-of every month and opens a pull request; it needs the `OPENAI_API_KEY`
-repository secret.
+does only that. `.github/workflows/school-prices-refresh.yml` no longer runs on
+a timer (paused 2026-12-26); run it by hand from the Actions tab, or restore the
+commented `on: schedule:` block to bring the monthly run back. It needs the
+`OPENAI_API_KEY` repository secret.
+
+## Checking what is still true
+
+`scripts/catalogue/verify_freshness.py` fetches each school's own site and the
+page a price was read from, and records in `data/catalogue-freshness.json`
+whether the site answers and whether the amount is still printed there. It
+changes nothing. Run it, then re-run it with `--ids` for the rows it flagged,
+and clear only the prices that both passes agree are gone:
+
+```sh
+python3 scripts/catalogue/verify_freshness.py
+python3 scripts/catalogue/verify_freshness.py --ids <flagged ids>
+python3 scripts/catalogue/apply_freshness.py --confirmed confirmed.json --dry-run
+python3 scripts/catalogue/apply_freshness.py --confirmed confirmed.json
+```
+
+A single pass is not enough. In the 2026-12-26 run, 21 of 78 flagged prices
+were found again on the second pass, and prices held in JavaScript were
+invisible to the first scan.
+
+`scripts/catalogue/clean_rows.py` removes website links that cannot be opened
+(an email address in the website field, a bare word, a host with no dot) and
+rewrites hosts with Danish or Norwegian letters to punycode. Run it with
+`--dry-run` first; it edits the catalogue files in place.
+
 
 ## Coverage (see `meta.counts`)
 
-- 1,101 schools (refreshed 2026-10-26): 481 with a lesson price, 428 with a
-  Risk 1 price, 371 with a Risk 2 price, 414 with package prices, 153 with a
-  priced intensive course; 387 with a phone number (302 of them linked).
+- 1,086 schools (refreshed 2026-10-26, prices re-checked 2026-12-26): 351 with
+  a lesson price, 373 with a Risk 1 price, 338 with a Risk 2 price, 370 with
+  package prices, 150 with a priced intensive course; 383 with a phone number.
+- 33 lesson prices were cleared on 2026-12-26: the amount no longer appeared
+  anywhere on the school's own page, which answered on two separate checks.
+  21 other prices were flagged once and found again on a second pass, so they
+  stay. A row with no other price became `PRICE_NOT_PUBLISHED`.
 - 581 of the 635 DriveLinkUp listings are linked via `listingIds`; the other
   54 are listed in `unmatched-listings.json`. 49 links were added by hand
   (2026-10-26): each needs a priced record in the same city and either the
