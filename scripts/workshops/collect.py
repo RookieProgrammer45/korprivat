@@ -15,12 +15,19 @@ from __future__ import annotations
 import csv
 import io
 import json
+import sys
 import time
 import urllib.error
 import urllib.request
 from pathlib import Path
 
-ENDPOINT = "https://overpass.openstreetmap.fr/api/interpreter"
+# Tried in order. A public mirror goes down from time to time, and the
+# city pass needs a few hundred queries, so one dead host must not stop it.
+ENDPOINTS = [
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.openstreetmap.fr/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",
+]
 USER_AGENT = "DriveLinkUp-directory/1.0 (+https://www.drivelinkup.com)"
 OUT = Path(__file__).resolve().parents[2] / "data" / "workshops"
 CHECKED_AT = "2026-11-28"
@@ -79,13 +86,21 @@ def self_check() -> None:
 
 
 def fetch(query: str) -> str:
-    request = urllib.request.Request(
-        ENDPOINT,
-        data=query.encode(),
-        headers={"User-Agent": USER_AGENT},
-    )
-    with urllib.request.urlopen(request, timeout=200) as response:
-        return response.read().decode("utf-8", "replace")
+    last: Exception | None = None
+    for endpoint in ENDPOINTS:
+        request = urllib.request.Request(
+            endpoint,
+            data=query.encode(),
+            headers={"User-Agent": USER_AGENT},
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=200) as response:
+                return response.read().decode("utf-8", "replace")
+        except (urllib.error.URLError, TimeoutError, urllib.error.HTTPError) as exc:
+            last = exc
+            print(f"  endpoint {endpoint.split('/')[2]} failed: {exc}", flush=True)
+            continue
+    raise last if last else RuntimeError("no Overpass endpoint answered")
 
 
 def clean(value: str, limit: int) -> str:
@@ -104,10 +119,19 @@ def read_csv(body: str) -> list[list[str]]:
 
 
 def shop_query(country: str) -> str:
+    """Both tags that mark a car workshop in OpenStreetMap.
+
+    shop=car_repair is the main one. service:vehicle:car_repair=yes marks a
+    workshop inside another business (a dealer with its own service bay, for
+    example); without it those workshops are missing from the directory.
+    """
     return f"""
 [out:csv(::type, ::id, name, brand, operator, "addr:housenumber", "addr:street", "addr:postcode", "addr:city", website; true; "|")][timeout:180];
 area["ISO3166-1"="{country}"][admin_level=2]->.a;
-nwr["shop"="car_repair"](area.a);
+(
+  nwr["shop"="car_repair"](area.a);
+  nwr["service:vehicle:car_repair"="yes"](area.a);
+);
 out;
 """
 
@@ -201,7 +225,7 @@ def write_country(country: str, rows: list[dict[str, str]], city_pass: bool) -> 
     rows.sort(key=lambda row: (row["city"].casefold(), row["name"].casefold(), row["id"]))
     payload = {
         "country": country,
-        "tag": "shop=car_repair",
+        "tag": "shop=car_repair, service:vehicle:car_repair=yes",
         "source": "https://wiki.openstreetmap.org/wiki/Tag:shop%3Dcar_repair",
         "checkedAt": CHECKED_AT,
         "cityPass": city_pass,
@@ -246,12 +270,12 @@ def fill_cities(rows: list[dict[str, str]]) -> bool:
     return ok
 
 
-def collect(country: str) -> None:
+def collect(country: str, refresh: bool = False) -> None:
     loaded = load_country(country)
-    if loaded is not None and loaded[1]:
+    if loaded is not None and loaded[1] and not refresh:
         print(f"skip {country}", flush=True)
         return
-    if loaded is None:
+    if loaded is None or refresh:
         try:
             body = fetch(shop_query(country))
         except (urllib.error.URLError, TimeoutError, urllib.error.HTTPError) as exc:
@@ -270,6 +294,8 @@ def collect(country: str) -> None:
         write_country(country, rows, True)
         print(f"ok {country} 0", flush=True)
         return
+    # A row that already has a city keeps it: the city pass can fail partway
+    # and a failed lookup must never blank a town the file already knew.
     filled = fill_cities(rows)
     write_country(country, rows, filled)
     named = sum(1 for row in rows if row["city"])
@@ -278,8 +304,12 @@ def collect(country: str) -> None:
 
 def main() -> None:
     self_check()
+    only = [part.strip().upper() for part in sys.argv[1:] if not part.startswith("-")]
+    refresh = "--refresh" in sys.argv
     for country in COUNTRIES:
-        collect(country)
+        if only and country not in only:
+            continue
+        collect(country, refresh)
 
 
 if __name__ == "__main__":
