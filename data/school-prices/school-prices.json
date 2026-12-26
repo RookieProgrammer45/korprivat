@@ -8,7 +8,7 @@
     "priceSource": "Each school's own website or its web shop; extracted automatically, spot-checked manually",
     "counts": {
       "schools": 1086,
-      "withLessonPrice": 374,
+      "withLessonPrice": 351,
       "withIntensivePrice": 150,
       "linkedToListings": 476,
       "listingIdsLinked": 569,
@@ -508,7 +508,7 @@
       "registerNames": [
         "Hagbergs Trafikskola Kommanditbolag, Trafikskolan i Olofström"
       ],
-      "website": "https://hagbergs_trafikskola.tctabs.se",
+      "website": null,
       "lesson": {
         "priceSek": null,
         "minutes": null,
@@ -524,7 +524,7 @@
         "courses": []
       },
       "status": "SITE_BLOCKED",
-      "sourceUrl": "https://hagbergs_trafikskola.tctabs.se",
+      "sourceUrl": null,
       "checkedAt": "2026-10-26"
     },
     {
@@ -2699,7 +2699,7 @@
         "Nässlanders Trafikskola AB",
         "Nässlanders Trafikskola AB, Kopparberg"
       ],
-      "website": "https://nasslanders_trafikskolaoaeaeoa.tctabs.se",
+      "website": null,
       "lesson": {
         "priceSek": null,
         "minutes": null,
@@ -2715,7 +2715,7 @@
         "courses": []
       },
       "status": "SITE_BLOCKED",
-      "sourceUrl": "https://nasslanders_trafikskolaoaeaeoa.tctabs.se",
+      "sourceUrl": null,
       "checkedAt": "2026-10-26"
     },
     {
@@ -3921,9 +3921,9 @@
       ],
       "website": "https://bomhustrafikskola.se",
       "lesson": {
-        "priceSek": 640,
-        "minutes": 40,
-        "pricePerMinuteSek": 16,
+        "priceSek": null,
+        "minutes": null,
+        "pricePerMinuteSek": null,
         "note": null
       },
       "testLessonSek": null,
@@ -7290,9 +7290,9 @@
       ],
       "website": "https://jamtlandstrafikskola.se",
       "lesson": {
-        "priceSek": 980,
-        "minutes": 55,
-        "pricePerMinuteSek": 17.8,
+        "priceSek": null,
+        "minutes": null,
+        "pricePerMinuteSek": null,
         "note": null
       },
       "testLessonSek": null,
@@ -8132,10 +8132,10 @@
       ],
       "website": "https://ba-trafikskola.se",
       "lesson": {
-        "priceSek": 990,
-        "minutes": 60,
-        "pricePerMinuteSek": 16.5,
-        "note": "Ordinarie vardagslektion"
+        "priceSek": null,
+        "minutes": null,
+        "pricePerMinuteSek": null,
+        "note": null
       },
       "testLessonSek": null,
       "risk1Sek": 1100,
@@ -10585,7 +10585,7 @@
       "registerNames": [
         "Berglunds Trafikskola Eftr. AB, Söderåkra"
       ],
-      "website": "https://berglunds_trafikskolaoaeaeoa.tctabs.se",
+      "website": null,
       "lesson": {
         "priceSek": null,
         "minutes": null,
@@ -10601,7 +10601,7 @@
         "courses": []
       },
       "status": "SITE_BLOCKED",
-      "sourceUrl": "https://berglunds_trafikskolaoaeaeoa.tctabs.se",
+      "sourceUrl": null,
       "checkedAt": "2026-10-26"
     },
     {
@@ -11967,7 +11967,7 @@
       "registerNames": [
         "Swillos Trafikskola AB"
       ],
-      "website": "https://swillos_trafikskola_aboaeaeoa.tctabs.se",
+      "website": null,
       "lesson": {
         "priceSek": null,
         "minutes": null,
@@ -11983,7 +11983,7 @@
         "courses": []
       },
       "status": "SITE_BLOCKED",
-      "sourceUrl": "https://swillos_trafikskola_aboaeaeoa.tctabs.se",
+      "sourceUrl": null,
       "checkedAt": "2026-10-26"
     },
     {
@@ -12354,12 +12354,12 @@
         "Helena Alina Zetterlund AB, Zetterlunds Trafikskola",
         "Helena Alina Zetterlund AB, Zetterlunds Trafikskola, Kiruna"
       ],
-      "website": "https://helena_alina_zetterlund_aboaeaeoa.tctabs.se",
+      "website": null,
       "lesson": {
-        "priceSek": 990,
+        "priceSek": null,
         "minutes": null,
         "pricePerMinuteSek": null,
-        "note": "manuell och automat, 55 min automat i Kiruna"
+        "note": null
       },
       "testLessonSek": null,
       "risk1Sek": null,
@@ -12369,8 +12369,8 @@
         "cheapestPriceSek": null,
         "courses": []
       },
-      "status": "OK",
-      "sourceUrl": "https://helena_alina_zetterlund_aboaeaeoa.tctabs.se/",
+      "status": "PRICE_NOT_PUBLISHED",
+      "sourceUrl": null,
       "checkedAt": "2026-10-26",
       "packages": [],
       "phone": {
@@ -14874,9 +14874,9 @@
       ],
       "website": "https://greenlight-trafikskola.se",
       "lesson": {
-        "priceSek": 629,
-        "minutes": 60,
-        "pricePerMinuteSek": 10.5,
+        "priceSek": null,
+        "minutes": null,
+        "pricePerMinuteSek": null,
         "note": null
       },
       "testLessonSek": null,
@@ -15838,7 +15838,7 @@
       "registerNames": [
         "Rhodin Trading AB, Rhodins Trafikskola"
       ],
-      "website": "https://rhodins_trafikskola_aboaeaeoa.tctabs.se",
+      "website": null,
       "lesson": {
         "priceSek": null,
         "minutes": null,
@@ -15854,7 +15854,7 @@
         "courses": []
       },
       "status": "SITE_BLOCKED",
-      "sourceUrl": "https://rhodins_trafikskola_aboaeaeoa.tctabs.se",
+      "sourceUrl": null,
       "checkedAt": "2026-10-26"
     },
     {
@@ -16550,7 +16550,7 @@
         "Erikssons Trafikskola I Malmö AB, Lund",
         "Erikssons Trafikskola i Malmö AB"
       ],
-      "website": "https://erikssons_trafikskola_lundoaeaeoa.tctabs.se",
+      "website": null,
       "lesson": {
         "priceSek": null,
         "minutes": null,
@@ -16566,7 +16566,7 @@
         "courses": []
       },
       "status": "SITE_BLOCKED",
-      "sourceUrl": "https://erikssons_trafikskola_lundoaeaeoa.tctabs.se",
+      "sourceUrl": null,
       "checkedAt": "2026-10-26"
     },
     {
@@ -17056,10 +17056,10 @@
       ],
       "website": "https://tunatrafikskola.com",
       "lesson": {
-        "priceSek": 765,
-        "minutes": 40,
-        "pricePerMinuteSek": 19.1,
-        "note": "vardagslektion"
+        "priceSek": null,
+        "minutes": null,
+        "pricePerMinuteSek": null,
+        "note": null
       },
       "testLessonSek": null,
       "risk1Sek": 829,
@@ -18068,7 +18068,7 @@
       "registerNames": [
         "Erikssons Trafikskola i Malmö AB, Fersensväg"
       ],
-      "website": "https://erikssons_trafikskola_i_m_o_aboaeaeoa.tctabs.se",
+      "website": null,
       "lesson": {
         "priceSek": null,
         "minutes": null,
@@ -18084,7 +18084,7 @@
         "courses": []
       },
       "status": "SITE_BLOCKED",
-      "sourceUrl": "https://erikssons_trafikskola_i_m_o_aboaeaeoa.tctabs.se",
+      "sourceUrl": null,
       "checkedAt": "2026-10-26"
     },
     {
@@ -20818,7 +20818,7 @@
       "registerNames": [
         "Ellströms Trafikskola AB"
       ],
-      "website": "https://ellstroms_trafikskola_aboaeaeoa.tctabs.se",
+      "website": null,
       "lesson": {
         "priceSek": null,
         "minutes": null,
@@ -20834,7 +20834,7 @@
         "courses": []
       },
       "status": "SITE_BLOCKED",
-      "sourceUrl": "https://ellstroms_trafikskola_aboaeaeoa.tctabs.se",
+      "sourceUrl": null,
       "checkedAt": "2026-10-26"
     },
     {
@@ -23483,10 +23483,10 @@
       ],
       "website": "https://telefonplantrafikskola.se",
       "lesson": {
-        "priceSek": 795,
-        "minutes": 50,
-        "pricePerMinuteSek": 15.9,
-        "note": "Manuell / Automat"
+        "priceSek": null,
+        "minutes": null,
+        "pricePerMinuteSek": null,
+        "note": null
       },
       "testLessonSek": 600,
       "risk1Sek": 395,
@@ -26441,9 +26441,9 @@
       ],
       "website": "https://skargardenstrafikskola.se",
       "lesson": {
-        "priceSek": 1190,
-        "minutes": 70,
-        "pricePerMinuteSek": 17,
+        "priceSek": null,
+        "minutes": null,
+        "pricePerMinuteSek": null,
         "note": null
       },
       "testLessonSek": null,
@@ -27823,10 +27823,10 @@
       ],
       "website": "https://rotebrotrafikskola.se",
       "lesson": {
-        "priceSek": 1100,
-        "minutes": 70,
-        "pricePerMinuteSek": 15.7,
-        "note": "vardagspris"
+        "priceSek": null,
+        "minutes": null,
+        "pricePerMinuteSek": null,
+        "note": null
       },
       "testLessonSek": 700,
       "risk1Sek": 500,
@@ -28349,7 +28349,7 @@
       "registerNames": [
         "Odenplans Trafikskola AB, Rembjers Trafikskola"
       ],
-      "website": "https://rembjers_trafikskolaoaeaeoa.tctabs.se",
+      "website": null,
       "lesson": {
         "priceSek": null,
         "minutes": null,
@@ -28365,7 +28365,7 @@
         "courses": []
       },
       "status": "SITE_BLOCKED",
-      "sourceUrl": "https://rembjers_trafikskolaoaeaeoa.tctabs.se",
+      "sourceUrl": null,
       "checkedAt": "2026-10-26"
     },
     {
@@ -29049,7 +29049,7 @@
       "registerNames": [
         "Jarla Trafikskola Odenplan AB"
       ],
-      "website": "https://jarla_trafikskola_odenplanoaeaeoa.tctabs.se",
+      "website": null,
       "lesson": {
         "priceSek": null,
         "minutes": null,
@@ -29065,7 +29065,7 @@
         "courses": []
       },
       "status": "OK",
-      "sourceUrl": "https://jarla_trafikskola_odenplanoaeaeoa.tctabs.se/",
+      "sourceUrl": null,
       "checkedAt": "2026-10-26",
       "packages": [],
       "phone": {
@@ -32453,10 +32453,10 @@
       ],
       "website": "https://svensktrafikutbildning.se",
       "lesson": {
-        "priceSek": 1188,
-        "minutes": 60,
-        "pricePerMinuteSek": 19.8,
-        "note": "vardagar 09-14"
+        "priceSek": null,
+        "minutes": null,
+        "pricePerMinuteSek": null,
+        "note": null
       },
       "testLessonSek": null,
       "risk1Sek": null,
@@ -32466,7 +32466,7 @@
         "cheapestPriceSek": null,
         "courses": []
       },
-      "status": "OK",
+      "status": "PRICE_NOT_PUBLISHED",
       "sourceUrl": "https://www.svensktrafikutbildning.se/priser",
       "social": [
         "https://www.instagram.com/svensktrafikutbildning",
@@ -33007,9 +33007,9 @@
       ],
       "website": "https://blackebergcentrumstrafikskola.nu",
       "lesson": {
-        "priceSek": 349,
-        "minutes": 60,
-        "pricePerMinuteSek": 5.8,
+        "priceSek": null,
+        "minutes": null,
+        "pricePerMinuteSek": null,
         "note": null
       },
       "testLessonSek": 349,
@@ -34851,7 +34851,7 @@
       "registerNames": [
         "Runda Hjulet AB, Strängnäs Trafikskola"
       ],
-      "website": "https://strangnas_trafikskolaoaeaeoa.tctabs.se",
+      "website": null,
       "lesson": {
         "priceSek": null,
         "minutes": null,
@@ -34867,7 +34867,7 @@
         "courses": []
       },
       "status": "SITE_BLOCKED",
-      "sourceUrl": "https://strangnas_trafikskolaoaeaeoa.tctabs.se",
+      "sourceUrl": null,
       "checkedAt": "2026-10-26"
     },
     {
@@ -39826,10 +39826,10 @@
       ],
       "website": "https://norrstans.se",
       "lesson": {
-        "priceSek": 1380,
-        "minutes": 80,
-        "pricePerMinuteSek": 17.3,
-        "note": "vardag"
+        "priceSek": null,
+        "minutes": null,
+        "pricePerMinuteSek": null,
+        "note": null
       },
       "testLessonSek": null,
       "risk1Sek": 1025,
@@ -39996,9 +39996,9 @@
       ],
       "website": "https://billstatrafikskola.se",
       "lesson": {
-        "priceSek": 800,
-        "minutes": 50,
-        "pricePerMinuteSek": 16,
+        "priceSek": null,
+        "minutes": null,
+        "pricePerMinuteSek": null,
         "note": null
       },
       "testLessonSek": null,
@@ -44218,10 +44218,10 @@
       ],
       "website": "https://ntib.se",
       "lesson": {
-        "priceSek": 850,
-        "minutes": 40,
-        "pricePerMinuteSek": 21.3,
-        "note": "bokning sker i 40 eller 80 min pass, pris för 40 min antaget"
+        "priceSek": null,
+        "minutes": null,
+        "pricePerMinuteSek": null,
+        "note": null
       },
       "testLessonSek": null,
       "risk1Sek": 850,
@@ -47398,7 +47398,7 @@
       "registerNames": [
         "Bergmans Trafikskola AB, S Parkgatan"
       ],
-      "website": "https://bergmans_trafikskola_aboaeaeoa.tctabs.se",
+      "website": null,
       "lesson": {
         "priceSek": null,
         "minutes": null,
@@ -47414,7 +47414,7 @@
         "courses": []
       },
       "status": "SITE_BLOCKED",
-      "sourceUrl": "https://bergmans_trafikskola_aboaeaeoa.tctabs.se",
+      "sourceUrl": null,
       "checkedAt": "2026-10-26"
     },
     {
@@ -48740,7 +48740,7 @@
       "registerNames": [
         "Inges Trafikskola HB"
       ],
-      "website": "https://inges_trafikskola_oaeaeoa.tctabs.se",
+      "website": null,
       "lesson": {
         "priceSek": null,
         "minutes": null,
@@ -48756,7 +48756,7 @@
         "courses": []
       },
       "status": "SITE_BLOCKED",
-      "sourceUrl": "https://inges_trafikskola_oaeaeoa.tctabs.se",
+      "sourceUrl": null,
       "checkedAt": "2026-10-26"
     },
     {
@@ -49429,7 +49429,7 @@
       "registerNames": [
         "Sjöstadens trafikskola i Mariestad AB"
       ],
-      "website": "https://sjostadens_trafikskolaoaeaeoa.tctabs.se",
+      "website": null,
       "lesson": {
         "priceSek": null,
         "minutes": null,
@@ -49445,7 +49445,7 @@
         "courses": []
       },
       "status": "SITE_BLOCKED",
-      "sourceUrl": "https://sjostadens_trafikskolaoaeaeoa.tctabs.se",
+      "sourceUrl": null,
       "checkedAt": "2026-10-26"
     },
     {
@@ -49802,9 +49802,9 @@
       ],
       "website": "https://ninastrafikskola.com",
       "lesson": {
-        "priceSek": 630,
-        "minutes": 40,
-        "pricePerMinuteSek": 15.8,
+        "priceSek": null,
+        "minutes": null,
+        "pricePerMinuteSek": null,
         "note": null
       },
       "testLessonSek": 890,
@@ -49867,9 +49867,9 @@
       ],
       "website": "https://partilletrafikskola.se",
       "lesson": {
-        "priceSek": 820,
-        "minutes": 45,
-        "pricePerMinuteSek": 18.2,
+        "priceSek": null,
+        "minutes": null,
+        "pricePerMinuteSek": null,
         "note": null
       },
       "testLessonSek": 1000,
@@ -50901,9 +50901,9 @@
       ],
       "website": "https://bossestrafikskola.se",
       "lesson": {
-        "priceSek": 570,
-        "minutes": 40,
-        "pricePerMinuteSek": 14.3,
+        "priceSek": null,
+        "minutes": null,
+        "pricePerMinuteSek": null,
         "note": null
       },
       "testLessonSek": null,
@@ -52172,10 +52172,10 @@
       ],
       "website": "https://centralatrafikskolan.com",
       "lesson": {
-        "priceSek": 730,
-        "minutes": 40,
-        "pricePerMinuteSek": 18.3,
-        "note": "vardag, manuell bil"
+        "priceSek": null,
+        "minutes": null,
+        "pricePerMinuteSek": null,
+        "note": null
       },
       "testLessonSek": null,
       "risk1Sek": 850,
@@ -56000,10 +56000,10 @@
       ],
       "website": "https://citykorskola.se",
       "lesson": {
-        "priceSek": 680,
-        "minutes": 40,
-        "pricePerMinuteSek": 17,
-        "note": "Manuell eller automat, vardag"
+        "priceSek": null,
+        "minutes": null,
+        "pricePerMinuteSek": null,
+        "note": null
       },
       "testLessonSek": 900,
       "risk1Sek": 699,
@@ -58848,7 +58848,7 @@
       "registerNames": [
         "Helens För Körkort AB, Söderköping"
       ],
-      "website": "https://helens_for_korkort_aboaeaeoa.tctabs.se",
+      "website": null,
       "lesson": {
         "priceSek": null,
         "minutes": null,
@@ -58864,7 +58864,7 @@
         "courses": []
       },
       "status": "SITE_BLOCKED",
-      "sourceUrl": "https://helens_for_korkort_aboaeaeoa.tctabs.se",
+      "sourceUrl": null,
       "checkedAt": "2026-10-26"
     },
     {
