@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { mappedPlaceMetadata, MappedPlaceView } from '@/components/custom/mapped-place-page';
+import { MappedPlaceView, mappedPlaceMetadata } from '@/components/custom/mapped-place-page';
 
 export const dynamic = 'force-dynamic';
 
@@ -17,5 +17,12 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
 export default async function Page({ params, searchParams }: Props) {
   const resolved = await params;
   const { page } = await searchParams;
-  return <MappedPlaceView catalogueId="parts" country={resolved.country} citySlug={resolved.city} page={page} />;
+  return (
+    <MappedPlaceView
+      catalogueId="parts"
+      country={resolved.country}
+      citySlug={resolved.city}
+      page={page}
+    />
+  );
 }
