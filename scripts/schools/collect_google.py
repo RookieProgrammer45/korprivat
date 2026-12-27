@@ -31,7 +31,8 @@ UNMATCHED_PATH = ROOT / "data/school-prices/unmatched-listings.json"
 SHARED_PATH = ROOT / "data/google-reviews/shared-places.json"
 PLACES_PATH = ROOT / "data/google-reviews/published-places.json"
 LOGO_PATH = ROOT / "data/business-logos/logos.json"
-WORKSHOP_COUNTRIES = ("SE", "NO", "FI", "DK", "IS")
+WORKSHOP_COUNTRIES = ("SE", "NO", "FI", "DK", "IS", "GB", "FR", "DE", "US")
+PLACES_FILE_BUDGET = 7_000_000
 MAPS_LOCALE = {
     "SE": ("sv", "se", "sv-SE,sv;q=0.9"),
     "NO": ("no", "no", "nb-NO,nb;q=0.9"),
@@ -532,6 +533,13 @@ def main() -> None:
         if index % 25 == 0:
             write_places(by_listing)
             print(f"google {index}/{len(targets)} stored {len(by_listing)}", flush=True)
+            if PLACES_PATH.stat().st_size >= PLACES_FILE_BUDGET:
+                print(
+                    "google file budget reached",
+                    PLACES_PATH.stat().st_size,
+                    flush=True,
+                )
+                break
     drop_shared(by_listing, school_rows)
     for row in by_listing.values():
         row.pop("cid", None)

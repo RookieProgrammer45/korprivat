@@ -8455,6 +8455,16 @@
       "website": "https://motorfix.fi/",
       "syncedAt": "2026-12-27"
     },
+    "node/1098350741": {
+      "placeId": "ChIJB6pkRx9Ye0YR1XR8pCS6Z1Y",
+      "name": "Volvo",
+      "rating": 5.0,
+      "reviewCount": 3,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Volvo&query_place_id=ChIJB6pkRx9Ye0YR1XR8pCS6Z1Y",
+      "website": "https://www.volvocars.com/se",
+      "syncedAt": "2026-12-27",
+      "cid": "0x467b581f4764aa07:0x5667ba24a47c74d5"
+    },
     "node/10991575930": {
       "placeId": "ChIJdcZZbuOIi0YRMEEzxr7yNW4",
       "name": "Autohuolto W",
@@ -16429,6 +16439,16 @@
       "website": "https://autofit.fi/autokorjaamot/hyvinkaa/muottikadun-huolto",
       "syncedAt": "2026-12-27"
     },
+    "node/2045385442": {
+      "placeId": "ChIJY_Sqq5MKE0YRHuZ-9wZEsE4",
+      "name": "Surnadal lastebil verksted AS",
+      "rating": 4.3,
+      "reviewCount": 3,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Surnadal%20lastebil%20verksted%20AS&query_place_id=ChIJY_Sqq5MKE0YRHuZ-9wZEsE4",
+      "website": null,
+      "syncedAt": "2026-12-27",
+      "cid": "0x46130a93abaaf463:0x4eb04406f77ee61e"
+    },
     "node/2060744062": {
       "placeId": "ChIJSZDPB2Q3s0cRMPCyL9v8LEk",
       "name": "Erling Høi-Nielsen A/S",
@@ -20442,6 +20462,16 @@
       "mapsUri": "https://www.google.com/maps/search/?api=1&query=Tempe%20Auto%20AS%20AutoMester&query_place_id=ChIJT3pRq-cxbUYR8N8f9iGXevU",
       "website": "http://www.automester.no/",
       "syncedAt": "2026-12-27"
+    },
+    "node/5852381057": {
+      "placeId": "ChIJGesC1-KuTEYRv101qiM0E4s",
+      "name": "Diernæs",
+      "rating": 4.9,
+      "reviewCount": 69,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Diern%C3%A6s&query_place_id=ChIJGesC1-KuTEYRv101qiM0E4s",
+      "website": "https://www.lassens-auto.dk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x464cace28959fa19:0x8d897806a45c6f9c"
     },
     "node/5859743005": {
       "placeId": "ChIJq1gIjsrlFkYRYm2NuHdzQ1M",
@@ -31603,6 +31633,26 @@
       "website": "http://www.uniongaragenyc.com/",
       "syncedAt": "2026-12-27"
     },
+    "way/1010741284": {
+      "placeId": "ChIJm1ZXkEiYdUgR5AeSv3-GHv4",
+      "name": "Alverstone Autos Ltd",
+      "rating": 4.6,
+      "reviewCount": 125,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Alverstone%20Autos%20Ltd&query_place_id=ChIJm1ZXkEiYdUgR5AeSv3-GHv4",
+      "website": "http://www.alverstoneautosltd.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x487598489057569b:0xfe1e867fbf9207e4"
+    },
+    "way/1017552517": {
+      "placeId": "ChIJdVTfKCDOdUgRgDtkFv3M4vk",
+      "name": "AA Autos LTD",
+      "rating": 4.8,
+      "reviewCount": 129,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=AA%20Autos%20LTD&query_place_id=ChIJdVTfKCDOdUgRgDtkFv3M4vk",
+      "website": "https://www.aaautosgodalming.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x4875ce2028df5475:0xf9e2ccfd16643b80"
+    },
     "way/1023300509": {
       "placeId": "ChIJfYe_ZmrzhUYRGo2cPSOLACo",
       "name": "Bosch Car Service - Keuruun Auto Oy",
@@ -31756,6 +31806,16 @@
       "website": "https://toimipisteemme.carglass.fi/tampere/saalankatu-2?utm_source=gmb&utm_medium=&utm_campaign=local&y_source=1_MjIzNTYxMTEtNzE1LWxvY2F0aW9uLndlYnNpdGU%3D",
       "syncedAt": "2026-12-27"
     },
+    "way/1085192416": {
+      "placeId": "ChIJDXfIpslWdkgRyyQi0jZp4fg",
+      "name": "Ashton's",
+      "rating": 4.9,
+      "reviewCount": 127,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Ashton%27s&query_place_id=ChIJDXfIpslWdkgRyyQi0jZp4fg",
+      "website": "http://www.ashtons-workshop.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x487656c9a6c8770d:0xf8e16936d22224cb"
+    },
     "way/110371454": {
       "placeId": "ChIJay0Ovl-4b0YRxHpkcOMx4s4",
       "name": "Verksta´n Peter Karlsson",
@@ -31764,6 +31824,26 @@
       "mapsUri": "https://www.google.com/maps/search/?api=1&query=Verksta%C2%B4n%20Peter%20Karlsson&query_place_id=ChIJay0Ovl-4b0YRxHpkcOMx4s4",
       "website": "https://bds.se/verkstad/verkstan-peter-karlsson/",
       "syncedAt": "2026-12-27"
+    },
+    "way/110863281": {
+      "placeId": "ChIJOePYmAq3ekgRXsAR7cvxnPA",
+      "name": "A N Richards Ltd",
+      "rating": 4.7,
+      "reviewCount": 69,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=A%20N%20Richards%20Ltd&query_place_id=ChIJOePYmAq3ekgRXsAR7cvxnPA",
+      "website": "http://www.anrichards.com/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x487ab70a98d8e339:0xf09cf1cbed11c05e"
+    },
+    "way/1110398042": {
+      "placeId": "ChIJy1wGLkrTdUgRmdTN2QqfubA",
+      "name": "Ash Road MOT & Service Centre",
+      "rating": 4.7,
+      "reviewCount": 383,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Ash%20Road%20MOT%20%26%20Service%20Centre&query_place_id=ChIJy1wGLkrTdUgRmdTN2QqfubA",
+      "website": "https://arservicecentre.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x4875d34a2e065ccb:0xb0b99f0ad9cdd499"
     },
     "way/1111976776": {
       "placeId": "ChIJaVfGuP6Gm0YR-7EgzKIuGQk",
@@ -31782,6 +31862,16 @@
       "mapsUri": "https://www.google.com/maps/search/?api=1&query=Autoasennuspalvelu%20Immonen%20Ky&query_place_id=ChIJj3-JDe2Gm0YRM8k7KT7-zz4",
       "website": null,
       "syncedAt": "2026-12-27"
+    },
+    "way/1121837373": {
+      "placeId": "ChIJ5a2iqX2n2EcRgn-3ZcTzRxg",
+      "name": "Allway Car Care",
+      "rating": 3.4,
+      "reviewCount": 62,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Allway%20Car%20Care&query_place_id=ChIJ5a2iqX2n2EcRgn-3ZcTzRxg",
+      "website": "https://allwaycarcare.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x47d8a77da9a2ade5:0x1847f3c465b77f82"
     },
     "way/1122413353": {
       "placeId": "ChIJLcICNi9PgUYRV1tXzcXLRQE",
@@ -31810,6 +31900,16 @@
       "website": "http://www.toppilanautohuolto.fi/",
       "syncedAt": "2026-12-27"
     },
+    "way/1134837215": {
+      "placeId": "ChIJR9GnoX8LdkgRTm6Xmci9OwU",
+      "name": "Apollo Garage",
+      "rating": 4.8,
+      "reviewCount": 136,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Apollo%20Garage&query_place_id=ChIJR9GnoX8LdkgRTm6Xmci9OwU",
+      "website": null,
+      "syncedAt": "2026-12-27",
+      "cid": "0x48760b7fa1a7d147:0x53bbdc899976e4e"
+    },
     "way/1137021614": {
       "placeId": "ChIJexXhvcAEnEYRzB5YgosXE3o",
       "name": "Maren Korjaus ja Kuljetus Oy",
@@ -31827,6 +31927,16 @@
       "mapsUri": "https://www.google.com/maps/search/?api=1&query=Finnvedens%20Lastvagnar&query_place_id=ChIJiSv4bsm2V0YRbaBmt-gN71Y",
       "website": "http://www.finnvedenslast.se/nybro",
       "syncedAt": "2026-12-27"
+    },
+    "way/115985572": {
+      "placeId": "ChIJyyyuoCMZbkgRw4ep0npnrOo",
+      "name": "A&S Motor Repairs",
+      "rating": 4.7,
+      "reviewCount": 238,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=A%26S%20Motor%20Repairs&query_place_id=ChIJyyyuoCMZbkgRw4ep0npnrOo",
+      "website": "http://www.aandsmotorrepairs.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x486e1923a0ae2ccb:0xeaac677ad2a987c3"
     },
     "way/116065079": {
       "placeId": "ChIJHQ2weNoAkkYRhWL8TEqQJCM",
@@ -31846,6 +31956,16 @@
       "website": null,
       "syncedAt": "2026-12-27"
     },
+    "way/1163939462": {
+      "placeId": "ChIJ7cWuHsekdUgRYP72aMydtAc",
+      "name": "Arundel Road Garage",
+      "rating": 4.5,
+      "reviewCount": 68,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Arundel%20Road%20Garage&query_place_id=ChIJ7cWuHsekdUgRYP72aMydtAc",
+      "website": "http://arundelroadgarage.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x4875a4c71eaec5ed:0x7b49dcc68f6fe60"
+    },
     "way/1169133055": {
       "placeId": "ChIJbfgv_cvSj0YRZt2Pk-NpBB0",
       "name": "Vääksyn Autohuolto",
@@ -31854,6 +31974,16 @@
       "mapsUri": "https://www.google.com/maps/search/?api=1&query=V%C3%A4%C3%A4ksyn%20Autohuolto&query_place_id=ChIJbfgv_cvSj0YRZt2Pk-NpBB0",
       "website": "http://facebook.com/vaaksynautohuolto",
       "syncedAt": "2026-12-27"
+    },
+    "way/117550827": {
+      "placeId": "ChIJ9TtTaTqkfkgRahftLBFlTTU",
+      "name": "4×4 Accessories and Tyres Limited - 4×4AT",
+      "rating": 4.4,
+      "reviewCount": 425,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=4%C3%974%20Accessories%20and%20Tyres%20Limited%20-%204%C3%974AT&query_place_id=ChIJ9TtTaTqkfkgRahftLBFlTTU",
+      "website": "https://www.4x4at.com/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x487ea43a69533bf5:0x354d65112ced176a"
     },
     "way/1175853368": {
       "placeId": "ChIJnTDeKC77nEYRM-0c4wj_--o",
@@ -31881,6 +32011,16 @@
       "mapsUri": "https://www.google.com/maps/search/?api=1&query=Gummesons%20Fordonsservice%20AB&query_place_id=ChIJD67hzXwTXkYRCNo4h2wAe9M",
       "website": "https://www.gummesons.se/",
       "syncedAt": "2026-12-27"
+    },
+    "way/1181396155": {
+      "placeId": "ChIJd83JC8g3hEgRN3u23lDBXak",
+      "name": "Alford Auto Station",
+      "rating": 4.9,
+      "reviewCount": 109,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Alford%20Auto%20Station&query_place_id=ChIJd83JC8g3hEgRN3u23lDBXak",
+      "website": "https://www.alfordautostation.com/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x488437c80bc9cd77:0xa95dc150deb67b37"
     },
     "way/1189555352": {
       "placeId": "ChIJzWPQIqAugEYRcrA2x7eOvbI",
@@ -31954,6 +32094,16 @@
       "website": "https://www.a-autopalvelu.com/",
       "syncedAt": "2026-12-27"
     },
+    "way/1219250888": {
+      "placeId": "ChIJhzvLqFBDdkgRmdExoLDgmVg",
+      "name": "Allen & Couser Motors",
+      "rating": 4.6,
+      "reviewCount": 34,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Allen%20%26%20Couser%20Motors&query_place_id=ChIJhzvLqFBDdkgRmdExoLDgmVg",
+      "website": null,
+      "syncedAt": "2026-12-27",
+      "cid": "0x48764350a8cb3b87:0x5899e0b0a031d199"
+    },
     "way/121993397": {
       "placeId": "ChIJp_qSivF2X0YRQpNukArPLmg",
       "name": "Vianor",
@@ -31980,6 +32130,16 @@
       "mapsUri": "https://www.google.com/maps/search/?api=1&query=Autokorjaamo%20Pihkam%C3%A4ki%20Oy&query_place_id=ChIJnyT575wSjkYRxQ2wLJ7yDNY",
       "website": "https://www.korjaamot.fi/?page=korjaamo&id=5688",
       "syncedAt": "2026-12-27"
+    },
+    "way/1225203127": {
+      "placeId": "ChIJvSclBtmec0gRHXw4__J4McI",
+      "name": "A & E Garage",
+      "rating": 5.0,
+      "reviewCount": 28,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=A%20%26%20E%20Garage&query_place_id=ChIJvSclBtmec0gRHXw4__J4McI",
+      "website": "https://www.aegarage.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x48739ed9062527bd:0xc23178f2ff387c1d"
     },
     "way/1227628433": {
       "placeId": "ChIJx-6maidXfUYRNggwhZ6Zw6A",
@@ -32125,6 +32285,26 @@
       "website": "http://www.bilofjader.se/",
       "syncedAt": "2026-12-27"
     },
+    "way/1275893224": {
+      "placeId": "ChIJn00Bj5aZcEgR9qq7gOKsX78",
+      "name": "1st Place Resprays",
+      "rating": 4.9,
+      "reviewCount": 57,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=1st%20Place%20Resprays&query_place_id=ChIJn00Bj5aZcEgR9qq7gOKsX78",
+      "website": null,
+      "syncedAt": "2026-12-27",
+      "cid": "0x487099968f014d9f:0xbf5face280bbaaf6"
+    },
+    "way/1275893227": {
+      "placeId": "ChIJpyX4PdyZcEgRzwy_TR1KmEw",
+      "name": "Air Con & Heater Shop",
+      "rating": 4.6,
+      "reviewCount": 214,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Air%20Con%20%26%20Heater%20Shop&query_place_id=ChIJpyX4PdyZcEgRzwy_TR1KmEw",
+      "website": "http://www.airconheatershop.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x487099dc3df825a7:0x4c984a1d4dbf0ccf"
+    },
     "way/127773881": {
       "placeId": "ChIJVVXxna8tgEYRCRhMuLFXNx4",
       "name": "Pirssipiste",
@@ -32179,6 +32359,26 @@
       "website": "https://www.autoexperten.se/hitta-butik-eller-verkstad/motorverket-uppland/",
       "syncedAt": "2026-12-27"
     },
+    "way/1304047488": {
+      "placeId": "ChIJ7wjzd73UdUgRXNneUgs0r20",
+      "name": "Ash Vale Tyre Company",
+      "rating": 4.8,
+      "reviewCount": 268,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Ash%20Vale%20Tyre%20Company&query_place_id=ChIJ7wjzd73UdUgRXNneUgs0r20",
+      "website": "https://www.guildfordtyre.co.uk/branches/ash-vale/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x4875d4bd77f308ef:0x6daf340b52ded95c"
+    },
+    "way/131191017": {
+      "placeId": "ChIJC9mzapleeUgR65fe2eifqZE",
+      "name": "Aireside Motor Services",
+      "rating": 4.7,
+      "reviewCount": 29,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Aireside%20Motor%20Services&query_place_id=ChIJC9mzapleeUgR65fe2eifqZE",
+      "website": null,
+      "syncedAt": "2026-12-27",
+      "cid": "0x48795e996ab3d90b:0x91a99fe8d9de97eb"
+    },
     "way/131335794": {
       "placeId": "ChIJmT48SGf8jkYRhl-lamDRsRE",
       "name": "Bosch Car Service - VST-Huolto",
@@ -32197,6 +32397,16 @@
       "website": null,
       "syncedAt": "2026-12-27"
     },
+    "way/1316235326": {
+      "placeId": "ChIJd1QU0fqXcEgRaycmOWC_N2c",
+      "name": "Armour Guard Films Ltd",
+      "rating": 4.6,
+      "reviewCount": 36,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Armour%20Guard%20Films%20Ltd&query_place_id=ChIJd1QU0fqXcEgRaycmOWC_N2c",
+      "website": "https://armourguardfilms.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x487097fad1145477:0x6737bf603926276b"
+    },
     "way/131911982": {
       "placeId": "ChIJeRuAmrRvQUYRV9m-zGFNUzc",
       "name": "BogDan Bil",
@@ -32205,6 +32415,26 @@
       "mapsUri": "https://www.google.com/maps/search/?api=1&query=BogDan%20Bil&query_place_id=ChIJeRuAmrRvQUYRV9m-zGFNUzc",
       "website": null,
       "syncedAt": "2026-12-27"
+    },
+    "way/1324441813": {
+      "placeId": "ChIJP5bMIPxocEgREQfVfQ3ZRro",
+      "name": "Angel Bank Garage",
+      "rating": 4.2,
+      "reviewCount": 23,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Angel%20Bank%20Garage&query_place_id=ChIJP5bMIPxocEgREQfVfQ3ZRro",
+      "website": null,
+      "syncedAt": "2026-12-27",
+      "cid": "0x487068fc20cc963f:0xba46d90d7dd50711"
+    },
+    "way/1324874354": {
+      "placeId": "ChIJvS_akO-XcEgR6JLHBDZJsAk",
+      "name": "Andrew Gayle Mercedes Benz",
+      "rating": 4.2,
+      "reviewCount": 235,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Andrew%20Gayle%20Mercedes%20Benz&query_place_id=ChIJvS_akO-XcEgR6JLHBDZJsAk",
+      "website": "http://www.mercedesservicing.com/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x487097ef90da2fbd:0x9b0493604c792e8"
     },
     "way/1326243319": {
       "placeId": "ChIJk5EtIYV1jEYRuGjkXGAaAqM",
@@ -32260,6 +32490,16 @@
       "website": "https://www.autoexperten.se/hitta-butik-eller-verkstad/morrums-bilvard--gummi-ab/",
       "syncedAt": "2026-12-27"
     },
+    "way/133391257": {
+      "placeId": "ChIJ_yGdXoFviEgRpeGAaTZChdo",
+      "name": "All In One Car Care",
+      "rating": 4.8,
+      "reviewCount": 20,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=All%20In%20One%20Car%20Care&query_place_id=ChIJ_yGdXoFviEgRpeGAaTZChdo",
+      "website": "https://allinonecarcare.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x48886f815e9d21ff:0xda8542366980e1a5"
+    },
     "way/133758704": {
       "placeId": "ChIJI1a0rJ-nZkYRbpQeZbbsW-I",
       "name": "Ytmetoder Hudiksvall AB - Autoexperten",
@@ -32268,6 +32508,86 @@
       "mapsUri": "https://www.google.com/maps/search/?api=1&query=Ytmetoder%20Hudiksvall%20AB%20-%20Autoexperten&query_place_id=ChIJI1a0rJ-nZkYRbpQeZbbsW-I",
       "website": "https://www.autoexperten.se/hitta-butik-eller-verkstad/ytmetoder-hudiksvall-ab/",
       "syncedAt": "2026-12-27"
+    },
+    "way/1341615057": {
+      "placeId": "ChIJyyuGkyWYcEgRAf9bB3RPTxw",
+      "name": "AK AUTO STOP",
+      "rating": 4.9,
+      "reviewCount": 119,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=AK%20AUTO%20STOP&query_place_id=ChIJyyuGkyWYcEgRAf9bB3RPTxw",
+      "website": "https://www.akautostop.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x4870982593862bcb:0x1c4f4f74075bff01"
+    },
+    "way/1341615062": {
+      "placeId": "ChIJyyuGkyWYcEgRAf9bB3RPTxw",
+      "name": "AK AUTO STOP",
+      "rating": 4.9,
+      "reviewCount": 119,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=AK%20AUTO%20STOP&query_place_id=ChIJyyuGkyWYcEgRAf9bB3RPTxw",
+      "website": "https://www.akautostop.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x4870982593862bcb:0x1c4f4f74075bff01"
+    },
+    "way/1342436083": {
+      "placeId": "ChIJodSERDaZcEgR5qbz57tKNeo",
+      "name": "AFZ-Autos Ltd",
+      "rating": 5.0,
+      "reviewCount": 47,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=AFZ-Autos%20Ltd&query_place_id=ChIJodSERDaZcEgR5qbz57tKNeo",
+      "website": "https://instagram.com/afz_autos?igshid=147kpsqyoar8z",
+      "syncedAt": "2026-12-27",
+      "cid": "0x487099364484d4a1:0xea354abbe7f3a6e6"
+    },
+    "way/134387726": {
+      "placeId": "ChIJ1yAsGF6CeUgRv_hEA-WKfUI",
+      "name": "Abbeydale MOT Centre",
+      "rating": 4.6,
+      "reviewCount": 70,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Abbeydale%20MOT%20Centre&query_place_id=ChIJ1yAsGF6CeUgRv_hEA-WKfUI",
+      "website": "https://www.abbeydalemot.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x4879825e182c20d7:0x427d8ae50344f8bf"
+    },
+    "way/1345185960": {
+      "placeId": "ChIJK4toJwCZcEgRfASDf2ng9eg",
+      "name": "Apex Recovery Ltd",
+      "rating": 4.5,
+      "reviewCount": 15,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Apex%20Recovery%20Ltd&query_place_id=ChIJK4toJwCZcEgRfASDf2ng9eg",
+      "website": "http://www.apexrecovery.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x4870990027688b2b:0xe8f5e0697f83047c"
+    },
+    "way/1349337833": {
+      "placeId": "ChIJPd_iGDGYcEgRcocxtLznldI",
+      "name": "ARP Accident Repair & Paint",
+      "rating": 4.7,
+      "reviewCount": 50,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=ARP%20Accident%20Repair%20%26%20Paint&query_place_id=ChIJPd_iGDGYcEgRcocxtLznldI",
+      "website": null,
+      "syncedAt": "2026-12-27",
+      "cid": "0x4870983118e2df3d:0xd295e7bcb4318772"
+    },
+    "way/1352949828": {
+      "placeId": "ChIJZ_aCv6RNeUgRqMosvliVwmE",
+      "name": "Ashtons Automotive Ltd",
+      "rating": 4.9,
+      "reviewCount": 113,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Ashtons%20Automotive%20Ltd&query_place_id=ChIJZ_aCv6RNeUgRqMosvliVwmE",
+      "website": "https://ashtonsautomotive.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x48794da4bf82f667:0x61c29558be2ccaa8"
+    },
+    "way/1352949830": {
+      "placeId": "ChIJZ_aCv6RNeUgRqMosvliVwmE",
+      "name": "Ashtons Automotive Ltd",
+      "rating": 4.9,
+      "reviewCount": 113,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Ashtons%20Automotive%20Ltd&query_place_id=ChIJZ_aCv6RNeUgRqMosvliVwmE",
+      "website": "https://ashtonsautomotive.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x48794da4bf82f667:0x61c29558be2ccaa8"
     },
     "way/136108734": {
       "placeId": "ChIJo1BLekIDWkYRgJKQK88K61Y",
@@ -32341,6 +32661,16 @@
       "website": null,
       "syncedAt": "2026-12-27"
     },
+    "way/141610769": {
+      "placeId": "ChIJqRwSkrENfkgRDkZEvBNgRIE",
+      "name": "Airbourne Motor Engineers",
+      "rating": 4.9,
+      "reviewCount": 113,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Airbourne%20Motor%20Engineers&query_place_id=ChIJqRwSkrENfkgRDkZEvBNgRIE",
+      "website": null,
+      "syncedAt": "2026-12-27",
+      "cid": "0x487e0db192121ca9:0x81446013bc44460e"
+    },
     "way/1418427585": {
       "placeId": "ChIJuw56VIe1YEYRxXg3H_EPhOE",
       "name": "Carglass",
@@ -32368,6 +32698,16 @@
       "website": null,
       "syncedAt": "2026-12-27"
     },
+    "way/1434931059": {
+      "placeId": "ChIJH1ScdZqXcEgRpNoLZrK9fDY",
+      "name": "All Merc Garage",
+      "rating": 4.7,
+      "reviewCount": 56,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=All%20Merc%20Garage&query_place_id=ChIJH1ScdZqXcEgRpNoLZrK9fDY",
+      "website": null,
+      "syncedAt": "2026-12-27",
+      "cid": "0x4870979a759c541f:0x367cbdb2660bdaa4"
+    },
     "way/1447345316": {
       "placeId": "ChIJ4RWP-RfniEYR23ayu2wxm_o",
       "name": "Jämin Auto Oy",
@@ -32385,6 +32725,16 @@
       "mapsUri": "https://www.google.com/maps/search/?api=1&query=Zoheirs%20Bilverkstad%20AB&query_place_id=ChIJMS-WCdWhX0YR7UjxdVcQsQU",
       "website": "http://www.meca.se/",
       "syncedAt": "2026-12-27"
+    },
+    "way/1468486649": {
+      "placeId": "ChIJo8FDSbn_eUgRCDCL2oym86A",
+      "name": "A.B Vehicle Services",
+      "rating": 4.9,
+      "reviewCount": 154,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=A.B%20Vehicle%20Services&query_place_id=ChIJo8FDSbn_eUgRCDCL2oym86A",
+      "website": "https://abvehicleservices.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x4879ffb94943c1a3:0xa0f3a68cda8b3008"
     },
     "way/147201807": {
       "placeId": "ChIJ2X_E-MV4QUYRiOPS3n54PrI",
@@ -32476,6 +32826,16 @@
       "website": "https://www.huotarit.com/",
       "syncedAt": "2026-12-27"
     },
+    "way/1550207149": {
+      "placeId": "ChIJh10O6JiEh0gRA24JIWPNL0E",
+      "name": "A G Lees Car Sales",
+      "rating": 4.4,
+      "reviewCount": 63,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=A%20G%20Lees%20Car%20Sales&query_place_id=ChIJh10O6JiEh0gRA24JIWPNL0E",
+      "website": "http://www.aglees-cars.com/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x48878498e80e5d87:0x412fcd6321096e03"
+    },
     "way/1553186790": {
       "placeId": "ChIJgX9JedgqgEYR_6R711VLNHc",
       "name": "Autohuolto Hyry Oy",
@@ -32521,6 +32881,16 @@
       "website": "http://www.viikinautohuolto.fi/",
       "syncedAt": "2026-12-27"
     },
+    "way/156976602": {
+      "placeId": "ChIJLbWWBda32EcRGlKzQMC2Bzw",
+      "name": "Asm Truck Diagnostics Ltd",
+      "rating": 3.7,
+      "reviewCount": 3,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Asm%20Truck%20Diagnostics%20Ltd&query_place_id=ChIJLbWWBda32EcRGlKzQMC2Bzw",
+      "website": "http://www.asmtruckdiagnostics.com/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x47d8b7d60596b52d:0x3c07b6c040b3521a"
+    },
     "way/158486229": {
       "placeId": "ChIJDbRQM4p0hUYRDwfEYSwC3xE",
       "name": "Autokorjaamo InCar Jyväskylä",
@@ -32556,6 +32926,16 @@
       "mapsUri": "https://www.google.com/maps/search/?api=1&query=Veho%20Vauriokeskus&query_place_id=ChIJK8hzxNwHkkYRvDYlw7wS6oM",
       "website": "https://www.veho.fi/",
       "syncedAt": "2026-12-27"
+    },
+    "way/161237499": {
+      "placeId": "ChIJfezow76XcEgRemVc4M0_PW4",
+      "name": "Atrics Powder Coaters & Hydrographics",
+      "rating": 4.9,
+      "reviewCount": 193,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Atrics%20Powder%20Coaters%20%26%20Hydrographics&query_place_id=ChIJfezow76XcEgRemVc4M0_PW4",
+      "website": "http://www.atrics.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x487097bec3e8ec7d:0x6e3d3fcde05c657a"
     },
     "way/161453598": {
       "placeId": "ChIJffNmvSyFTEYRHSb2sdFVHmg",
@@ -32611,6 +32991,26 @@
       "website": "http://www.automilano.fi/",
       "syncedAt": "2026-12-27"
     },
+    "way/170211275": {
+      "placeId": "ChIJZ5__U7qAdkgRimaQkMDctmI",
+      "name": "ALS Tyres",
+      "rating": 4.8,
+      "reviewCount": 564,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=ALS%20Tyres&query_place_id=ChIJZ5__U7qAdkgRimaQkMDctmI",
+      "website": "https://www.als-tyres.com/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x487680ba53ff9f67:0x62b6dcc09090668a"
+    },
+    "way/171770538": {
+      "placeId": "ChIJm_vZqBKwekgR19hUrdT4U3Q",
+      "name": "Allcarz",
+      "rating": 4.7,
+      "reviewCount": 153,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Allcarz&query_place_id=ChIJm_vZqBKwekgR19hUrdT4U3Q",
+      "website": "https://www.oswestrytyrescentre.co.uk/?y_source=1_OTk0MTg5NC03MTUtbG9jYXRpb24ud2Vic2l0ZQ%3D%3D",
+      "syncedAt": "2026-12-27",
+      "cid": "0x487ab012a8d9fb9b:0x7453f8d4ad54d8d7"
+    },
     "way/172299748": {
       "placeId": "ChIJZ3V4Y1fbZ0YRd019SGgcSgo",
       "name": "Din Bil / Volkswagen Mora",
@@ -32628,6 +33028,16 @@
       "mapsUri": "https://www.google.com/maps/search/?api=1&query=V%C3%A6r%C3%B8y%20Auto%20AS&query_place_id=ChIJ0-ZmQc8s3kURUaTjK0INeUw",
       "website": null,
       "syncedAt": "2026-12-27"
+    },
+    "way/172529184": {
+      "placeId": "ChIJl3m3LUmCeUgRcPHKgBQRwik",
+      "name": "TM Automotive",
+      "rating": 4.8,
+      "reviewCount": 126,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=TM%20Automotive&query_place_id=ChIJl3m3LUmCeUgRcPHKgBQRwik",
+      "website": "http://www.tmautomotive.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x487982492db77997:0x29c2111480caf170"
     },
     "way/172606371": {
       "placeId": "ChIJMxev3ZtJkEYR8fg_zQw-zr4",
@@ -32656,6 +33066,16 @@
       "website": "https://www.hunndalenauto.no/",
       "syncedAt": "2026-12-27"
     },
+    "way/175906119": {
+      "placeId": "ChIJHW3aBrcG2kcRPBmExK7g33I",
+      "name": "Alison Motor Bodies Ltd",
+      "rating": 4.8,
+      "reviewCount": 19,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Alison%20Motor%20Bodies%20Ltd&query_place_id=ChIJHW3aBrcG2kcRPBmExK7g33I",
+      "website": "https://www.alisonmotorbodies.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x47da06b706da6d1d:0x72dfe0aec484193c"
+    },
     "way/177081501": {
       "placeId": "ChIJkcERzKkmQ0YRGVqXYh5L9jw",
       "name": "Bergqvist Gummiverkstad AB (First Stop Sunne)",
@@ -32683,6 +33103,16 @@
       "website": "https://www.kwbilservice.se/m-te",
       "syncedAt": "2026-12-27"
     },
+    "way/181339247": {
+      "placeId": "ChIJ_3_u4wLKc0gRXLVAo5Zs560",
+      "name": "Five Square Motors",
+      "rating": 4.4,
+      "reviewCount": 64,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Five%20Square%20Motors&query_place_id=ChIJ_3_u4wLKc0gRXLVAo5Zs560",
+      "website": "https://fivesquaremotors-boschauto.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x4873ca02e3ee7fff:0xade76c96a340b55c"
+    },
     "way/183403718": {
       "placeId": "ChIJizyU6FQtgEYRbN4bpLhhAn4",
       "name": "Zeno Auto Oy",
@@ -32700,6 +33130,16 @@
       "mapsUri": "https://www.google.com/maps/search/?api=1&query=Berners%20-%20%C3%85re&query_place_id=ChIJ9d6RRA8LbkYRXrI0pmfe4xA",
       "website": "https://www.berners.se/anlaggningar/are",
       "syncedAt": "2026-12-27"
+    },
+    "way/186155491": {
+      "placeId": "ChIJqbws6XIEdkgR1TTouiIuLUY",
+      "name": "AM Motors",
+      "rating": 5.0,
+      "reviewCount": 26,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=AM%20Motors&query_place_id=ChIJqbws6XIEdkgR1TTouiIuLUY",
+      "website": "http://www.1stcarfix.com/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x48760472e92cbca9:0x462d2e22bae834d5"
     },
     "way/190390904": {
       "placeId": "ChIJ4Vbfv8u7kUYRF9-O39UNEPA",
@@ -32746,6 +33186,16 @@
       "website": "https://www.atoyautohuolto.fi/toimipisteet/helsinki/helsinki-herttoniemi/?utm_source=gmb&utm_medium=organic",
       "syncedAt": "2026-12-27"
     },
+    "way/201399733": {
+      "placeId": "ChIJ1Qglp_PJ2EcRQ5lHNue7TxE",
+      "name": "Apple - Official KGM Dealer - MG Genuine Parts - MG Used Car Specialist",
+      "rating": 4.5,
+      "reviewCount": 85,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Apple%20-%20Official%20KGM%20Dealer%20-%20MG%20Genuine%20Parts%20-%20MG%20Used%20Car%20Specialist&query_place_id=ChIJ1Qglp_PJ2EcRQ5lHNue7TxE",
+      "website": "http://www.appledevelopment.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x47d8c9f3a72508d5:0x114fbbe736479943"
+    },
     "way/201660297": {
       "placeId": "ChIJd62YtaBiZ0YRGP9tfTvfQa4",
       "name": "Wejdum Fordonsservice - Autoexperten",
@@ -32755,6 +33205,16 @@
       "website": "https://www.autoexperten.se/hitta-butik-eller-verkstad/wejdum-fordonsservice/",
       "syncedAt": "2026-12-27"
     },
+    "way/202286653": {
+      "placeId": "ChIJz3T_wqVdeUgRFkhPqmM4mOw",
+      "name": "Ace Classic Cars",
+      "rating": 4.6,
+      "reviewCount": 20,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Ace%20Classic%20Cars&query_place_id=ChIJz3T_wqVdeUgRFkhPqmM4mOw",
+      "website": "http://www.aceclassiccars.com/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x48795da5c2ff74cf:0xec983863aa4f4816"
+    },
     "way/204571242": {
       "placeId": "ChIJKXG0Djr3UkYRZ-TSt_HiiVo",
       "name": "C.S Autoteknik",
@@ -32763,6 +33223,16 @@
       "mapsUri": "https://www.google.com/maps/search/?api=1&query=C.S%20Autoteknik&query_place_id=ChIJKXG0Djr3UkYRZ-TSt_HiiVo",
       "website": "https://csautoteknik.dk/",
       "syncedAt": "2026-12-27"
+    },
+    "way/206093647": {
+      "placeId": "ChIJhQUJwxEE2kcRZDzJHc2XJyc",
+      "name": "A A A Motor Services",
+      "rating": 4.6,
+      "reviewCount": 65,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=A%20A%20A%20Motor%20Services&query_place_id=ChIJhQUJwxEE2kcRZDzJHc2XJyc",
+      "website": "https://www.aaamotorservice.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x47da0411c3090585:0x272797cd1dc93c64"
     },
     "way/211965805": {
       "placeId": "ChIJIVmoAsmmU0YRM0F2ZUIdfLg",
@@ -33178,6 +33648,16 @@
       "website": null,
       "syncedAt": "2026-12-27"
     },
+    "way/285715587": {
+      "placeId": "ChIJaXEUzM6LeUgRxze0Alvt3yc",
+      "name": "Almark garage",
+      "rating": 4.8,
+      "reviewCount": 33,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Almark%20garage&query_place_id=ChIJaXEUzM6LeUgRxze0Alvt3yc",
+      "website": "https://m.facebook.com/almarkgarageltd/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x48798bcecc147169:0x27dfed5b02b437c7"
+    },
     "way/28647489": {
       "placeId": "ChIJy-vLwKlxjEYRPL_9l5ZH7xw",
       "name": "Mekon Autohuoltotalo Oy",
@@ -33205,6 +33685,26 @@
       "website": "http://www.storabilochmaskin.se/",
       "syncedAt": "2026-12-27"
     },
+    "way/288715382": {
+      "placeId": "ChIJg1IHz4C8cEgRFFVNYkTGYgs",
+      "name": "Archway Garage",
+      "rating": 4.5,
+      "reviewCount": 2,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Archway%20Garage&query_place_id=ChIJg1IHz4C8cEgRFFVNYkTGYgs",
+      "website": null,
+      "syncedAt": "2026-12-27",
+      "cid": "0x4870bc80cf075283:0xb62c644624d5514"
+    },
+    "way/289916679": {
+      "placeId": "ChIJF6EaQALecEgR3TACM1_vwXE",
+      "name": "Bosch Car Service - Alan Aston Motor Engineers",
+      "rating": 4.8,
+      "reviewCount": 83,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Bosch%20Car%20Service%20-%20Alan%20Aston%20Motor%20Engineers&query_place_id=ChIJF6EaQALecEgR3TACM1_vwXE",
+      "website": "http://www.alanaston.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x4870de02401aa117:0x71c1ef5f330230dd"
+    },
     "way/29009675": {
       "placeId": "ChIJO8h-89t5X0YRJCs5QzTTaSM",
       "name": "Bosch Car Service - El & Diesel i Stockholm",
@@ -33231,6 +33731,16 @@
       "mapsUri": "https://www.google.com/maps/search/?api=1&query=Lagerstedts%20Bil%20H%C3%B6gdalen&query_place_id=ChIJa-jGcB54X0YRGbTIqYJf4dM",
       "website": "http://www.lagerstedtsfamiljen.se/",
       "syncedAt": "2026-12-27"
+    },
+    "way/290187452": {
+      "placeId": "ChIJo2v5-QGXcEgReiZoTpdjVZ4",
+      "name": "A B B Coachcraft",
+      "rating": 5.0,
+      "reviewCount": 3,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=A%20B%20B%20Coachcraft&query_place_id=ChIJo2v5-QGXcEgReiZoTpdjVZ4",
+      "website": null,
+      "syncedAt": "2026-12-27",
+      "cid": "0x48709701f9f96ba3:0x9e5563974e68267a"
     },
     "way/293110168": {
       "placeId": "ChIJUR_V7aAoW0YRBcW3ndCJjIw",
@@ -33358,6 +33868,16 @@
       "website": "https://galaaen.no/",
       "syncedAt": "2026-12-27"
     },
+    "way/320459608": {
+      "placeId": "ChIJHRbX_H2JeUgRk7gZPTz-2KI",
+      "name": "Ardean Garage",
+      "rating": 5.0,
+      "reviewCount": 44,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Ardean%20Garage&query_place_id=ChIJHRbX_H2JeUgRk7gZPTz-2KI",
+      "website": null,
+      "syncedAt": "2026-12-27",
+      "cid": "0x4879897dfcd7161d:0xa2d8fe3c3d19b893"
+    },
     "way/322067721": {
       "placeId": "ChIJD9frBcHzjUYRhMVawwwrVkA",
       "name": "Euromaster Espoo Lommila",
@@ -33385,6 +33905,16 @@
       "website": "https://www.mekonomen.se/butik-bilverkstad/fellingsbro/bergsvagen-12-at3425-064/?utm_source=google_location&utm_medium=organic&utm_campaign=3425064",
       "syncedAt": "2026-12-27"
     },
+    "way/333595791": {
+      "placeId": "ChIJJepXTw6QcEgRgmtbD0bbxmA",
+      "name": "A D Vehicle Services Ltd",
+      "rating": 4.6,
+      "reviewCount": 10,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=A%20D%20Vehicle%20Services%20Ltd&query_place_id=ChIJJepXTw6QcEgRgmtbD0bbxmA",
+      "website": "https://www.facebook.com/profile.php?id=61576583532657",
+      "syncedAt": "2026-12-27",
+      "cid": "0x4870900e4f57ea25:0x60c6db460f5b6b82"
+    },
     "way/334494021": {
       "placeId": "ChIJ3x68lSKLXEYRGizURbHfWoU",
       "name": "K Karlssons Motorverkstad AB",
@@ -33402,6 +33932,16 @@
       "mapsUri": "https://www.google.com/maps/search/?api=1&query=Stjernlack%20i%20Ullene%20AB&query_place_id=ChIJv5BOd4zpWkYRZqu_zUCFzJM",
       "website": "http://www.stjernlack.se/",
       "syncedAt": "2026-12-27"
+    },
+    "way/343578221": {
+      "placeId": "ChIJde_CQGbrcEgRreh0jR0189I",
+      "name": "Andy Meacham Car Repairs",
+      "rating": 4.3,
+      "reviewCount": 21,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Andy%20Meacham%20Car%20Repairs&query_place_id=ChIJde_CQGbrcEgRreh0jR0189I",
+      "website": null,
+      "syncedAt": "2026-12-27",
+      "cid": "0x4870eb6640c2ef75:0xd2f3351d8d74e8ad"
     },
     "way/348388838": {
       "placeId": "ChIJDQl_ch5nWUYRMH36JrJPDqQ",
@@ -33475,6 +34015,16 @@
       "website": "https://www.fmsautoparts.no/",
       "syncedAt": "2026-12-27"
     },
+    "way/364816902": {
+      "placeId": "ChIJNYE_frfBeUgRIt-RzzkLKCM",
+      "name": "Arnold Garage Ltd",
+      "rating": 4.5,
+      "reviewCount": 240,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Arnold%20Garage%20Ltd&query_place_id=ChIJNYE_frfBeUgRIt-RzzkLKCM",
+      "website": "https://www.arnoldgarageltd.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x4879c1b77e3f8135:0x23280b39cf91df22"
+    },
     "way/366351106": {
       "placeId": "ChIJN1PQ3MU7WUYRKRlmn_FZ4Mg",
       "name": "Gustavssons Bil",
@@ -33492,6 +34042,16 @@
       "mapsUri": "https://www.google.com/maps/search/?api=1&query=Mekonomen%20Bilverkstad%20Solna%20/%20PD%20Fordonsteknik%20AB&query_place_id=ChIJS5H05pOdX0YRg83ine6f2lU",
       "website": "https://www.mekonomen.se/butik-bilverkstad/solna/infanterigatan-8-at3118-088/?utm_source=google_location&utm_medium=organic&utm_campaign=3118088",
       "syncedAt": "2026-12-27"
+    },
+    "way/375926927": {
+      "placeId": "ChIJfx9ULD0QbkgRCp509JdD2Vc",
+      "name": "A S Ockwell Ltd",
+      "rating": 4.2,
+      "reviewCount": 6,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=A%20S%20Ockwell%20Ltd&query_place_id=ChIJfx9ULD0QbkgRCp509JdD2Vc",
+      "website": null,
+      "syncedAt": "2026-12-27",
+      "cid": "0x486e103d2c541f7f:0x57d94397f4749e0a"
     },
     "way/37725036": {
       "placeId": "ChIJAw_HoI8AkkYRQ3q9fEx9WJ4",
@@ -33529,6 +34089,16 @@
       "website": "http://jbautolakering.dk/",
       "syncedAt": "2026-12-27"
     },
+    "way/384437027": {
+      "placeId": "ChIJy0MraZH92UcRlddQ4FqoQy4",
+      "name": "Atlantic Truck and Van Centre",
+      "rating": 4.2,
+      "reviewCount": 62,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Atlantic%20Truck%20and%20Van%20Centre&query_place_id=ChIJy0MraZH92UcRlddQ4FqoQy4",
+      "website": "http://www.atlantictruckandvan.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x47d9fd91692b43cb:0x2e43a85ae050d795"
+    },
     "way/386980011": {
       "placeId": "ChIJ__8ype-dZ0YRPIjQYgSD2y0",
       "name": "Däck 80",
@@ -33555,6 +34125,16 @@
       "mapsUri": "https://www.google.com/maps/search/?api=1&query=Falk/Forsman%20D%C3%A4ck%20%26%20Meck%20AB&query_place_id=ChIJm1m-bgETXkYRJsg19ta5ukc",
       "website": "https://m.facebook.com/FalkForsmandack/",
       "syncedAt": "2026-12-27"
+    },
+    "way/393890582": {
+      "placeId": "ChIJUU5EbDob2EcRwQJZPN_UcQ8",
+      "name": "A D Hurst & Son",
+      "rating": 4.8,
+      "reviewCount": 33,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=A%20D%20Hurst%20%26%20Son&query_place_id=ChIJUU5EbDob2EcRwQJZPN_UcQ8",
+      "website": null,
+      "syncedAt": "2026-12-27",
+      "cid": "0x47d81b3a6c444e51:0xf71d4df3c5902c1"
     },
     "way/396402942": {
       "placeId": "ChIJxb7EAUI4gUYRghFatCywSzc",
@@ -33628,6 +34208,16 @@
       "website": null,
       "syncedAt": "2026-12-27"
     },
+    "way/411107030": {
+      "placeId": "ChIJOU4h_woia0gRsMis2j6vigs",
+      "name": "Albion Row Photography",
+      "rating": 5.0,
+      "reviewCount": 28,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Albion%20Row%20Photography&query_place_id=ChIJOU4h_woia0gRsMis2j6vigs",
+      "website": "http://www.albionrow.com/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x486b220aff214e39:0xb8aaf3edaacc8b0"
+    },
     "way/413150856": {
       "placeId": "ChIJSR3bEWQRS0YRGMOigdcTr8k",
       "name": "Starup Auto",
@@ -33673,6 +34263,16 @@
       "website": "https://www.hoffauto.dk/",
       "syncedAt": "2026-12-27"
     },
+    "way/414851449": {
+      "placeId": "ChIJt9cvhbTBh0gRvexZ2xnujQ4",
+      "name": "Angle Park Service Centre",
+      "rating": 4.5,
+      "reviewCount": 153,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Angle%20Park%20Service%20Centre&query_place_id=ChIJt9cvhbTBh0gRvexZ2xnujQ4",
+      "website": "https://www.penicuiktyres.co.uk/?y_source=1_MTY5OTA5MzktNzE1LWxvY2F0aW9uLndlYnNpdGU%3D",
+      "syncedAt": "2026-12-27",
+      "cid": "0x4887c1b4852fd7b7:0xe8dee19db59ecbd"
+    },
     "way/415122552": {
       "placeId": "ChIJg9mAGGYWTEYRXrVC5-Ds-MY",
       "name": "Trige Auto",
@@ -33682,6 +34282,16 @@
       "website": "http://www.trigeauto.dk/",
       "syncedAt": "2026-12-27"
     },
+    "way/416156016": {
+      "placeId": "ChIJrc22y6dTd0gR2J-MeUe3CYU",
+      "name": "Atherstone Accident Repair Centre Limited",
+      "rating": 4.2,
+      "reviewCount": 86,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Atherstone%20Accident%20Repair%20Centre%20Limited&query_place_id=ChIJrc22y6dTd0gR2J-MeUe3CYU",
+      "website": "http://www.atherstonearc.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x487753a7cbb6cdad:0x8509b747798c9fd8"
+    },
     "way/421179064": {
       "placeId": "ChIJ-5ueU4g8S0YRU2qbZnYZyu8",
       "name": "St Darum Auto",
@@ -33690,6 +34300,16 @@
       "mapsUri": "https://www.google.com/maps/search/?api=1&query=St%20Darum%20Auto&query_place_id=ChIJ-5ueU4g8S0YRU2qbZnYZyu8",
       "website": "http://www.darumauto.dk/",
       "syncedAt": "2026-12-27"
+    },
+    "way/42136137": {
+      "placeId": "ChIJP7-QLWbvbEgRQAknH9yRKpM",
+      "name": "Andi Skelley Commercial Services",
+      "rating": 4.9,
+      "reviewCount": 16,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Andi%20Skelley%20Commercial%20Services&query_place_id=ChIJP7-QLWbvbEgRQAknH9yRKpM",
+      "website": null,
+      "syncedAt": "2026-12-27",
+      "cid": "0x486cef662d90bf3f:0x932a91dc1f270940"
     },
     "way/422590697": {
       "placeId": "ChIJzSXAP9kmUUYRoe4HeCNiKyM",
@@ -33970,6 +34590,16 @@
       "website": null,
       "syncedAt": "2026-12-27"
     },
+    "way/510867619": {
+      "placeId": "ChIJfZUfKvzVfUgRBUTaESN0A6U",
+      "name": "Annfield Auto Services- Mechanical & Bodywork Repairs ( Closed Weekends & Bank Holidays)",
+      "rating": 4.2,
+      "reviewCount": 42,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Annfield%20Auto%20Services-%20Mechanical%20%26%20Bodywork%20Repairs%20%28%20Closed%20Weekends%20%26%20Bank%20Holidays%29&query_place_id=ChIJfZUfKvzVfUgRBUTaESN0A6U",
+      "website": null,
+      "syncedAt": "2026-12-27",
+      "cid": "0x487dd5fc2a1f957d:0xa503742311da4405"
+    },
     "way/514872525": {
       "placeId": "ChIJOVfhlnIvUEYRUJEPyBYTS60",
       "name": "Skällinge Fordonsklimat AB",
@@ -34005,6 +34635,26 @@
       "mapsUri": "https://www.google.com/maps/search/?api=1&query=Bilm%C3%A5nsson%20i%20Esl%C3%B6v%20-%20Volvohuset&query_place_id=ChIJXz3u4CzrU0YRYZ4F3B-iy1M",
       "website": "https://www.bilmansson.se/",
       "syncedAt": "2026-12-27"
+    },
+    "way/518368362": {
+      "placeId": "ChIJy-MKJQO22EcRUry64PX9IF8",
+      "name": "Arch Autos",
+      "rating": 4.5,
+      "reviewCount": 28,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Arch%20Autos&query_place_id=ChIJy-MKJQO22EcRUry64PX9IF8",
+      "website": null,
+      "syncedAt": "2026-12-27",
+      "cid": "0x47d8b603250ae3cb:0x5f20fdf5e0babc52"
+    },
+    "way/521768954": {
+      "placeId": "ChIJgeRywcwmd0gRVmhq07SwfFk",
+      "name": "A.R. Mills (Motors) Ltd",
+      "rating": 4.9,
+      "reviewCount": 74,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=A.R.%20Mills%20%28Motors%29%20Ltd&query_place_id=ChIJgeRywcwmd0gRVmhq07SwfFk",
+      "website": "http://www.armills.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x487726ccc172e481:0x597cb0b4d36a6856"
     },
     "way/525191680": {
       "placeId": "ChIJFdgEhI08TEYRReSnzhDQBjM",
@@ -34222,6 +34872,16 @@
       "website": "https://www.jp-auto.net/",
       "syncedAt": "2026-12-27"
     },
+    "way/56044335": {
+      "placeId": "ChIJmfJuaSTxeUgRYCefG7dLytM",
+      "name": "Aarons Autos (Derby) Limited",
+      "rating": 4.9,
+      "reviewCount": 181,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Aarons%20Autos%20%28Derby%29%20Limited&query_place_id=ChIJmfJuaSTxeUgRYCefG7dLytM",
+      "website": "http://aaronsautos.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x4879f124696ef299:0xd3ca4bb71b9f2760"
+    },
     "way/560555066": {
       "placeId": "ChIJ89APjegTbkYR6ZAu0oKGzsE",
       "name": "Åre bilservice i järpen",
@@ -34239,6 +34899,16 @@
       "mapsUri": "https://www.google.com/maps/search/?api=1&query=MECA%20J%C3%A4rpen&query_place_id=ChIJX9CcVzAVbkYRmGXK6FCj30s",
       "website": null,
       "syncedAt": "2026-12-27"
+    },
+    "way/56452132": {
+      "placeId": "ChIJtXXH-DmFdkgREp_twWLpwUs",
+      "name": "Arbor Lane Garage",
+      "rating": 4.8,
+      "reviewCount": 61,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Arbor%20Lane%20Garage&query_place_id=ChIJtXXH-DmFdkgREp_twWLpwUs",
+      "website": "https://arbor-lane-garage-1.ueniweb.com/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x48768539f8c775b5:0x4bc1e962c1ed9f12"
     },
     "way/568445049": {
       "placeId": "ChIJmcX5eUq-S0YRa9LrZMCdalM",
@@ -34266,6 +34936,26 @@
       "mapsUri": "https://www.google.com/maps/search/?api=1&query=Tst%20Biler%20ApS&query_place_id=ChIJSzZBRIE0SkYRVNRAHcgcxhM",
       "website": "http://www.tstbiler.dk/",
       "syncedAt": "2026-12-27"
+    },
+    "way/574683905": {
+      "placeId": "ChIJi4_SiB6ne0gRD-1aNRYf5Eo",
+      "name": "Astley Bridge Car Care Centre",
+      "rating": 4.8,
+      "reviewCount": 16,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Astley%20Bridge%20Car%20Care%20Centre&query_place_id=ChIJi4_SiB6ne0gRD-1aNRYf5Eo",
+      "website": null,
+      "syncedAt": "2026-12-27",
+      "cid": "0x487ba71e88d28f8b:0x4ae41f16355aed0f"
+    },
+    "way/575717924": {
+      "placeId": "ChIJg2PJgAzseUgRdKRP8O3_ARM",
+      "name": "AK Autos",
+      "rating": 4.9,
+      "reviewCount": 30,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=AK%20Autos&query_place_id=ChIJg2PJgAzseUgRdKRP8O3_ARM",
+      "website": null,
+      "syncedAt": "2026-12-27",
+      "cid": "0x4879ec0c80c96383:0x1301ffedf04fa474"
     },
     "way/577367314": {
       "placeId": "ChIJ-WAa9wzGYEYRf2v_dqOVsj8",
@@ -34375,6 +35065,26 @@
       "website": "https://kuljetuslintunen.fi/",
       "syncedAt": "2026-12-27"
     },
+    "way/598412315": {
+      "placeId": "ChIJU2W8mkV5hEgRJdyPP8S35ow",
+      "name": "Aden Motors",
+      "rating": 4.6,
+      "reviewCount": 9,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Aden%20Motors&query_place_id=ChIJU2W8mkV5hEgRJdyPP8S35ow",
+      "website": null,
+      "syncedAt": "2026-12-27",
+      "cid": "0x488479459abc6553:0x8ce6b7c43f8fdc25"
+    },
+    "way/599073150": {
+      "placeId": "ChIJZ6SYYBlbdkgRZZGfAf67x_8",
+      "name": "Aldbury Garage",
+      "rating": 4.8,
+      "reviewCount": 29,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Aldbury%20Garage&query_place_id=ChIJZ6SYYBlbdkgRZZGfAf67x_8",
+      "website": null,
+      "syncedAt": "2026-12-27",
+      "cid": "0x48765b196098a467:0xffc7bbfe019f9165"
+    },
     "way/599431880": {
       "placeId": "ChIJg-6cM5zFW0YR4xGIy26iqDY",
       "name": "Vianor Vadstena (Partner)",
@@ -34483,6 +35193,16 @@
       "website": "http://www.landsbyensauto.dk/",
       "syncedAt": "2026-12-27"
     },
+    "way/659503157": {
+      "placeId": "ChIJFyDURAqGdkgRxlaG71LjhHo",
+      "name": "AMK Gatwick Ltd",
+      "rating": 4.6,
+      "reviewCount": 130,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=AMK%20Gatwick%20Ltd&query_place_id=ChIJFyDURAqGdkgRxlaG71LjhHo",
+      "website": "http://www.amkgatwick.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x4876860a44d42017:0x7a84e352ef8656c6"
+    },
     "way/665170275": {
       "placeId": "ChIJv8v0U9hsREYRBGD3dLT6S9M",
       "name": "Bakken Auto AS (Mekonomen)",
@@ -34491,6 +35211,16 @@
       "mapsUri": "https://www.google.com/maps/search/?api=1&query=Bakken%20Auto%20AS%20%28Mekonomen%29&query_place_id=ChIJv8v0U9hsREYRBGD3dLT6S9M",
       "website": "https://www.mekonomen.no/butikk-bilverksted/halden/klepperveien-51-at6009-070/",
       "syncedAt": "2026-12-27"
+    },
+    "way/665232911": {
+      "placeId": "ChIJY69tIQDK2EcRxRBoZD7mz_E",
+      "name": "A C M Autos",
+      "rating": 4.8,
+      "reviewCount": 58,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=A%20C%20M%20Autos&query_place_id=ChIJY69tIQDK2EcRxRBoZD7mz_E",
+      "website": null,
+      "syncedAt": "2026-12-27",
+      "cid": "0x47d8ca00216daf63:0xf1cfe63e646810c5"
     },
     "way/667583913": {
       "placeId": "ChIJvbPAh2k9S0YRQGzPahhsBgU",
@@ -34663,6 +35393,16 @@
       "website": "http://www.automester.no/kultorp-bilservice-as/",
       "syncedAt": "2026-12-27"
     },
+    "way/709821384": {
+      "placeId": "ChIJVa1VhZ6x2EcRHFPpyYjyo1g",
+      "name": "A Pile & Son Ltd",
+      "rating": 2.8,
+      "reviewCount": 9,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=A%20Pile%20%26%20Son%20Ltd&query_place_id=ChIJVa1VhZ6x2EcRHFPpyYjyo1g",
+      "website": null,
+      "syncedAt": "2026-12-27",
+      "cid": "0x47d8b19e8555ad55:0x58a3f288c9e9531c"
+    },
     "way/709875997": {
       "placeId": "ChIJTRC_46mVhEYRimT6C3Bf9Gg",
       "name": "Autosähkötalo Kuopio - Auton.fi",
@@ -34671,6 +35411,16 @@
       "mapsUri": "https://www.google.com/maps/search/?api=1&query=Autos%C3%A4hk%C3%B6talo%20Kuopio%20-%20Auton.fi&query_place_id=ChIJTRC_46mVhEYRimT6C3Bf9Gg",
       "website": "https://autosahkotalo.fi/",
       "syncedAt": "2026-12-27"
+    },
+    "way/710480245": {
+      "placeId": "ChIJh10O6JiEh0gRA24JIWPNL0E",
+      "name": "A G Lees Car Sales",
+      "rating": 4.4,
+      "reviewCount": 63,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=A%20G%20Lees%20Car%20Sales&query_place_id=ChIJh10O6JiEh0gRA24JIWPNL0E",
+      "website": "http://www.aglees-cars.com/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x48878498e80e5d87:0x412fcd6321096e03"
     },
     "way/710881579": {
       "placeId": "ChIJ6YKxu5zTnEYRimv5XyhxVJM",
@@ -34789,6 +35539,16 @@
       "website": "http://www.klosterauto.dk/",
       "syncedAt": "2026-12-27"
     },
+    "way/761680901": {
+      "placeId": "ChIJC7S42Eihc0gRTkE3fI1pf7c",
+      "name": "Ashley Automotive",
+      "rating": 4.9,
+      "reviewCount": 65,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Ashley%20Automotive&query_place_id=ChIJC7S42Eihc0gRTkE3fI1pf7c",
+      "website": "http://www.ashleyautomotive.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x4873a148d8b8b40b:0xb77f698d7c37414e"
+    },
     "way/765135783": {
       "placeId": "ChIJ9Xod7HNyXEYRyiX7EQ-1tPU",
       "name": "Mekonomen Bilverkstad Fjugesta / Folkavi Automobile",
@@ -34806,6 +35566,16 @@
       "mapsUri": "https://www.google.com/maps/search/?api=1&query=Din%20Mekaniker%20Helsing%C3%B8r&query_place_id=ChIJIQfjhNowUkYR5YCLARHXGLM",
       "website": "http://www.dinmekaniker.net/",
       "syncedAt": "2026-12-27"
+    },
+    "way/778106868": {
+      "placeId": "ChIJ557PEiyP2EcRCM88tKBPkVk",
+      "name": "Absolute Vehicle Services",
+      "rating": 4.7,
+      "reviewCount": 92,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Absolute%20Vehicle%20Services&query_place_id=ChIJ557PEiyP2EcRCM88tKBPkVk",
+      "website": "http://www.absolutevehicleservices.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x47d88f2c12cf9ee7:0x59914fa0b43ccf08"
     },
     "way/778837350": {
       "placeId": "ChIJ71NjMlFhPEYRSK6lXOMpQfs",
@@ -34833,6 +35603,16 @@
       "mapsUri": "https://www.google.com/maps/search/?api=1&query=Haapaveden%20Autohuolto%20Ky&query_place_id=ChIJIVhXQ71sgUYRJZ_ikd2ZG2k",
       "website": null,
       "syncedAt": "2026-12-27"
+    },
+    "way/786972580": {
+      "placeId": "ChIJOa4GMVDzbkgRWavEI4deRSE",
+      "name": "Davey's Garage",
+      "rating": 4.8,
+      "reviewCount": 89,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Davey%27s%20Garage&query_place_id=ChIJOa4GMVDzbkgRWavEI4deRSE",
+      "website": "https://andydaveymotors.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x486ef3503106ae39:0x21455e8723c4ab59"
     },
     "way/789869583": {
       "placeId": "ChIJxeZOtoB-S0YRlg_HqaCyi9U",
@@ -35095,6 +35875,16 @@
       "website": "https://www.skdautoky.com/palvelut/",
       "syncedAt": "2026-12-27"
     },
+    "way/89042765": {
+      "placeId": "ChIJg2oC61RyfkgRcqu5RXfUbY8",
+      "name": "A F Tyres & Exhausts",
+      "rating": 4.7,
+      "reviewCount": 285,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=A%20F%20Tyres%20%26%20Exhausts&query_place_id=ChIJg2oC61RyfkgRcqu5RXfUbY8",
+      "website": "https://www.aftyresandexhaust.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x487e7254eb026a83:0x8f6dd47745b9ab72"
+    },
     "way/896354320": {
       "placeId": "ChIJwbL-WN9XPEYRH_NF-w0EF6M",
       "name": "Riple Auto AS - Totland Parkeringsplass",
@@ -35113,6 +35903,16 @@
       "website": "https://www.lmsservice.fi/",
       "syncedAt": "2026-12-27"
     },
+    "way/906526381": {
+      "placeId": "ChIJL_WhQ1Tde0gR0ArOocCJ51w",
+      "name": "AB auto-works",
+      "rating": 5.0,
+      "reviewCount": 72,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=AB%20auto-works&query_place_id=ChIJL_WhQ1Tde0gR0ArOocCJ51w",
+      "website": "http://www.abautoworks.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x487bdd5443a1f52f:0x5ce789c0a1ce0ad0"
+    },
     "way/909667377": {
       "placeId": "ChIJsawyLAJ5m0YRyMRq9UsiU9w",
       "name": "Korjaamo Ari Puhakka",
@@ -35130,6 +35930,26 @@
       "mapsUri": "https://www.google.com/maps/search/?api=1&query=Werksta%20Hudiksvall%20Ulls%C3%A4tter%20-%20Bilverkstad&query_place_id=ChIJfZ8W9JGnZkYRxegYFmPOcTo",
       "website": "https://www.werksta.se/bilverkstader/bilverkstad-hudiksvall-ullsatter/",
       "syncedAt": "2026-12-27"
+    },
+    "way/912865701": {
+      "placeId": "ChIJl5xqySuTbEgRvG-HAVdMT34",
+      "name": "A & R Transmissions",
+      "rating": 4.2,
+      "reviewCount": 53,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=A%20%26%20R%20Transmissions&query_place_id=ChIJl5xqySuTbEgRvG-HAVdMT34",
+      "website": null,
+      "syncedAt": "2026-12-27",
+      "cid": "0x486c932bc96a9c97:0x7e4f4c5701876fbc"
+    },
+    "way/914077145": {
+      "placeId": "ChIJPQIoleJmd0gR4jheZWM1qlo",
+      "name": "Albion Street Garage",
+      "rating": 4.7,
+      "reviewCount": 49,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Albion%20Street%20Garage&query_place_id=ChIJPQIoleJmd0gR4jheZWM1qlo",
+      "website": "http://albion-street-garage.gaqo.net/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x487766e29528023d:0x5aaa3563655e38e2"
     },
     "way/922833404": {
       "placeId": "ChIJ05tpc1qFZ0YR4boT8w_Enxw",
@@ -35158,6 +35978,16 @@
       "website": "https://fusaauto.no/",
       "syncedAt": "2026-12-27"
     },
+    "way/928898370": {
+      "placeId": "ChIJPe5Bo0STbEgRNREyqH_EBbo",
+      "name": "A Gregory Service & Repair",
+      "rating": 4.6,
+      "reviewCount": 383,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=A%20Gregory%20Service%20%26%20Repair&query_place_id=ChIJPe5Bo0STbEgRNREyqH_EBbo",
+      "website": "https://agregoryserviceandrepairs.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x486c9344a341ee3d:0xba05c47fa8321135"
+    },
     "way/92937374": {
       "placeId": "ChIJjeF-H5MDREYRaEx299wADT8",
       "name": "Mekonomen Bilverksted Råbekken (Fredrikstad)",
@@ -35167,6 +35997,16 @@
       "website": "https://www.mekonomen.no/bilverksteder/fredrikstad/mekonomen-bilverksted-rabekken",
       "syncedAt": "2026-12-27"
     },
+    "way/931777522": {
+      "placeId": "ChIJpWXrlBXN3kcRoGNG95q034M",
+      "name": "Affordable Automotive",
+      "rating": 4.7,
+      "reviewCount": 97,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Affordable%20Automotive&query_place_id=ChIJpWXrlBXN3kcRoGNG95q034M",
+      "website": "https://www.affordableautomotiveservices.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x47decd1594eb65a5:0x83dfb49af74663a0"
+    },
     "way/932900580": {
       "placeId": "ChIJA6EZpBfZUEYRtlYTJYIFKQc",
       "name": "LAGAN AUTOSERVICE - Markström´s Bil & Teknik AB",
@@ -35175,6 +36015,26 @@
       "mapsUri": "https://www.google.com/maps/search/?api=1&query=LAGAN%20AUTOSERVICE%20-%20Markstr%C3%B6m%C2%B4s%20Bil%20%26%20Teknik%20AB&query_place_id=ChIJA6EZpBfZUEYRtlYTJYIFKQc",
       "website": "http://www.laganautoservice.se/",
       "syncedAt": "2026-12-27"
+    },
+    "way/934423195": {
+      "placeId": "ChIJNx6kipen2EcRpnDAIlcoiCY",
+      "name": "A1 mot,tyres&service centre",
+      "rating": 4.8,
+      "reviewCount": 68,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=A1%20mot%2Ctyres%26service%20centre&query_place_id=ChIJNx6kipen2EcRpnDAIlcoiCY",
+      "website": null,
+      "syncedAt": "2026-12-27",
+      "cid": "0x47d8a7978aa41e37:0x2688285722c070a6"
+    },
+    "way/934423196": {
+      "placeId": "ChIJc4-tr_Cn2EcRtGqTU_jzRxg",
+      "name": "Accident Repair Centre",
+      "rating": 4.8,
+      "reviewCount": 6,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Accident%20Repair%20Centre&query_place_id=ChIJc4-tr_Cn2EcRtGqTU_jzRxg",
+      "website": null,
+      "syncedAt": "2026-12-27",
+      "cid": "0x47d8a7f0afad8f73:0x1847f3f853936ab4"
     },
     "way/934929943": {
       "placeId": "ChIJp98kIn2BQUYRrL_oqs1ma1E",
@@ -35247,6 +36107,26 @@
       "mapsUri": "https://www.google.com/maps/search/?api=1&query=Ryds%20Bilglas&query_place_id=ChIJezp-QMhmXkYRX5jFMta3V90",
       "website": "http://www.rydsbilglas.se/?utm_source=Google&utm_medium=Maps&utm_campaign=BackbyVasteras",
       "syncedAt": "2026-12-27"
+    },
+    "way/954584257": {
+      "placeId": "ChIJYeQ3h3whe0gReLAtudXMSEA",
+      "name": "Anfield MOT & Service",
+      "rating": 4.4,
+      "reviewCount": 96,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Anfield%20MOT%20%26%20Service&query_place_id=ChIJYeQ3h3whe0gReLAtudXMSEA",
+      "website": "http://anfieldmotservice.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x487b217c8737e461:0x4048ccd5b92db078"
+    },
+    "way/955232850": {
+      "placeId": "ChIJsfwiUwcIZUgRysGPoFEQZ1A",
+      "name": "Arfon Garage",
+      "rating": 4.9,
+      "reviewCount": 117,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Arfon%20Garage&query_place_id=ChIJsfwiUwcIZUgRysGPoFEQZ1A",
+      "website": null,
+      "syncedAt": "2026-12-27",
+      "cid": "0x486508075322fcb1:0x50671051a08fc1ca"
     },
     "way/955433577": {
       "placeId": "ChIJDd9SSTGDWkYRCYnX-k36o94",
@@ -35356,6 +36236,16 @@
       "website": "https://hafordonsservice.wordpress.com/",
       "syncedAt": "2026-12-27"
     },
+    "way/981319227": {
+      "placeId": "ChIJO4u9_AuYdUgR3-gYfQT-FOI",
+      "name": "Andy Levins Service",
+      "rating": 4.8,
+      "reviewCount": 44,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Andy%20Levins%20Service&query_place_id=ChIJO4u9_AuYdUgR3-gYfQT-FOI",
+      "website": null,
+      "syncedAt": "2026-12-27",
+      "cid": "0x4875980bfcbd8b3b:0xe214fe047d18e8df"
+    },
     "way/982810404": {
       "placeId": "ChIJXae3l0YsgEYRw1lIDg5_k-0",
       "name": "Juuson Auto Oy",
@@ -35400,6 +36290,16 @@
       "mapsUri": "https://www.google.com/maps/search/?api=1&query=Finnvedens%20Bil%20Norrk%C3%B6ping&query_place_id=ChIJa23PhlI6WUYRaRi_fpRk9d4",
       "website": "https://finnvedensbil.se/norrkoping-lindovagen/",
       "syncedAt": "2026-12-27"
+    },
+    "way/993737139": {
+      "placeId": "ChIJi3HsVjUge0gRNMsEX7ubaaA",
+      "name": "Arrow Car Repairs And Mot Ltd",
+      "rating": 4.8,
+      "reviewCount": 231,
+      "mapsUri": "https://www.google.com/maps/search/?api=1&query=Arrow%20Car%20Repairs%20And%20Mot%20Ltd&query_place_id=ChIJi3HsVjUge0gRNMsEX7ubaaA",
+      "website": "https://www.acrliverpool.co.uk/",
+      "syncedAt": "2026-12-27",
+      "cid": "0x487b203556ec718b:0xa0699bbb5f04cb34"
     },
     "way/995142813": {
       "placeId": "ChIJy-FWMKhvRUYRpJ3WpdaEpXY",
