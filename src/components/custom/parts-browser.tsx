@@ -4,6 +4,7 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { rememberCatalogueOpen } from '@/components/custom/catalogue-outbound-link';
+import { GoogleReviewQuotes } from '@/components/custom/google-review-quotes';
 import { useUserLocation } from '@/hooks/use-user-location';
 import type { PartMatch } from '@/lib/discovery/parts';
 import { intlLocale } from '@/lib/intl-locale';
@@ -317,6 +318,17 @@ function PartRow({
                 }`
               : ''}
           </p>
+        ) : null}
+        {product.google ? (
+          <div className="mt-3">
+            <GoogleReviewQuotes
+              items={[]}
+              average={product.google.rating}
+              count={product.google.reviewCount}
+              mapsUri={product.google.mapsUri}
+              compact
+            />
+          </div>
         ) : null}
       </div>
       <div className="flex flex-col items-start gap-2 sm:items-end">

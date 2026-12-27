@@ -31,9 +31,16 @@ export type ListedPart = {
   buyers: Array<'owner' | 'workshop' | 'rider'>;
 };
 
+export type PartGoogleSummary = {
+  rating: number;
+  reviewCount: number;
+  mapsUri: string;
+};
+
 export type PartMatch = ListedPart & {
   nearestStore: PartStore | null;
   nearestKm: number | null;
+  google?: PartGoogleSummary | null;
 };
 
 const KINDS = new Set<PartKind>(['part', 'motorcycle', 'accessory']);

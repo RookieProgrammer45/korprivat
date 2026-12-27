@@ -58,6 +58,16 @@ function googlePublicFields(
   };
 }
 
+function googleReviewQuotes(
+  listingId: string,
+  stored: PublicGoogleReview[] | undefined,
+): PublicGoogleReview[] | undefined {
+  if (stored && stored.length > 0) return stored;
+  const overlay = publishedGooglePlace(listingId)?.reviews ?? [];
+  if (overlay.length > 0) return overlay;
+  return stored;
+}
+
 type PublicInstructorSource = {
   id: string;
   userId: string | null;
@@ -213,6 +223,7 @@ export function toPublicInstructor(
   // Public catalogue never shows the booking-form rate when a website lesson
   // price exists. Checkout still reads the stored rate from the booking path.
   const publicRateSek = prices?.lesson?.priceSek ?? row.hourlyRateSek;
+  const quotes = ownGoogleRating ? googleReviewQuotes(row.id, aggregate.googleReviews) : undefined;
   return {
     id: row.id,
     name: row.name,
@@ -233,7 +244,7 @@ export function toPublicInstructor(
     // Google Maps snapshot: the listing row from the weekly backfill, else the
     // published Maps listing for schools the backfill has not stored yet.
     ...googlePublicFields(row, ownGoogleRating),
-    ...(aggregate.googleReviews ? { googleReviews: aggregate.googleReviews } : {}),
+    ...(quotes ? { googleReviews: quotes } : {}),
     publishedPrices: prices,
     nextSlotAt,
     cancellationPolicyTier:

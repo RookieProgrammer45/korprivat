@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { PartsBrowser } from '@/components/custom/parts-browser';
 import { orderCatalogue } from '@/lib/discovery/catalogue-rank-store';
 import { type PartKind, partSellerCountries, searchParts } from '@/lib/discovery/parts';
+import { publishedGooglePlace } from '@/lib/discovery/published-google';
 import { localePath } from '@/lib/seo/locale-path';
 import { PART_PLACES } from '@/lib/seo/parts-search-path';
 
@@ -64,7 +65,19 @@ export async function PartsCatalogue({
         country: row.sellerCountry,
         checkedAt: row.checkedAt || null,
       }));
-  const products = ordered.slice(0, 60);
+  const products = ordered.slice(0, 60).map((product) => {
+    const place = publishedGooglePlace(product.id);
+    return place
+      ? {
+          ...product,
+          google: {
+            rating: place.rating,
+            reviewCount: place.reviewCount,
+            mapsUri: place.mapsUri,
+          },
+        }
+      : product;
+  });
 
   return (
     <main className="container-page section">

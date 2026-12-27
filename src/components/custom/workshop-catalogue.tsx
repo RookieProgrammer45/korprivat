@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { BusinessLogo } from '@/components/custom/business-logo';
+import { CatalogueGoogleReviews } from '@/components/custom/catalogue-google-reviews';
 import { SCHOOL_LISTING_GRID_CLASS } from '@/components/custom/school-listing-grid';
 import { LocaleLink as Link } from '@/components/locale-link';
 import { publishedLogo } from '@/lib/discovery/business-logos';
@@ -214,14 +215,19 @@ export async function WorkshopCatalogue({
 
 function WorkshopCard({ row }: { row: Workshop }) {
   return (
-    <a
-      href={row.website || row.sourceUrl}
-      target="_blank"
-      rel="noreferrer"
-      className="group block h-full min-w-0 rounded-[1.25rem] outline-none focus-visible:ring-2 focus-visible:ring-foreground/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-    >
-      <WorkshopBody row={row} />
-    </a>
+    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-white shadow-sm transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:rounded-[1.25rem] dark:bg-card">
+      <a
+        href={row.website || row.sourceUrl}
+        target="_blank"
+        rel="noreferrer"
+        className="flex min-w-0 flex-1 flex-col outline-none focus-visible:ring-2 focus-visible:ring-foreground/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      >
+        <WorkshopBody row={row} />
+      </a>
+      <div className="px-3 pb-3 sm:px-4 sm:pb-4">
+        <CatalogueGoogleReviews objectId={row.id} />
+      </div>
+    </article>
   );
 }
 
@@ -229,7 +235,7 @@ async function WorkshopBody({ row }: { row: Workshop }) {
   const t = await getTranslations('workshopPage');
   const address = row.street || row.postcode ? workshopAddress(row) : '';
   return (
-    <article className="flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-white shadow-sm transition-[transform,box-shadow,border-color] duration-200 group-hover:-translate-y-0.5 group-hover:border-foreground/20 group-hover:shadow-md motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 sm:rounded-[1.25rem] dark:bg-card">
+    <>
       <span className="dlu-school-photo dlu-school-photo--compact">
         <BusinessLogo
           src={publishedLogo(row.id)}
@@ -248,6 +254,6 @@ async function WorkshopBody({ row }: { row: Workshop }) {
         </div>
         <p className="text-small text-foreground">{address || t('addressMissing')}</p>
       </div>
-    </article>
+    </>
   );
 }

@@ -4,7 +4,7 @@ vi.mock('server-only', () => ({}));
 vi.mock('@/lib/db', () => ({ prisma: {} }));
 
 import { toPublicInstructor } from '@/lib/business/public-instructor';
-import { publishedGooglePlace } from '@/lib/discovery/published-google';
+import { asPublishedGooglePlace, publishedGooglePlace } from '@/lib/discovery/published-google';
 
 const RINGENS_LISTING = '9c9834f3-6961-421f-9068-646173837471';
 const ISAKS_SCHOOL = 'isaks-trafikskola-ab';
@@ -52,6 +52,86 @@ describe('publishedGooglePlace', () => {
     expect(publishedGooglePlace('')).toBeNull();
     expect(publishedGooglePlace(null)).toBeNull();
   });
+
+  it('returns a Google Maps rating for Swedish catalogue objects', () => {
+    const workshop = publishedGooglePlace('node/2995699851');
+    const dealer = publishedGooglePlace('se-borjessonslastbilar-se');
+    const tires = publishedGooglePlace('se-brandt-car-change');
+    const taxi = publishedGooglePlace('se-kompassen-course');
+    const parking = publishedGooglePlace('se-goteborg-focus');
+    for (const place of [workshop, dealer, tires, taxi, parking]) {
+      expect(place).not.toBeNull();
+      expect(place?.rating).toBeGreaterThanOrEqual(1);
+      expect(place?.rating).toBeLessThanOrEqual(5);
+      expect(place?.reviewCount).toBeGreaterThan(0);
+      expect(place?.mapsUri).toMatch(/^https:\/\/www\.google\.com\/maps\//);
+    }
+  });
+
+  it('returns a Google Maps rating for catalogue objects outside Sweden', () => {
+    const norwayDealer = publishedGooglePlace('no-altamotorsenter-no');
+    const denmarkDealer = publishedGooglePlace('dk-am-dk-greve');
+    const finlandWorkshop = publishedGooglePlace('node/12635902488');
+    const norwayWorkshop = publishedGooglePlace('node/3640858374');
+    for (const place of [norwayDealer, denmarkDealer, finlandWorkshop, norwayWorkshop]) {
+      expect(place).not.toBeNull();
+      expect(place?.rating).toBeGreaterThanOrEqual(1);
+      expect(place?.rating).toBeLessThanOrEqual(5);
+      expect(place?.reviewCount).toBeGreaterThan(0);
+      expect(place?.mapsUri).toMatch(/^https:\/\/www\.google\.com\/maps\//);
+    }
+  });
+});
+
+describe('asPublishedGooglePlace', () => {
+  const mapsUri = 'https://www.google.com/maps/search/?api=1&query=Test&query_place_id=ChIJTest';
+
+  it('keeps quoted Google reviews from the snapshot', () => {
+    const place = asPublishedGooglePlace({
+      placeId: 'ChIJTest',
+      name: 'Test Verkstad',
+      rating: 4.6,
+      reviewCount: 12,
+      mapsUri,
+      website: null,
+      syncedAt: '2026-12-27',
+      reviews: [
+        {
+          id: 'r1',
+          authorName: 'Anna',
+          rating: 5,
+          comment: 'Snabb service',
+          relativeTime: '2 månader sedan',
+        },
+      ],
+    });
+    expect(place?.reviews).toEqual([
+      {
+        id: 'r1',
+        authorName: 'Anna',
+        rating: 5,
+        comment: 'Snabb service',
+        relativeTime: '2 månader sedan',
+      },
+    ]);
+  });
+
+  it('drops review quotes that are missing a comment or a 1–5 rating', () => {
+    const place = asPublishedGooglePlace({
+      placeId: 'ChIJTest',
+      name: 'Test Verkstad',
+      rating: 4.6,
+      reviewCount: 12,
+      mapsUri,
+      website: null,
+      syncedAt: '2026-12-27',
+      reviews: [
+        { id: 'empty', authorName: 'A', rating: 5, comment: '  ', relativeTime: null },
+        { id: 'bad', authorName: 'B', rating: 9, comment: 'Bra', relativeTime: null },
+      ],
+    });
+    expect(place?.reviews).toEqual([]);
+  });
 });
 
 describe('toPublicInstructor Google overlay', () => {
@@ -71,6 +151,37 @@ describe('toPublicInstructor Google overlay', () => {
     expect(row.googleRating).toBe(4.1);
     expect(row.googleReviewCount).toBe(3);
     expect(row.googleMapsUri).toBe('https://maps.google.com/?cid=1');
+  });
+
+  it('fills review quotes from the Maps snapshot when the listing has none stored', () => {
+    const overlay = publishedGooglePlace(RINGENS_LISTING);
+    const row = toPublicInstructor(
+      {
+        id: RINGENS_LISTING,
+        userId: null,
+        name: 'Ringens Bilskola',
+        city: 'Stockholm',
+        serviceArea: null,
+        categories: ['B'],
+        hourlyRateSek: 0,
+        bio: '',
+        photoUrl: '',
+        englishSpeaking: false,
+        cancellationPolicyTier: null,
+        bookingMode: null,
+        providerRole: 'SCHOOL',
+        googleRating: null,
+        googleReviewCount: null,
+        googleMapsUri: null,
+      },
+      {
+        verificationStatus: 'unverified',
+        reviewSummary: { count: 0, averageRating: null },
+        googleReviews: [],
+      },
+      null,
+    );
+    expect(row.googleReviews).toEqual(overlay?.reviews ?? []);
   });
 });
 

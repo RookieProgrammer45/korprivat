@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { BusinessLogo } from '@/components/custom/business-logo';
+import { CatalogueGoogleReviews } from '@/components/custom/catalogue-google-reviews';
 import { CatalogueOutboundLink } from '@/components/custom/catalogue-outbound-link';
 import { SCHOOL_LISTING_GRID_CLASS } from '@/components/custom/school-listing-grid';
 import { TireLocation } from '@/components/custom/tire-location';
@@ -211,13 +212,13 @@ async function TireCard({ row, locale }: { row: PublishedTire; locale: string })
   const place = row.place || t(`countries.${row.country}`);
 
   return (
-    <CatalogueOutboundLink
-      catalogue="tire"
-      itemId={row.id}
-      href={row.sourceUrl}
-      className="group block h-full min-w-0 rounded-[1.25rem] outline-none focus-visible:ring-2 focus-visible:ring-foreground/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-    >
-      <article className="flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-white shadow-sm transition-[transform,box-shadow,border-color] duration-200 group-hover:-translate-y-0.5 group-hover:border-foreground/20 group-hover:shadow-md motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 sm:rounded-[1.25rem] dark:bg-card">
+    <article className="flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-white shadow-sm transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:rounded-[1.25rem] dark:bg-card">
+      <CatalogueOutboundLink
+        catalogue="tire"
+        itemId={row.id}
+        href={row.sourceUrl}
+        className="flex min-w-0 flex-1 flex-col outline-none focus-visible:ring-2 focus-visible:ring-foreground/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      >
         <span className="dlu-school-photo dlu-school-photo--compact">
           <BusinessLogo
             src={publishedLogo(row.id)}
@@ -251,7 +252,10 @@ async function TireCard({ row, locale }: { row: PublishedTire; locale: string })
             <p className="text-[11px] text-muted-foreground sm:text-small">{t('source')}</p>
           </div>
         </div>
-      </article>
-    </CatalogueOutboundLink>
+      </CatalogueOutboundLink>
+      <div className="px-3 pb-3 sm:px-4 sm:pb-4">
+        <CatalogueGoogleReviews objectId={row.id} />
+      </div>
+    </article>
   );
 }

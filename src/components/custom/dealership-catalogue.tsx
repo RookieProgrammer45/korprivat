@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { BusinessLogo } from '@/components/custom/business-logo';
+import { CatalogueGoogleReviews } from '@/components/custom/catalogue-google-reviews';
 import { CatalogueOutboundLink } from '@/components/custom/catalogue-outbound-link';
 import { Button } from '@/components/ui/button';
 import { dealerListingHref } from '@/lib/contact/claim-listing';
@@ -277,6 +278,7 @@ export async function DealershipCatalogue({
                     <h3 className="truncate font-display text-h4 font-normal tracking-tight">
                       {dealer.name}
                     </h3>
+                    <CatalogueGoogleReviews objectId={dealer.id} />
                   </div>
                 </div>
                 <div className="flex shrink-0 items-center gap-3">
@@ -366,7 +368,8 @@ function CarCard({
           </p>
         </div>
       </CatalogueOutboundLink>
-      <div className="px-4 pb-4">
+      <div className="grid gap-3 px-4 pb-4">
+        <CatalogueGoogleReviews objectId={car.dealerId} />
         <Button asChild variant="outline" size="sm">
           <Link href={claimHref} aria-label={claimAria}>
             {claimLabel}

@@ -31,6 +31,25 @@ UNMATCHED_PATH = ROOT / "data/school-prices/unmatched-listings.json"
 SHARED_PATH = ROOT / "data/google-reviews/shared-places.json"
 PLACES_PATH = ROOT / "data/google-reviews/published-places.json"
 LOGO_PATH = ROOT / "data/business-logos/logos.json"
+WORKSHOP_COUNTRIES = ("SE", "NO", "FI", "DK", "IS")
+MAPS_LOCALE = {
+    "SE": ("sv", "se", "sv-SE,sv;q=0.9"),
+    "NO": ("no", "no", "nb-NO,nb;q=0.9"),
+    "DK": ("da", "dk", "da-DK,da;q=0.9"),
+    "FI": ("fi", "fi", "fi-FI,fi;q=0.9"),
+    "IS": ("is", "is", "is-IS,is;q=0.9"),
+    "NL": ("nl", "nl", "nl-NL,nl;q=0.9"),
+    "DE": ("de", "de", "de-DE,de;q=0.9"),
+    "GB": ("en", "uk", "en-GB,en;q=0.9"),
+    "ES": ("es", "es", "es-ES,es;q=0.9"),
+    "AU": ("en", "au", "en-AU,en;q=0.9"),
+    "US": ("en", "us", "en-US,en;q=0.9"),
+    "FR": ("fr", "fr", "fr-FR,fr;q=0.9"),
+}
+REVIEW_WORDS = (
+    "recensioner|reviews|anmeldelser|vurderinger|arvostelua|arvostelut|"
+    "rezensionen|bewertungen|recensies|reseñas|avis|recensioni|omdömen"
+)
 UA = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
@@ -85,7 +104,9 @@ def compact(name: str) -> str:
         "malmo",
     ):
         folded = folded.replace(stop, "")
-    return folded.rstrip("abs")
+    if folded.endswith("ab") and len(folded) > 4:
+        folded = folded[:-2]
+    return folded
 
 
 def names_match(ours: str, google: str) -> bool:
@@ -109,6 +130,112 @@ def names_match(ours: str, google: str) -> bool:
         return ascii_fold(ours).lower() in google_fold or google_fold in ascii_fold(ours).lower()
     google_tokens = tokens(google)
     return bool(ours_tokens & google_tokens) or any(token in google_fold for token in ours_tokens)
+
+
+def catalogue_targets() -> list[dict[str, str]]:
+    """Catalogue objects keyed the same way the UI looks them up."""
+    rows: list[dict[str, str]] = []
+    seen: set[str] = set()
+
+    def add(
+        listing_id: str,
+        name: str,
+        city: str,
+        hint: str = "",
+        country: str = "SE",
+    ) -> None:
+        if listing_id in seen or not listing_id or not name:
+            return
+        seen.add(listing_id)
+        rows.append(
+            {
+                "listingId": listing_id,
+                "schoolId": listing_id,
+                "name": name,
+                "city": city,
+                "hint": hint,
+                "country": country,
+            }
+        )
+
+    for country in WORKSHOP_COUNTRIES:
+        path = ROOT / "data/workshops" / f"{country}.json"
+        if not path.exists():
+            continue
+        workshops = json.loads(path.read_text())
+        for row in workshops.get("rows") or []:
+            if not isinstance(row, dict):
+                continue
+            listing_id = row.get("id")
+            name = row.get("name")
+            city = row.get("city") or ""
+            street = row.get("street") or ""
+            if isinstance(listing_id, str) and isinstance(name, str):
+                add(
+                    listing_id,
+                    name,
+                    city if isinstance(city, str) else "",
+                    street if isinstance(street, str) else "",
+                    country,
+                )
+
+    dealers_payload = json.loads((ROOT / "data/dealerships/dealerships.json").read_text())
+    for row in dealers_payload.get("dealers") or []:
+        if not isinstance(row, dict):
+            continue
+        listing_id = row.get("id")
+        name = row.get("name")
+        city = row.get("city") or ""
+        country = row.get("country") if isinstance(row.get("country"), str) else "SE"
+        if isinstance(listing_id, str) and isinstance(name, str):
+            add(listing_id, name, city if isinstance(city, str) else "", "", country)
+
+    price_files = (
+        ("data/inspections/published.json", "provider", "place"),
+        ("data/tires/published.json", "provider", "place"),
+        ("data/taxi-training/published.json", "provider", "place"),
+        ("data/leasing/published.json", "provider", "place"),
+        ("data/parking/published.json", "spot", "city"),
+    )
+    for relative, name_key, place_key in price_files:
+        payload = json.loads((ROOT / relative).read_text())
+        for row in payload.get("rows") or []:
+            if not isinstance(row, dict):
+                continue
+            listing_id = row.get("id")
+            name = row.get(name_key)
+            city = row.get(place_key) or row.get("place") or row.get("city") or ""
+            country = row.get("country") if isinstance(row.get("country"), str) else "SE"
+            hint = row.get("provider") if relative.endswith("parking/published.json") else ""
+            if isinstance(listing_id, str) and isinstance(name, str):
+                add(
+                    listing_id,
+                    name,
+                    city if isinstance(city, str) else "",
+                    hint if isinstance(hint, str) else "",
+                    country,
+                )
+
+    parts = json.loads((ROOT / "data/parts/products.json").read_text())
+    for row in parts.get("products") or []:
+        if not isinstance(row, dict):
+            continue
+        listing_id = row.get("id")
+        seller = row.get("sellerName")
+        stores = row.get("stores") if isinstance(row.get("stores"), list) else []
+        store = next((item for item in stores if isinstance(item, dict)), None)
+        country = (
+            row.get("sellerCountry")
+            if isinstance(row.get("sellerCountry"), str)
+            else (store.get("country") if isinstance(store, dict) else "SE")
+        )
+        city = ""
+        if isinstance(store, dict) and isinstance(store.get("city"), str):
+            city = store["city"]
+        if isinstance(listing_id, str) and isinstance(seller, str) and isinstance(country, str):
+            add(listing_id, seller, city, "", country)
+
+    return rows
 
 
 def listing_targets() -> list[dict[str, str]]:
@@ -164,13 +291,14 @@ def shared_listing_ids() -> set[str]:
     return ids
 
 
-def fetch_maps(query: str) -> str:
-    url = "https://www.google.com/search?tbm=map&hl=sv&gl=se&q=" + quote(query)
+def fetch_maps(query: str, country: str = "SE") -> str:
+    hl, gl, accept = MAPS_LOCALE.get(country.upper(), ("en", country.lower(), "en;q=0.9"))
+    url = f"https://www.google.com/search?tbm=map&hl={hl}&gl={gl}&q=" + quote(query)
     request = Request(
         url,
         headers={
             "User-Agent": UA,
-            "Accept-Language": "sv-SE,sv;q=0.9",
+            "Accept-Language": accept,
             "Accept": "*/*",
         },
     )
@@ -186,9 +314,9 @@ def parse_maps(raw: str) -> dict[str, object] | None:
         blob = text
     place_match = re.search(r"placeid=([A-Za-z0-9_-]+)", blob)
     review_match = re.search(
-        r'"(\d+)\s+recensioner".{0,240}?([0-9](?:[.,][0-9])?),\s*(\d+)',
+        rf'"(\d+)\s+(?:{REVIEW_WORDS})".{{0,1200}}?([0-9](?:[.,][0-9])?),\s*(\d+)',
         blob,
-        re.S,
+        re.S | re.I,
     )
     name_match = re.search(r'"(0x[0-9a-f]+:0x[0-9a-f]+)"\s*,\s*"([^"]+)"', blob)
     site_match = re.search(
@@ -246,10 +374,19 @@ def maps_uri(name: str, place_id: str) -> str:
     )
 
 
-def lookup(name: str, city: str) -> dict[str, object] | None:
-    query = f"{name} {city}".strip()
+def search_name(name: str) -> str:
+    return name.split(",")[0].strip()
+
+
+def lookup(name: str, city: str, hint: str = "", country: str = "SE") -> dict[str, object] | None:
+    short = search_name(name)
+    query = f"{short} {city}".strip()
+    if not city and hint:
+        query = f"{short} {hint}".strip()
+    elif hint and hint.lower() not in query.lower():
+        query = f"{short} {hint} {city}".strip()
     try:
-        raw = fetch_maps(query)
+        raw = fetch_maps(query, country)
     except Exception as error:
         print("maps fail", query, error, flush=True)
         return None
@@ -257,7 +394,7 @@ def lookup(name: str, city: str) -> dict[str, object] | None:
     if not parsed:
         return None
     google_name = str(parsed["name"])
-    if not names_match(name, google_name):
+    if not names_match(short, google_name) and not names_match(name, google_name):
         print("skip name", name, "!=", google_name, flush=True)
         return None
     if city and ascii_fold(city).lower() not in ascii_fold(raw).lower():
@@ -273,7 +410,8 @@ def write_places(by_listing: dict[str, dict[str, object]]) -> None:
         "meta": {
             "collectedAt": date.today().isoformat(),
             "note": (
-                "Google Maps public listing: rating, review count and Maps link. "
+                "Google Maps public listing: rating, review count, Maps link, "
+                "and quoted reviews when Google returned them. "
                 "Identification only. Not a DriveLinkUp endorsement."
             ),
         },
@@ -283,8 +421,11 @@ def write_places(by_listing: dict[str, dict[str, object]]) -> None:
 
 
 def drop_shared(by_listing: dict[str, dict[str, object]], targets: list[dict[str, str]]) -> None:
+    school_ids = {row["listingId"] for row in targets}
     by_place: dict[str, list[str]] = {}
     for listing_id, row in by_listing.items():
+        if listing_id not in school_ids:
+            continue
         place_id = str(row.get("placeId") or "")
         if place_id:
             by_place.setdefault(place_id, []).append(listing_id)
@@ -335,20 +476,40 @@ def drop_shared(by_listing: dict[str, dict[str, object]], targets: list[dict[str
 
 def main() -> None:
     hidden = shared_listing_ids()
-    targets = listing_targets()
+    school_rows = listing_targets()
+    school_ids = {row["listingId"] for row in school_rows}
+    targets = school_rows + catalogue_targets()
     existing = json.loads(PLACES_PATH.read_text()).get("byListingId") or {}
     by_listing: dict[str, dict[str, object]] = {
         key: value for key, value in existing.items() if isinstance(value, dict)
     }
     websites: dict[str, list[str]] = {}
-    print(f"google listings {len(targets)} already {len(by_listing)} hidden {len(hidden)}", flush=True)
+    lookup_cache: dict[str, dict[str, object] | None] = {}
+    print(
+        f"google listings {len(school_rows)} catalogues {len(targets) - len(school_rows)} "
+        f"already {len(by_listing)} hidden {len(hidden)}",
+        flush=True,
+    )
     for index, row in enumerate(targets, start=1):
         listing_id = row["listingId"]
         if listing_id in hidden or listing_id in by_listing:
             continue
-        parsed = lookup(row["name"], row["city"])
+        cache_key = (
+            f"{row['name']}|{row['city']}|{row.get('hint', '')}|{row.get('country', 'SE')}"
+        )
+        if cache_key in lookup_cache:
+            parsed = lookup_cache[cache_key]
+        else:
+            parsed = lookup(
+                row["name"],
+                row["city"],
+                row.get("hint", ""),
+                row.get("country", "SE"),
+            )
+            lookup_cache[cache_key] = parsed
+            time.sleep(0.55)
         if parsed:
-            by_listing[listing_id] = {
+            stored = {
                 "placeId": parsed["placeId"],
                 "name": parsed["name"],
                 "rating": parsed["rating"],
@@ -358,8 +519,12 @@ def main() -> None:
                 "syncedAt": parsed["syncedAt"],
                 "cid": parsed.get("cid"),
             }
+            reviews = parsed.get("reviews")
+            if isinstance(reviews, list) and reviews:
+                stored["reviews"] = reviews
+            by_listing[listing_id] = stored
             website = parsed.get("website")
-            if isinstance(website, str) and website.startswith("http"):
+            if listing_id in school_ids and isinstance(website, str) and website.startswith("http"):
                 websites.setdefault(website, [])
                 for key in (listing_id, row["schoolId"]):
                     if key not in websites[website]:
@@ -367,8 +532,7 @@ def main() -> None:
         if index % 25 == 0:
             write_places(by_listing)
             print(f"google {index}/{len(targets)} stored {len(by_listing)}", flush=True)
-        time.sleep(0.55)
-    drop_shared(by_listing, targets)
+    drop_shared(by_listing, school_rows)
     for row in by_listing.values():
         row.pop("cid", None)
     write_places(by_listing)
@@ -379,6 +543,8 @@ def main() -> None:
     if not isinstance(by_key, dict):
         by_key = {}
     for listing_id, row in by_listing.items():
+        if listing_id not in school_ids:
+            continue
         website = row.get("website")
         if isinstance(website, str) and website.startswith("http"):
             websites.setdefault(website, [])
