@@ -4,6 +4,7 @@ import { isProviderActivated } from '@/lib/business/provider-activation';
 import { prisma } from '@/lib/db';
 import { publishedLogo } from '@/lib/discovery/business-logos';
 import { hasOwnGoogleRating } from '@/lib/discovery/google-rating-match';
+import { publishedGooglePlace } from '@/lib/discovery/published-google';
 import {
   hasWebsitePrice,
   publishedInbox,
@@ -34,6 +35,26 @@ export type PublicInstructorAggregate = {
 };
 
 const MAX_PUBLIC_GOOGLE_REVIEWS = 5;
+
+function googlePublicFields(
+  row: Pick<PublicInstructorSource, 'id' | 'googleRating' | 'googleReviewCount' | 'googleMapsUri'>,
+  ownGoogleRating: boolean,
+): {
+  googleRating: number | null;
+  googleReviewCount: number | null;
+  googleMapsUri: string | null;
+} {
+  if (!ownGoogleRating) {
+    return { googleRating: null, googleReviewCount: null, googleMapsUri: null };
+  }
+  const overlay = publishedGooglePlace(row.id);
+  const hasStoredRating = row.googleRating != null && row.googleReviewCount != null;
+  return {
+    googleRating: hasStoredRating ? (row.googleRating ?? null) : (overlay?.rating ?? null),
+    googleReviewCount: hasStoredRating ? (row.googleReviewCount ?? null) : (overlay?.reviewCount ?? null),
+    googleMapsUri: row.googleMapsUri ?? overlay?.mapsUri ?? null,
+  };
+}
 
 type PublicInstructorSource = {
   id: string;
@@ -207,10 +228,9 @@ export function toPublicInstructor(
     languages: row.englishSpeaking === true ? (['sv', 'en'] as const) : (['sv'] as const),
     verificationStatus: aggregate.verificationStatus,
     reviewSummary: aggregate.reviewSummary,
-    // Google Places snapshot (cached; the backfill job refreshes weekly).
-    googleRating: ownGoogleRating ? (row.googleRating ?? null) : null,
-    googleReviewCount: ownGoogleRating ? (row.googleReviewCount ?? null) : null,
-    googleMapsUri: ownGoogleRating ? (row.googleMapsUri ?? null) : null,
+    // Google Maps snapshot: the listing row from the weekly backfill, else the
+    // published Maps listing for schools the backfill has not stored yet.
+    ...googlePublicFields(row, ownGoogleRating),
     ...(aggregate.googleReviews ? { googleReviews: aggregate.googleReviews } : {}),
     publishedPrices: prices,
     nextSlotAt,

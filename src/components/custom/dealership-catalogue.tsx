@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { getLocale, getTranslations } from 'next-intl/server';
+import { BusinessLogo } from '@/components/custom/business-logo';
 import { CatalogueOutboundLink } from '@/components/custom/catalogue-outbound-link';
 import { Button } from '@/components/ui/button';
 import { dealerListingHref } from '@/lib/contact/claim-listing';
@@ -265,11 +266,18 @@ export async function DealershipCatalogue({
                 key={dealer.id}
                 className="flex min-w-0 items-center justify-between gap-4 rounded-[1.25rem] border border-border bg-card p-4"
               >
-                <div className="min-w-0">
-                  <p className="truncate text-small text-muted-foreground">{dealer.city}</p>
-                  <h3 className="truncate font-display text-h4 font-normal tracking-tight">
-                    {dealer.name}
-                  </h3>
+                <div className="flex min-w-0 items-center gap-3">
+                  <BusinessLogo
+                    src={dealer.logoUrl}
+                    fallback={dealer.name.slice(0, 1)}
+                    className="size-12 shrink-0 rounded-xl border border-border"
+                  />
+                  <div className="min-w-0">
+                    <p className="truncate text-small text-muted-foreground">{dealer.city}</p>
+                    <h3 className="truncate font-display text-h4 font-normal tracking-tight">
+                      {dealer.name}
+                    </h3>
+                  </div>
                 </div>
                 <div className="flex shrink-0 items-center gap-3">
                   <Button asChild variant="outline" size="sm">

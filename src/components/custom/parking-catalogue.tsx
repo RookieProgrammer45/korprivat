@@ -1,8 +1,10 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
+import { BusinessLogo } from '@/components/custom/business-logo';
 import { CatalogueOutboundLink } from '@/components/custom/catalogue-outbound-link';
 import { SCHOOL_LISTING_GRID_CLASS } from '@/components/custom/school-listing-grid';
 import { LocaleLink as Link } from '@/components/locale-link';
+import { publishedLogo } from '@/lib/discovery/business-logos';
 import {
   groupParkingByCurrency,
   type ParkingFilters,
@@ -160,9 +162,11 @@ async function ParkingCard({ row, locale }: { row: PublishedParking; locale: str
     >
       <article className="flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-white shadow-sm transition-[transform,box-shadow,border-color] duration-200 group-hover:-translate-y-0.5 group-hover:border-foreground/20 group-hover:shadow-md motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 sm:rounded-[1.25rem] dark:bg-card">
         <span className="dlu-school-photo dlu-school-photo--compact">
-          <span className="flex h-full items-center justify-center font-display text-lg font-normal text-foreground">
-            {row.spot.slice(0, 1)}
-          </span>
+          <BusinessLogo
+            src={publishedLogo(row.id)}
+            fallback={row.spot.slice(0, 1)}
+            className="h-full w-full"
+          />
         </span>
         <div className="flex flex-1 flex-col gap-2 p-3 sm:gap-2.5 sm:p-4">
           <div className="min-w-0">
