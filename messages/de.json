@@ -54,7 +54,7 @@
       "parking": "Parken",
       "sellCar": "Auto verkaufen",
       "workshops": "Werkstätten",
-    "schoolPlaces": "Fahrschulen"
+      "schoolPlaces": "Fahrschulen"
     },
     "language": {
       "sv": "Svenska",
@@ -111,6 +111,8 @@
   },
   "landing": {
     "contactPage": {
+      "getListedPrefill": "I would like my business listed on DriveLinkUp.\n\nBusiness:\nTown:\nWebsite:\nWhat we do:\nPrice:",
+      "getListedPrefillNamed": "We run {name} and would like to be listed on DriveLinkUp.\n\nTown:\nWebsite:\nWhat we do:\nPrice:",
       "eyebrow": "Support",
       "headingLead": "Wie können wir helfen",
       "headingAccent": "heute?",
@@ -162,6 +164,10 @@
         {
           "title": "Autohaus listen oder aktualisieren",
           "description": "Sie betreiben ein Autohaus und möchten, dass DriveLinkUp den Eintrag ergänzt oder korrigiert."
+        },
+        {
+          "title": "Get my business listed",
+          "description": "Do you run a driving school or a car workshop? Tell us the name, where you are and which services you carry, and we will add you."
         }
       ],
       "submit": "An Support senden",
@@ -1097,21 +1103,18 @@
     "divider": {
       "or": "or"
     },
-    "visual": {
-      "label": "Fahrstunden",
-      "role": "Karussell",
-      "goTo": "Foto {n} anzeigen",
-      "lessonAlt": "Ein Fahrer am Steuer auf einer Abendstraße",
-      "schoolAlt": "{name} in {city}"
-    },
     "signIn": {
-      "title": "Log in",
-      "subtitle": "Welcome back to DriveLinkUp.",
+      "title": "Bei DriveLinkUp anmelden",
+      "subtitle": "Willkommen zurück. Melde dich mit derselben E-Mail an, mit der du das Konto erstellt hast.",
       "submit": "Continue",
       "submitting": "Signing in…",
       "forgotPassword": "Forgot password?",
       "switchToSignupLead": "Don't have an account?",
       "switchToSignup": "Sign up",
+      "ownerTitle": "Do you run a business?",
+      "ownerBody": "Accounts are for learners. We add driving schools and workshops ourselves, so every business is reviewed before it appears.",
+      "getListed": "Get my business listed",
+      "getListedNote": "We read every request and get back to you if we need more.",
       "fields": {
         "emailLabel": "E-Mail",
         "emailPlaceholder": "you@example.com",
@@ -1121,11 +1124,6 @@
       "errors": {
         "invalidCredentials": "Email or password didn't match. Try again.",
         "generic": "Could not sign in. Please try again."
-      },
-      "visual": {
-        "label": "Schools in the directory",
-        "fallbackAlt": "Ein Fahrer am Steuer auf einer Abendstraße",
-        "schoolAlt": "{name} in {city}"
       }
     },
     "forgotPassword": {

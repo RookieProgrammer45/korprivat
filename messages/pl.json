@@ -111,6 +111,8 @@
   },
   "landing": {
     "contactPage": {
+      "getListedPrefill": "I would like my business listed on DriveLinkUp.\n\nBusiness:\nTown:\nWebsite:\nWhat we do:\nPrice:",
+      "getListedPrefillNamed": "We run {name} and would like to be listed on DriveLinkUp.\n\nTown:\nWebsite:\nWhat we do:\nPrice:",
       "eyebrow": "Wsparcie",
       "headingLead": "Jak możemy pomóc",
       "headingAccent": "dziś?",
@@ -162,6 +164,10 @@
         {
           "title": "Dodaj lub zaktualizuj salon",
           "description": "Prowadzisz salon samochodowy i chcesz, aby DriveLinkUp dodał lub poprawił ogłoszenie."
+        },
+        {
+          "title": "Get my business listed",
+          "description": "Do you run a driving school or a car workshop? Tell us the name, where you are and which services you carry, and we will add you."
         }
       ],
       "submit": "Wyślij do wsparcia",
@@ -1097,21 +1103,18 @@
     "divider": {
       "or": "or"
     },
-    "visual": {
-      "label": "Lekcje jazdy",
-      "role": "karuzela",
-      "goTo": "Pokaż zdjęcie {n}",
-      "lessonAlt": "Kierowca trzymający kierownicę na drodze o zmierzchu",
-      "schoolAlt": "{name} w {city}"
-    },
     "signIn": {
-      "title": "Log in",
-      "subtitle": "Welcome back to DriveLinkUp.",
+      "title": "Zaloguj się do DriveLinkUp",
+      "subtitle": "Witamy ponownie. Zaloguj się tym samym e-mailem, którego użyto do utworzenia konta.",
       "submit": "Continue",
       "submitting": "Signing in…",
       "forgotPassword": "Forgot password?",
       "switchToSignupLead": "Don't have an account?",
       "switchToSignup": "Sign up",
+      "ownerTitle": "Do you run a business?",
+      "ownerBody": "Accounts are for learners. We add driving schools and workshops ourselves, so every business is reviewed before it appears.",
+      "getListed": "Get my business listed",
+      "getListedNote": "We read every request and get back to you if we need more.",
       "fields": {
         "emailLabel": "E-mail",
         "emailPlaceholder": "you@example.com",
@@ -1121,11 +1124,6 @@
       "errors": {
         "invalidCredentials": "Email or password didn't match. Try again.",
         "generic": "Could not sign in. Please try again."
-      },
-      "visual": {
-        "label": "Schools in the directory",
-        "fallbackAlt": "Kierowca trzymający kierownicę na drodze o zmierzchu",
-        "schoolAlt": "{name} in {city}"
       }
     },
     "forgotPassword": {
@@ -3927,7 +3925,11 @@
         "Szkoła jest właścicielem swoich danych. Odznaka pojawia się tylko wtedy, gdy sprawdzenie jest zapisane.",
         "Bezpłatnie. Płacisz cenę szkoły."
       ],
-      "facts": ["Założono w 2026", "Stockholm, Szwecja", "Najpierw Szwecja"],
+      "facts": [
+        "Założono w 2026",
+        "Stockholm, Szwecja",
+        "Najpierw Szwecja"
+      ],
       "closing": "Jesteśmy młodą firmą. Pierwsze szkoły są właśnie wpisywane, a gdy napiszesz, odpowiada człowiek."
     },
     "promise": {

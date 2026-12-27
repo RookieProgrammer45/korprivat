@@ -50,3 +50,13 @@ export function dealerListingHref(input?: { name?: string }): string {
   if (name) params.set('dealer', name);
   return `/contact?${params.toString()}`;
 }
+
+// One entry point for a business that wants to be listed: a driving school, a
+// workshop, or anything else. Accounts are for learners only, so this opens the
+// contact form and a person adds the listing by hand.
+export function getListedHref(input?: { name?: string }): string {
+  const params = new URLSearchParams({ topic: 'get_listed' });
+  const name = parseClaimSchoolName(input?.name);
+  if (name) params.set('business', name);
+  return `/contact?${params.toString()}`;
+}

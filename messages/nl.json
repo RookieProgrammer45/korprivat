@@ -54,7 +54,7 @@
       "parking": "Parkeren",
       "sellCar": "Auto verkopen",
       "workshops": "Werkplaatsen",
-    "schoolPlaces": "Rijscholen"
+      "schoolPlaces": "Rijscholen"
     },
     "language": {
       "sv": "Svenska",
@@ -111,6 +111,8 @@
   },
   "landing": {
     "contactPage": {
+      "getListedPrefill": "I would like my business listed on DriveLinkUp.\n\nBusiness:\nTown:\nWebsite:\nWhat we do:\nPrice:",
+      "getListedPrefillNamed": "We run {name} and would like to be listed on DriveLinkUp.\n\nTown:\nWebsite:\nWhat we do:\nPrice:",
       "eyebrow": "Support",
       "headingLead": "Hoe kunnen we helpen",
       "headingAccent": "vandaag?",
@@ -162,6 +164,10 @@
         {
           "title": "Autodealer vermelden of bijwerken",
           "description": "U hebt een autodealer en wilt dat DriveLinkUp de vermelding toevoegt of corrigeert."
+        },
+        {
+          "title": "Get my business listed",
+          "description": "Do you run a driving school or a car workshop? Tell us the name, where you are and which services you carry, and we will add you."
         }
       ],
       "submit": "Verstuur naar support",
@@ -1097,21 +1103,18 @@
     "divider": {
       "or": "or"
     },
-    "visual": {
-      "label": "Rijlessen",
-      "role": "carrousel",
-      "goTo": "Toon foto {n}",
-      "lessonAlt": "Een bestuurder die het stuur vasthoudt op een weg in de schemering",
-      "schoolAlt": "{name} in {city}"
-    },
     "signIn": {
-      "title": "Log in",
-      "subtitle": "Welcome back to DriveLinkUp.",
+      "title": "Inloggen bij DriveLinkUp",
+      "subtitle": "Welkom terug. Log in met hetzelfde e-mailadres als waarmee je het account hebt gemaakt.",
       "submit": "Continue",
       "submitting": "Signing in…",
       "forgotPassword": "Forgot password?",
       "switchToSignupLead": "Don't have an account?",
       "switchToSignup": "Sign up",
+      "ownerTitle": "Do you run a business?",
+      "ownerBody": "Accounts are for learners. We add driving schools and workshops ourselves, so every business is reviewed before it appears.",
+      "getListed": "Get my business listed",
+      "getListedNote": "We read every request and get back to you if we need more.",
       "fields": {
         "emailLabel": "E-mail",
         "emailPlaceholder": "you@example.com",
@@ -1121,11 +1124,6 @@
       "errors": {
         "invalidCredentials": "Email or password didn't match. Try again.",
         "generic": "Could not sign in. Please try again."
-      },
-      "visual": {
-        "label": "Schools in the directory",
-        "fallbackAlt": "Een bestuurder die het stuur vasthoudt op een weg in de schemering",
-        "schoolAlt": "{name} in {city}"
       }
     },
     "forgotPassword": {

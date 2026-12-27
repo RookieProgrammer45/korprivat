@@ -14,6 +14,7 @@ import { ContactDirectoryCtas } from '@/components/custom/contact-directory-ctas
 import { ContactFlow } from '@/components/custom/contact-flow';
 import { parseClaimListingPath, parseClaimSchoolName } from '@/lib/contact/claim-listing';
 import { resolveContactTopic } from '@/lib/contact/schema';
+import { stockholmListedSchoolCount } from '@/lib/contact/stockholm-listed-count';
 import { publicAlternatesFor } from '@/lib/seo/alternates';
 import { siteUrl } from '@/lib/site';
 
@@ -34,6 +35,7 @@ interface ContactPageProps {
     school?: string | string[];
     listing?: string | string[];
     dealer?: string | string[];
+    business?: string | string[];
   }>;
 }
 
@@ -48,8 +50,11 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
   const schoolName = parseClaimSchoolName(firstParam(params.school));
   const listingPath = parseClaimListingPath(firstParam(params.listing));
   const dealerName = parseClaimSchoolName(firstParam(params.dealer));
+  const businessName = parseClaimSchoolName(firstParam(params.business));
   const tClaim = await getTranslations('schoolContact');
   const tDealer = await getTranslations('dealershipsPage');
+  const tListed = await getTranslations('landing.contactPage');
+  const stockholmCount = await stockholmListedSchoolCount();
   const initialMessage =
     schoolName && listingPath
       ? tClaim('claimPrefill', { name: schoolName, listing: `${siteUrl}${listingPath}` })
@@ -59,12 +64,16 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
           ? tDealer('claimPrefill', { name: dealerName })
           : initialTopic === 'list_dealer'
             ? tDealer('listPrefill')
-            : null;
+            : initialTopic === 'get_listed'
+              ? businessName
+                ? tListed('getListedPrefillNamed', { name: businessName })
+                : tListed('getListedPrefill')
+              : null;
 
   return (
     <main className="container-page section w-full min-w-0">
       <div className="flex w-full min-w-0 flex-col gap-8">
-        <ContactDirectoryCtas />
+        <ContactDirectoryCtas stockholmCount={stockholmCount} />
         <ContactFlow initialTopic={initialTopic} initialMessage={initialMessage} />
       </div>
     </main>

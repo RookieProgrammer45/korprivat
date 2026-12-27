@@ -25,6 +25,7 @@ export const CONTACT_TOPICS = [
   'other',
   'claim_listing',
   'list_dealer',
+  'get_listed',
 ] as const;
 
 export type ContactTopic = (typeof CONTACT_TOPICS)[number];
@@ -48,6 +49,12 @@ const TOPIC_URL_ALIASES: Record<string, ContactTopic> = {
   dealer: 'list_dealer',
   dealership: 'list_dealer',
   'list-dealer': 'list_dealer',
+  workshop: 'get_listed',
+  'list-workshop': 'get_listed',
+  bilverkstad: 'get_listed',
+  'list-school': 'get_listed',
+  trafikskola: 'get_listed',
+  'get-listed': 'get_listed',
 };
 
 export function resolveContactTopic(raw: string | null | undefined): ContactTopic | null {
@@ -79,6 +86,10 @@ export const CONTACT_TOPIC_LABELS: Record<ContactTopic, { en: string; sv: string
   list_dealer: {
     en: 'List or update a dealership',
     sv: 'Lista eller uppdatera en bilhandel',
+  },
+  get_listed: {
+    en: 'Get my business listed',
+    sv: 'Få min verksamhet listad',
   },
 };
 

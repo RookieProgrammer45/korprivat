@@ -111,6 +111,8 @@
   },
   "landing": {
     "contactPage": {
+      "getListedPrefill": "Jag vill få min verksamhet listad på DriveLinkUp.\n\nFöretag:\nOrt:\nWebbplats:\nVad vi gör:\nPris:",
+      "getListedPrefillNamed": "Vi driver {name} och vill bli listade på DriveLinkUp.\n\nOrt:\nWebbplats:\nVad vi gör:\nPris:",
       "eyebrow": "Support",
       "headingLead": "Hur kan vi hjälpa",
       "headingAccent": "dig idag?",
@@ -162,6 +164,10 @@
         {
           "title": "Lista eller uppdatera en bilhandel",
           "description": "Du driver en bilhandel och vill att DriveLinkUp ska lägga till eller rätta annonsen."
+        },
+        {
+          "title": "Få min verksamhet listad",
+          "description": "Driver du en trafikskola eller en bilverkstad? Berätta vad verksamheten heter, var den ligger, vad ni tar betalt och vilka tjänster ni har, så lägger vi in er."
         }
       ],
       "submit": "Skicka till support",
@@ -1097,21 +1103,18 @@
     "divider": {
       "or": "eller"
     },
-    "visual": {
-      "label": "Körlektioner",
-      "role": "karusell",
-      "goTo": "Visa bild {n}",
-      "lessonAlt": "En förare håller ratten i skymning",
-      "schoolAlt": "{name} i {city}"
-    },
     "signIn": {
-      "title": "Logga in",
-      "subtitle": "Välkommen tillbaka till DriveLinkUp.",
+      "title": "Logga in på DriveLinkUp",
+      "subtitle": "Välkommen tillbaka. Logga in med samma e-post som du skapade kontot med.",
       "submit": "Fortsätt",
       "submitting": "Loggar in…",
       "forgotPassword": "Glömt lösenord?",
       "switchToSignupLead": "Inget konto ännu?",
       "switchToSignup": "Skapa konto",
+      "ownerTitle": "Driver du en verksamhet?",
+      "ownerBody": "Konton är för elever. Trafikskolor och bilverkstäder lägger vi in själva, så att varje verksamhet är granskad innan den syns.",
+      "getListed": "Få min verksamhet listad",
+      "getListedNote": "Vi läser varje förfrågan och hör av oss om vi behöver mer.",
       "fields": {
         "emailLabel": "E-post",
         "emailPlaceholder": "du@example.com",
@@ -1121,11 +1124,6 @@
       "errors": {
         "invalidCredentials": "E-post eller lösenord stämmer inte. Försök igen.",
         "generic": "Kunde inte logga in. Försök igen."
-      },
-      "visual": {
-        "label": "Skolor i katalogen",
-        "fallbackAlt": "En förare håller ratten i skymning",
-        "schoolAlt": "{name} i {city}"
       }
     },
     "forgotPassword": {
@@ -3927,7 +3925,11 @@
         "Skolan äger sina uppgifter. Ett märke visas bara när kontrollen finns sparad.",
         "Gratis att använda. Du betalar skolans pris."
       ],
-      "facts": ["Grundat 2026", "Stockholm, Sverige", "Sverige först"],
+      "facts": [
+        "Grundat 2026",
+        "Stockholm, Sverige",
+        "Sverige först"
+      ],
       "closing": "Vi är ett ungt bolag. De första skolorna listas just nu, och skriver du till oss svarar en människa, inte en robot."
     },
     "promise": {

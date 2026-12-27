@@ -1,58 +1,16 @@
 //
 // Two brand-tinted buttons that give visitors a fast-path off the contact
 // flow when they only came here to browse the directory (footer "Browse
-// instructors" link, deep-link from blog CTAs, etc.). The cluster reads the
-// canonical live count from the existing /api/instructors contract with a
-// `countOnly=1` short-circuit so it doesn't hydrate every row just to render
-// a count line — the contract grew an optional `count` field to carry that
-// value.
-//
-// Both buttons navigate to the existing instructor landing pages, so this
-// island is render-only (no per-page state besides the loading count hint)
-// and the parent SSR page can stay an HTML shell — no extra DB read inside
-// the page, no `await prisma` in render layer. The buttons render no matter
-// the count fetch state so a slow API never delays the primary conversion
-// path.
+// instructors" link, deep-link from blog CTAs, etc.). The Stockholm count
+// is the same public listing count as the Stockholm catalogue page.
 
-'use client';
-
-import { useTranslations } from 'next-intl';
-import * as React from 'react';
+import { getTranslations } from 'next-intl/server';
 import { LocaleLink as Link } from '@/components/locale-link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { apiFetch } from '@/lib/api-client';
-import { InstructorList } from '@/lib/contracts/instructors';
 
-export function ContactDirectoryCtas() {
-  const t = useTranslations('landing.contactPage.cta');
-
-  // Best-effort count fetch — never blocks the button render. Defaults to
-  // undefined so the subtitle line shows the count placeholder only when the
-  // API returns a number we can trust. Errors here are expected (sandbox
-  // placeholder keys, transient network) and silently degrade to a count-less
-  // subtitle; the buttons remain clickable so the conversion path stays open.
-  const [count, setCount] = React.useState<number | null>(null);
-
-  React.useEffect(() => {
-    let active = true;
-    apiFetch('/api/instructors?countOnly=1', { schema: InstructorList })
-      .then((data) => {
-        if (!active) return;
-        if (typeof data.count === 'number') setCount(data.count);
-      })
-      .catch(() => {
-        // Silent — buttons still render.
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  const stockholmSubtitle =
-    count != null
-      ? t('browseStockholmSubtitle', { count })
-      : t('browseStockholmSubtitle', { count: '—' });
+export async function ContactDirectoryCtas({ stockholmCount }: { stockholmCount: number }) {
+  const t = await getTranslations('landing.contactPage.cta');
 
   return (
     <Card className="surface-panel w-full min-w-0 border-border bg-card shadow-sm">
@@ -70,7 +28,7 @@ export function ContactDirectoryCtas() {
                   {t('browseStockholmTitle')}
                 </span>
                 <span className="min-w-0 max-w-full break-words whitespace-normal text-small font-medium text-primary-foreground/85">
-                  {stockholmSubtitle}
+                  {t('browseStockholmSubtitle', { count: stockholmCount })}
                 </span>
               </span>
               <span aria-hidden className="ml-auto shrink-0">
