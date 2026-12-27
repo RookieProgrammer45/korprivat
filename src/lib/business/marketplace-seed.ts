@@ -1,8 +1,8 @@
-// and `npm run db:seed`. Instructors come from the deterministic manifest;
-// open weekday slots make the booking form testable without a live editor.
+// Demo availability slots used to be written on boot so the booking form
+// had something to click. Production no longer seeds those rows.
 
 import type { PrismaClient } from '@prisma/client';
-import { seedRows } from '@/lib/business/instructor-seeds';
+import { DEMO_INSTRUCTOR_IDS } from '@/lib/business/instructor-seeds';
 
 const SLOT_DURATION_MINUTES = 60;
 const WEEKDAYS_AHEAD = 5;
@@ -55,48 +55,41 @@ export function buildDemoAvailabilitySlots(
   return slots;
 }
 
+export async function removeDemoInstructors(
+  prisma: PrismaClient,
+): Promise<{ removed: number; skipped: number }> {
+  const existing = await prisma.instructor.findMany({
+    where: { id: { in: [...DEMO_INSTRUCTOR_IDS] } },
+    select: { id: true },
+  });
+  if (existing.length === 0) return { removed: 0, skipped: 0 };
+
+  const removable: string[] = [];
+  let skipped = 0;
+  for (const row of existing) {
+    const [bookings, reviews] = await Promise.all([
+      prisma.booking.count({ where: { instructorId: row.id } }),
+      prisma.review.count({ where: { instructorId: row.id } }),
+    ]);
+    if (bookings > 0 || reviews > 0) {
+      skipped += 1;
+      continue;
+    }
+    removable.push(row.id);
+  }
+
+  if (removable.length === 0) return { removed: 0, skipped };
+
+  await prisma.googleReview.deleteMany({ where: { instructorId: { in: removable } } });
+  await prisma.availabilitySlot.deleteMany({ where: { instructorId: { in: removable } } });
+  const deleted = await prisma.instructor.deleteMany({ where: { id: { in: removable } } });
+  return { removed: deleted.count, skipped };
+}
+
 export async function seedMarketplace(prisma: PrismaClient): Promise<{
   instructors: number;
   slots: number;
 }> {
-  for (const row of seedRows) {
-    const data = {
-      name: row.name,
-      city: row.city,
-      serviceArea: row.serviceArea ?? row.city,
-      categories: row.categories,
-      hourlyRateSek: row.hourlyRateSek,
-      bio: row.bio,
-      photoUrl: row.photoUrl,
-      bookedHours: row.bookedHours,
-      email: row.email,
-      englishSpeaking: row.englishSpeaking,
-      latitude: row.latitude,
-      longitude: row.longitude,
-      cancellationPolicyTier: row.cancellationPolicyTier ?? 'flexible',
-      bookingMode: row.bookingMode ?? 'instant',
-      providerRole: row.providerRole ?? 'INSTRUCTOR',
-    };
-    await prisma.instructor.upsert({
-      where: { id: row.id },
-      update: data,
-      create: { id: row.id, ...data },
-    });
-  }
-
-  const slots = buildDemoAvailabilitySlots(seedRows.map((row) => row.id));
-  for (const slot of slots) {
-    await prisma.availabilitySlot.upsert({
-      where: {
-        instructorId_startsAt: {
-          instructorId: slot.instructorId,
-          startsAt: slot.startsAt,
-        },
-      },
-      create: slot,
-      update: {},
-    });
-  }
-
-  return { instructors: seedRows.length, slots: slots.length };
+  await removeDemoInstructors(prisma);
+  return { instructors: 0, slots: 0 };
 }

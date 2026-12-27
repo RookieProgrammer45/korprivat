@@ -1,9 +1,6 @@
-// marketplace seed (server) and chatbot knowledge. Stable string IDs are
-// intentional — see schema/instructors.prisma.
-//
-// Boot and `npm run db:seed` both upsert these rows (idempotent). Photos are
-// local `/assets/**` paths so next/image's localPatterns allow-list can serve
-// them without data-URL or remote-host workarounds.
+// Demo instructor IDs left over from the original marketplace seed.
+// Boot and `npm run db:seed` no longer create these rows. Public pages
+// treat them as missing so leftover production URLs 404.
 
 export const SEED_IDS = {
   erik: 'instructor_erik',
@@ -11,6 +8,15 @@ export const SEED_IDS = {
   lina: 'instructor_lina',
   omar: 'instructor_omar',
 } as const;
+
+export const DEMO_INSTRUCTOR_IDS: readonly string[] = Object.values(SEED_IDS);
+
+export function isDemoInstructorId(id: string): boolean {
+  return DEMO_INSTRUCTOR_IDS.includes(id);
+}
+
+/** All four demo IDs share this 8-character school-slug suffix. */
+export const DEMO_INSTRUCTOR_SHORT_ID = 'instruct';
 
 export type InstructorSeed = {
   id: string;

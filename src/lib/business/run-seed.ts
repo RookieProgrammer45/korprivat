@@ -1,6 +1,6 @@
 // Operator seed script. Run on demand with `npm run db:seed`.
 //
-// Same idempotent marketplace seed as server boot (`src/lib/seed.ts`).
+// Same leftover-demo cleanup as server boot (`src/lib/seed.ts`).
 import { PrismaClient } from '@prisma/client';
 import { seedMarketplace } from './marketplace-seed';
 
@@ -16,7 +16,7 @@ function logError(err: unknown): void {
 
 async function main() {
   const result = await seedMarketplace(prisma);
-  log(`Seeded ${result.instructors} instructors and ${result.slots} open slots.`);
+  log(`Removed demo instructors. Remaining seeded instructors: ${result.instructors}.`);
 }
 
 main()

@@ -1,5 +1,6 @@
 import 'server-only';
 import { cache } from 'react';
+import { DEMO_INSTRUCTOR_SHORT_ID, isDemoInstructorId } from '@/lib/business/instructor-seeds';
 import { isMarketplaceSchoolRole, isProviderActivated } from '@/lib/business/provider-activation';
 import type { InstructorFilteredItem } from '@/lib/contracts/instructors';
 import { prisma } from '@/lib/db';
@@ -41,6 +42,7 @@ export type PublicInstructorSeo = {
 };
 
 export async function loadPublicInstructorSeo(id: string): Promise<PublicInstructorSeo | null> {
+  if (isDemoInstructorId(id)) return null;
   const row = await prisma.instructor.findUnique({
     where: { id },
     select: {
@@ -155,6 +157,7 @@ async function loadPublicInstructorBySchoolSlugUncached(
 ): Promise<PublicInstructorSlugResult | null> {
   const parsed = parseSchoolSlug(slug);
   if (!parsed) return null;
+  if (parsed.id8 === DEMO_INSTRUCTOR_SHORT_ID) return null;
   if (isCatalogueShortId(parsed.id8)) {
     const nordic = nordicInstructorByShortId(parsed.id8);
     if (nordic) {

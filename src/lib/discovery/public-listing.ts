@@ -3,6 +3,7 @@
 // GET /api/instructors/[id] stays auth-gated.
 import 'server-only';
 import { cache } from 'react';
+import { isDemoInstructorId } from '@/lib/business/instructor-seeds';
 import { buildVerifiedProviderActivationWhere } from '@/lib/business/provider-activation';
 import {
   hasCanonicalCategory,
@@ -188,6 +189,7 @@ export async function assemblePublicDirectoryItems(
 }
 
 export async function loadPublicListingById(id: string): Promise<InstructorFilteredItem | null> {
+  if (isDemoInstructorId(id)) return null;
   const nordic = nordicInstructorById(id);
   if (nordic) return InstructorItem.parse(nordic);
 
