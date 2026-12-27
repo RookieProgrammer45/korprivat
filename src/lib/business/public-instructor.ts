@@ -51,7 +51,9 @@ function googlePublicFields(
   const hasStoredRating = row.googleRating != null && row.googleReviewCount != null;
   return {
     googleRating: hasStoredRating ? (row.googleRating ?? null) : (overlay?.rating ?? null),
-    googleReviewCount: hasStoredRating ? (row.googleReviewCount ?? null) : (overlay?.reviewCount ?? null),
+    googleReviewCount: hasStoredRating
+      ? (row.googleReviewCount ?? null)
+      : (overlay?.reviewCount ?? null),
     googleMapsUri: row.googleMapsUri ?? overlay?.mapsUri ?? null,
   };
 }
