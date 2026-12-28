@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('server-only', () => ({}));
@@ -38,6 +39,11 @@ function publicRow(
 }
 
 describe('publishedGooglePlace', () => {
+  it('does not statically import the world overlay file', () => {
+    const source = readFileSync('src/lib/discovery/published-google.ts', 'utf8');
+    expect(source).not.toMatch(/published-places\.json/);
+  });
+
   it('returns the Google Maps rating for Ringens Bilskola', () => {
     const place = publishedGooglePlace(RINGENS_LISTING);
     expect(place).not.toBeNull();
@@ -54,7 +60,7 @@ describe('publishedGooglePlace', () => {
   });
 
   it('returns a Google Maps rating for Swedish catalogue objects', () => {
-    const workshop = publishedGooglePlace('node/2995699851');
+    const workshop = publishedGooglePlace('node/2995699851', 'SE');
     const dealer = publishedGooglePlace('se-borjessonslastbilar-se');
     const tires = publishedGooglePlace('se-brandt-car-change');
     const taxi = publishedGooglePlace('se-kompassen-course');
@@ -71,8 +77,8 @@ describe('publishedGooglePlace', () => {
   it('returns a Google Maps rating for catalogue objects outside Sweden', () => {
     const norwayDealer = publishedGooglePlace('no-altamotorsenter-no');
     const denmarkDealer = publishedGooglePlace('dk-am-dk-greve');
-    const finlandWorkshop = publishedGooglePlace('node/12635902488');
-    const norwayWorkshop = publishedGooglePlace('node/3640858374');
+    const finlandWorkshop = publishedGooglePlace('node/12635902488', 'FI');
+    const norwayWorkshop = publishedGooglePlace('node/3640858374', 'NO');
     for (const place of [norwayDealer, denmarkDealer, finlandWorkshop, norwayWorkshop]) {
       expect(place).not.toBeNull();
       expect(place?.rating).toBeGreaterThanOrEqual(1);

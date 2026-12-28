@@ -278,7 +278,7 @@ export async function DealershipCatalogue({
                     <h3 className="truncate font-display text-h4 font-normal tracking-tight">
                       {dealer.name}
                     </h3>
-                    <CatalogueGoogleReviews objectId={dealer.id} />
+                    <CatalogueGoogleReviews objectId={dealer.id} country={dealer.country} />
                   </div>
                 </div>
                 <div className="flex shrink-0 items-center gap-3">
@@ -369,7 +369,7 @@ function CarCard({
         </div>
       </CatalogueOutboundLink>
       <div className="grid gap-3 px-4 pb-4">
-        <CatalogueGoogleReviews objectId={car.dealerId} />
+        <CatalogueGoogleReviews objectId={car.dealerId} country={car.dealerCountry} />
         <Button asChild variant="outline" size="sm">
           <Link href={claimHref} aria-label={claimAria}>
             {claimLabel}

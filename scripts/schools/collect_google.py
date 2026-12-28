@@ -16,6 +16,7 @@ import subprocess
 import sys
 import time
 import unicodedata
+from collections import defaultdict
 from difflib import SequenceMatcher
 from datetime import date
 from pathlib import Path
@@ -29,10 +30,17 @@ from collect_logos import write_logos  # noqa: E402
 PRICES_PATH = ROOT / "data/school-prices/school-prices.json"
 UNMATCHED_PATH = ROOT / "data/school-prices/unmatched-listings.json"
 SHARED_PATH = ROOT / "data/google-reviews/shared-places.json"
-PLACES_PATH = ROOT / "data/google-reviews/published-places.json"
+LEGACY_PLACES_PATH = ROOT / "data/google-reviews/published-places.json"
+PLACES_DIR = ROOT / "data/google-reviews/places"
 LOGO_PATH = ROOT / "data/business-logos/logos.json"
 WORKSHOP_COUNTRIES = ("SE", "NO", "FI", "DK", "IS", "GB", "FR", "DE", "US")
-PLACES_FILE_BUDGET = 7_000_000
+COUNTRY_FILE_BUDGET = 7_000_000
+PLACES_NOTE = (
+    "Google Maps public listing: rating, review count, Maps link, "
+    "and quoted reviews when Google returned them. "
+    "Identification only. Not a DriveLinkUp endorsement."
+)
+ID_PREFIX = re.compile(r"^([a-z]{2})-")
 MAPS_LOCALE = {
     "SE": ("sv", "se", "sv-SE,sv;q=0.9"),
     "NO": ("no", "no", "nb-NO,nb;q=0.9"),
@@ -49,8 +57,10 @@ MAPS_LOCALE = {
 }
 REVIEW_WORDS = (
     "recensioner|reviews|anmeldelser|vurderinger|arvostelua|arvostelut|"
-    "rezensionen|bewertungen|recensies|reseñas|avis|recensioni|omdömen"
+    "rezensionen|bewertungen|bewertung|berichte|bericht|"
+    "recensies|reseñas|avis|recensioni|omdömen"
 )
+COUNT = r"(?:\d{1,3}(?:[.\s]\d{3})+|\d+)"
 UA = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
@@ -260,6 +270,7 @@ def listing_targets() -> list[dict[str, str]]:
                     "schoolId": school_id,
                     "name": name,
                     "city": city if isinstance(city, str) else "",
+                    "country": "SE",
                 }
             )
     unmatched = json.loads(UNMATCHED_PATH.read_text())
@@ -276,6 +287,7 @@ def listing_targets() -> list[dict[str, str]]:
                 "schoolId": listing_id,
                 "name": name,
                 "city": city if isinstance(city, str) else "",
+                "country": "SE",
             }
         )
     return rows
@@ -315,7 +327,7 @@ def parse_maps(raw: str) -> dict[str, object] | None:
         blob = text
     place_match = re.search(r"placeid=([A-Za-z0-9_-]+)", blob)
     review_match = re.search(
-        rf'"(\d+)\s+(?:{REVIEW_WORDS})".{{0,1200}}?([0-9](?:[.,][0-9])?),\s*(\d+)',
+        rf'"({COUNT})\s+(?:{REVIEW_WORDS})".{{0,1200}}?([0-9](?:[.,][0-9])?),\s*({COUNT})',
         blob,
         re.S | re.I,
     )
@@ -328,7 +340,7 @@ def parse_maps(raw: str) -> dict[str, object] | None:
     if not place_match or not review_match:
         return None
     rating = float(review_match.group(2).replace(",", "."))
-    count = int(review_match.group(3))
+    count = int(re.sub(r"[.\s]", "", review_match.group(3)))
     if rating < 0 or rating > 5 or count < 1:
         return None
     website = site_match.group(1) if site_match else None
@@ -406,19 +418,87 @@ def lookup(name: str, city: str, hint: str = "", country: str = "SE") -> dict[st
     return parsed
 
 
-def write_places(by_listing: dict[str, dict[str, object]]) -> None:
-    payload = {
-        "meta": {
-            "collectedAt": date.today().isoformat(),
-            "note": (
-                "Google Maps public listing: rating, review count, Maps link, "
-                "and quoted reviews when Google returned them. "
-                "Identification only. Not a DriveLinkUp endorsement."
-            ),
-        },
-        "byListingId": dict(sorted(by_listing.items())),
-    }
-    PLACES_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+def infer_country(listing_id: str) -> str:
+    prefixed = ID_PREFIX.match(listing_id)
+    if prefixed:
+        return prefixed.group(1).upper()
+    return "SE"
+
+
+def workshop_id_countries() -> dict[str, str]:
+    mapping: dict[str, str] = {}
+    directory = ROOT / "data/workshops"
+    if not directory.exists():
+        return mapping
+    for path in sorted(directory.glob("[A-Z][A-Z].json")):
+        payload = json.loads(path.read_text())
+        for row in payload.get("rows") or []:
+            if not isinstance(row, dict):
+                continue
+            listing_id = row.get("id")
+            if isinstance(listing_id, str):
+                mapping[listing_id] = path.stem
+    return mapping
+
+
+def object_country_map(targets: list[dict[str, str]] | None = None) -> dict[str, str]:
+    mapping = workshop_id_countries()
+    for row in targets or []:
+        listing_id = row.get("listingId")
+        country = row.get("country")
+        if isinstance(listing_id, str) and isinstance(country, str) and len(country) == 2:
+            mapping[listing_id] = country.upper()
+    return mapping
+
+
+def country_files() -> list[Path]:
+    if not PLACES_DIR.exists():
+        return []
+    return sorted(path for path in PLACES_DIR.glob("[A-Z][A-Z].json") if path.is_file())
+
+
+def load_places() -> dict[str, dict[str, object]]:
+    by_listing: dict[str, dict[str, object]] = {}
+    for path in country_files():
+        payload = json.loads(path.read_text())
+        rows = payload.get("byListingId") or {}
+        for key, value in rows.items():
+            if isinstance(key, str) and isinstance(value, dict):
+                by_listing[key] = value
+    if by_listing or not LEGACY_PLACES_PATH.exists():
+        return by_listing
+    legacy = json.loads(LEGACY_PLACES_PATH.read_text()).get("byListingId") or {}
+    for key, value in legacy.items():
+        if isinstance(key, str) and isinstance(value, dict):
+            by_listing[key] = value
+    return by_listing
+
+
+def write_places(
+    by_listing: dict[str, dict[str, object]],
+    country_of: dict[str, str],
+) -> dict[str, int]:
+    PLACES_DIR.mkdir(parents=True, exist_ok=True)
+    grouped: dict[str, dict[str, dict[str, object]]] = defaultdict(dict)
+    for listing_id, row in by_listing.items():
+        country = country_of.get(listing_id) or infer_country(listing_id)
+        grouped[country][listing_id] = row
+    sizes: dict[str, int] = {}
+    for country, rows in grouped.items():
+        payload = {
+            "meta": {
+                "collectedAt": date.today().isoformat(),
+                "country": country,
+                "note": PLACES_NOTE,
+            },
+            "byListingId": dict(sorted(rows.items())),
+        }
+        path = PLACES_DIR / f"{country}.json"
+        path.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n")
+        sizes[country] = path.stat().st_size
+    if LEGACY_PLACES_PATH.exists():
+        LEGACY_PLACES_PATH.unlink()
+    return sizes
 
 
 def drop_shared(by_listing: dict[str, dict[str, object]], targets: list[dict[str, str]]) -> None:
@@ -475,76 +555,121 @@ def drop_shared(by_listing: dict[str, dict[str, object]], targets: list[dict[str
     print(f"shared Google places newly hidden {added} listings {len(shared_ids)}", flush=True)
 
 
-def main() -> None:
+def country_at_budget(country: str) -> bool:
+    path = PLACES_DIR / f"{country}.json"
+    return path.exists() and path.stat().st_size >= COUNTRY_FILE_BUDGET
+
+
+def requested_countries(argv: list[str]) -> tuple[str, ...] | None:
+    if "--countries" not in argv:
+        return None
+    index = argv.index("--countries")
+    if index + 1 >= len(argv):
+        return None
+    countries = tuple(
+        part.strip().upper()
+        for part in argv[index + 1].split(",")
+        if part.strip()
+    )
+    return countries or None
+
+
+def main(split_only: bool = False, only_countries: tuple[str, ...] | None = None) -> None:
     hidden = shared_listing_ids()
     school_rows = listing_targets()
     school_ids = {row["listingId"] for row in school_rows}
     targets = school_rows + catalogue_targets()
-    existing = json.loads(PLACES_PATH.read_text()).get("byListingId") or {}
-    by_listing: dict[str, dict[str, object]] = {
-        key: value for key, value in existing.items() if isinstance(value, dict)
-    }
+    country_of = object_country_map(targets)
+    by_listing = load_places()
+    for listing_id in by_listing:
+        country_of.setdefault(listing_id, infer_country(listing_id))
+    if split_only:
+        sizes = write_places(by_listing, country_of)
+        print(
+            "split places",
+            len(by_listing),
+            "countries",
+            {country: size for country, size in sorted(sizes.items())},
+            flush=True,
+        )
+        return
     websites: dict[str, list[str]] = {}
     lookup_cache: dict[str, dict[str, object] | None] = {}
+    by_country: dict[str, list[dict[str, str]]] = defaultdict(list)
+    for row in targets:
+        by_country[row.get("country", "SE")].append(row)
     print(
         f"google listings {len(school_rows)} catalogues {len(targets) - len(school_rows)} "
-        f"already {len(by_listing)} hidden {len(hidden)}",
+        f"already {len(by_listing)} hidden {len(hidden)} countries {len(by_country)}",
         flush=True,
     )
-    for index, row in enumerate(targets, start=1):
-        listing_id = row["listingId"]
-        if listing_id in hidden or listing_id in by_listing:
+    preferred = [country for country in WORKSHOP_COUNTRIES if country in by_country]
+    country_order = preferred + sorted(
+        country for country in by_country if country not in WORKSHOP_COUNTRIES
+    )
+    if only_countries:
+        allowed = {country.upper() for country in only_countries}
+        country_order = [country for country in country_order if country in allowed]
+        print(f"google only countries {country_order}", flush=True)
+    for country in country_order:
+        rows = by_country[country]
+        if country_at_budget(country):
+            print(f"google skip {country} at budget", flush=True)
             continue
-        cache_key = (
-            f"{row['name']}|{row['city']}|{row.get('hint', '')}|{row.get('country', 'SE')}"
-        )
-        if cache_key in lookup_cache:
-            parsed = lookup_cache[cache_key]
-        else:
-            parsed = lookup(
-                row["name"],
-                row["city"],
-                row.get("hint", ""),
-                row.get("country", "SE"),
+        for index, row in enumerate(rows, start=1):
+            listing_id = row["listingId"]
+            country_of[listing_id] = country
+            if listing_id in hidden or listing_id in by_listing:
+                continue
+            cache_key = (
+                f"{row['name']}|{row['city']}|{row.get('hint', '')}|{country}"
             )
-            lookup_cache[cache_key] = parsed
-            time.sleep(0.55)
-        if parsed:
-            stored = {
-                "placeId": parsed["placeId"],
-                "name": parsed["name"],
-                "rating": parsed["rating"],
-                "reviewCount": parsed["reviewCount"],
-                "mapsUri": parsed["mapsUri"],
-                "website": parsed.get("website"),
-                "syncedAt": parsed["syncedAt"],
-                "cid": parsed.get("cid"),
-            }
-            reviews = parsed.get("reviews")
-            if isinstance(reviews, list) and reviews:
-                stored["reviews"] = reviews
-            by_listing[listing_id] = stored
-            website = parsed.get("website")
-            if listing_id in school_ids and isinstance(website, str) and website.startswith("http"):
-                websites.setdefault(website, [])
-                for key in (listing_id, row["schoolId"]):
-                    if key not in websites[website]:
-                        websites[website].append(key)
-        if index % 25 == 0:
-            write_places(by_listing)
-            print(f"google {index}/{len(targets)} stored {len(by_listing)}", flush=True)
-            if PLACES_PATH.stat().st_size >= PLACES_FILE_BUDGET:
+            if cache_key in lookup_cache:
+                parsed = lookup_cache[cache_key]
+            else:
+                parsed = lookup(
+                    row["name"],
+                    row["city"],
+                    row.get("hint", ""),
+                    country,
+                )
+                lookup_cache[cache_key] = parsed
+                time.sleep(0.55)
+            if parsed:
+                stored = {
+                    "placeId": parsed["placeId"],
+                    "name": parsed["name"],
+                    "rating": parsed["rating"],
+                    "reviewCount": parsed["reviewCount"],
+                    "mapsUri": parsed["mapsUri"],
+                    "website": parsed.get("website"),
+                    "syncedAt": parsed["syncedAt"],
+                    "cid": parsed.get("cid"),
+                }
+                reviews = parsed.get("reviews")
+                if isinstance(reviews, list) and reviews:
+                    stored["reviews"] = reviews
+                by_listing[listing_id] = stored
+                website = parsed.get("website")
+                if listing_id in school_ids and isinstance(website, str) and website.startswith("http"):
+                    websites.setdefault(website, [])
+                    for key in (listing_id, row["schoolId"]):
+                        if key not in websites[website]:
+                            websites[website].append(key)
+            if index % 25 == 0:
+                sizes = write_places(by_listing, country_of)
                 print(
-                    "google file budget reached",
-                    PLACES_PATH.stat().st_size,
+                    f"google {country} {index}/{len(rows)} stored {len(by_listing)}",
                     flush=True,
                 )
-                break
+                if sizes.get(country, 0) >= COUNTRY_FILE_BUDGET:
+                    print("google country budget reached", country, sizes[country], flush=True)
+                    break
     drop_shared(by_listing, school_rows)
     for row in by_listing.values():
         row.pop("cid", None)
-    write_places(by_listing)
-    print("wrote places", len(by_listing), flush=True)
+    sizes = write_places(by_listing, country_of)
+    print("wrote places", len(by_listing), sizes, flush=True)
 
     logos = json.loads(LOGO_PATH.read_text())
     by_key = logos.get("byKey")
@@ -578,4 +703,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    main(
+        split_only="--split-only" in sys.argv,
+        only_countries=requested_countries(sys.argv),
+    )

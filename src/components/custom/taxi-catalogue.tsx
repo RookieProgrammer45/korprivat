@@ -182,7 +182,7 @@ async function TaxiCard({ row, locale }: { row: PublishedTaxiTraining; locale: s
         </div>
       </CatalogueOutboundLink>
       <div className="px-3 pb-3 sm:px-4 sm:pb-4">
-        <CatalogueGoogleReviews objectId={row.id} />
+        <CatalogueGoogleReviews objectId={row.id} country={row.country} />
       </div>
     </article>
   );

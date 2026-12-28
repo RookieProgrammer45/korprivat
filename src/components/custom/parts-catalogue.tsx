@@ -66,7 +66,7 @@ export async function PartsCatalogue({
         checkedAt: row.checkedAt || null,
       }));
   const products = ordered.slice(0, 60).map((product) => {
-    const place = publishedGooglePlace(product.id);
+    const place = publishedGooglePlace(product.id, product.sellerCountry);
     return place
       ? {
           ...product,

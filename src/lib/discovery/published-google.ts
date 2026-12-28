@@ -1,5 +1,7 @@
 import 'server-only';
-import dataset from '../../../data/google-reviews/published-places.json';
+
+import { readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
 
 export type PublishedGoogleReview = {
   id: string;
@@ -19,6 +21,10 @@ export type PublishedGooglePlace = {
   syncedAt: string;
   reviews: PublishedGoogleReview[];
 };
+
+const DIRECTORY = join(process.cwd(), 'data', 'google-reviews', 'places');
+const PREFIX = /^([a-z]{2})-/;
+const cache = new Map<string, { mtimeMs: number; rows: Map<string, PublishedGooglePlace> }>();
 
 function asReview(value: unknown): PublishedGoogleReview | null {
   if (!value || typeof value !== 'object') return null;
@@ -75,19 +81,50 @@ export function asPublishedGooglePlace(row: unknown): PublishedGooglePlace | nul
   };
 }
 
-const byListing = new Map<string, PublishedGooglePlace>();
+function countryFor(id: string, hint?: string | null): string {
+  if (hint && /^[A-Z]{2}$/.test(hint)) return hint;
+  const prefixed = PREFIX.exec(id)?.[1];
+  if (prefixed) return prefixed.toUpperCase();
+  return 'SE';
+}
 
-for (const [id, row] of Object.entries(
-  (dataset as { byListingId?: Record<string, unknown> }).byListingId ?? {},
-)) {
-  if (typeof id !== 'string' || id.length === 0) continue;
-  const place = asPublishedGooglePlace(row);
-  if (!place) continue;
-  byListing.set(id, place);
+function readCountry(country: string): Map<string, PublishedGooglePlace> {
+  const path = join(DIRECTORY, `${country}.json`);
+  let mtimeMs = 0;
+  try {
+    mtimeMs = statSync(path).mtimeMs;
+  } catch {
+    return new Map();
+  }
+  const cached = cache.get(country);
+  if (cached && cached.mtimeMs === mtimeMs) return cached.rows;
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(readFileSync(path, 'utf8')) as unknown;
+  } catch {
+    cache.set(country, { mtimeMs, rows: new Map() });
+    return new Map();
+  }
+  const rows = new Map<string, PublishedGooglePlace>();
+  const listings =
+    parsed && typeof parsed === 'object'
+      ? ((parsed as { byListingId?: Record<string, unknown> }).byListingId ?? {})
+      : {};
+  for (const [id, row] of Object.entries(listings)) {
+    if (typeof id !== 'string' || id.length === 0) continue;
+    const place = asPublishedGooglePlace(row);
+    if (!place) continue;
+    rows.set(id, place);
+  }
+  cache.set(country, { mtimeMs, rows });
+  return rows;
 }
 
 /** Google Maps listing snapshot keyed by DriveLinkUp listing or catalogue object id. */
-export function publishedGooglePlace(id: string | null | undefined): PublishedGooglePlace | null {
+export function publishedGooglePlace(
+  id: string | null | undefined,
+  country?: string | null,
+): PublishedGooglePlace | null {
   if (!id) return null;
-  return byListing.get(id) ?? null;
+  return readCountry(countryFor(id, country)).get(id) ?? null;
 }

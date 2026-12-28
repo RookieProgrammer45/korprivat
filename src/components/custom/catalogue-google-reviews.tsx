@@ -4,12 +4,14 @@ import { publishedGooglePlace } from '@/lib/discovery/published-google';
 /** Google Maps rating and quoted reviews for a catalogue object. */
 export function CatalogueGoogleReviews({
   objectId,
+  country,
   compact = true,
 }: {
   objectId: string;
+  country?: string;
   compact?: boolean;
 }) {
-  const place = publishedGooglePlace(objectId);
+  const place = publishedGooglePlace(objectId, country);
   if (!place) return null;
   return (
     <GoogleReviewQuotes

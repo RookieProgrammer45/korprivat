@@ -19,6 +19,7 @@ Published catalogues stay versioned JSON, loaded once when the server process st
 - A page receives a capped slice. The homepage shows 20 offers. Parts show 60. Dealers show 60, or 120 when a model or place is selected. Lease, tire, taxi, and inspection pages show the filtered set, which is under 100 rows.
 - A client component receives that slice as props. It does not import a catalogue file. `import type` is allowed.
 - An imported catalogue file stays under 8 MB. The imported files together stay under 12 MB. Crossing either budget means split the file by country, or move that one catalogue to Postgres with an index on country and currency and the same page cap. Do not import `data/regional-schools` into a page.
+- Google Maps overlay files live in `data/google-reviews/places/{CC}.json` and load the same way as workshops: one country per request via `readFileSync`, never a static JSON import. That tree stays outside the 8/12 MB imported budget. A country file that would cross 7 MB stops collecting for that country and leaves the others running.
 - Accounts, bookings, payments, and verification stay in Postgres. A published price is not a booking amount and does not get a row there.
 
 ## Alternatives considered
