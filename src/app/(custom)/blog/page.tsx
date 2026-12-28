@@ -14,6 +14,11 @@ import { publicAlternatesFor } from '@/lib/seo/alternates';
 
 const POSTS = [
   {
+    slug: 'korkort-b-linkoping',
+    index: '20',
+    minutes: 8,
+  },
+  {
     slug: 'korkort-b-vasteras',
     index: '19',
     minutes: 8,
