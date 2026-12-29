@@ -33,7 +33,19 @@ SHARED_PATH = ROOT / "data/google-reviews/shared-places.json"
 LEGACY_PLACES_PATH = ROOT / "data/google-reviews/published-places.json"
 PLACES_DIR = ROOT / "data/google-reviews/places"
 LOGO_PATH = ROOT / "data/business-logos/logos.json"
-WORKSHOP_COUNTRIES = ("SE", "NO", "FI", "DK", "IS", "GB", "FR", "DE", "US")
+WORKSHOP_COUNTRIES = (
+    "SE",
+    "NO",
+    "FI",
+    "DK",
+    "IS",
+    "GB",
+    "FR",
+    "DE",
+    "US",
+    "ES",
+    "PT",
+)
 COUNTRY_FILE_BUDGET = 7_000_000
 PLACES_NOTE = (
     "Google Maps public listing: rating, review count, Maps link, "
@@ -51,6 +63,7 @@ MAPS_LOCALE = {
     "DE": ("de", "de", "de-DE,de;q=0.9"),
     "GB": ("en", "uk", "en-GB,en;q=0.9"),
     "ES": ("es", "es", "es-ES,es;q=0.9"),
+    "PT": ("pt", "pt", "pt-PT,pt;q=0.9"),
     "AU": ("en", "au", "en-AU,en;q=0.9"),
     "US": ("en", "us", "en-US,en;q=0.9"),
     "FR": ("fr", "fr", "fr-FR,fr;q=0.9"),
@@ -58,7 +71,9 @@ MAPS_LOCALE = {
 REVIEW_WORDS = (
     "recensioner|reviews|anmeldelser|vurderinger|arvostelua|arvostelut|"
     "rezensionen|bewertungen|bewertung|berichte|bericht|"
-    "recensies|reseñas|avis|recensioni|omdömen"
+    "recensies|reseñas|reseña|opiniones|evaluaciones|"
+    "avaliações|avaliacoes|opiniões|opinioes|comentários|críticas|criticas|"
+    "avis|recensioni|omdömen"
 )
 COUNT = r"(?:\d{1,3}(?:[.\s]\d{3})+|\d+)"
 UA = (
