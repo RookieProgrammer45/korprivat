@@ -5,6 +5,8 @@ own site, store that site's logo.
 Ratings come from Google Maps. Logos still come from the school's website.
 A shared Google place (one business on several listings) is not attributed.
 
+  python3 scripts/schools/collect_google.py --self-test
+  python3 scripts/schools/collect_google.py --prune
   python3 scripts/schools/collect_google.py
 """
 
@@ -106,6 +108,20 @@ STOP = {
     "via",
     "for",
     "korkort",
+    "taller",
+    "talleres",
+    "garage",
+    "garagem",
+    "oficina",
+    "oficinas",
+    "clinica",
+    "clinic",
+    "estudio",
+    "verkstad",
+    "workshop",
+    "service",
+    "services",
+    "dr",
 }
 
 
@@ -118,44 +134,72 @@ def tokens(name: str) -> set[str]:
     return {part for part in folded.split() if len(part) > 2 and part not in STOP}
 
 
+GENERIC_COMPACT = (
+    "trafikskolan",
+    "trafikskola",
+    "bilskolan",
+    "bilskola",
+    "talleres",
+    "taller",
+    "garagem",
+    "garage",
+    "oficinas",
+    "oficina",
+    "clinicas",
+    "clinica",
+    "clinic",
+    "estudios",
+    "estudio",
+    "verkstad",
+    "workshops",
+    "workshop",
+    "stockholm",
+    "goteborg",
+    "malmo",
+)
+
+
 def compact(name: str) -> str:
     folded = re.sub(r"[^a-z0-9]+", "", ascii_fold(name).lower())
-    for stop in (
-        "trafikskolan",
-        "trafikskola",
-        "bilskolan",
-        "bilskola",
-        "stockholm",
-        "goteborg",
-        "malmo",
-    ):
+    for stop in GENERIC_COMPACT:
         folded = folded.replace(stop, "")
-    if folded.endswith("ab") and len(folded) > 4:
-        folded = folded[:-2]
+    for suffix in ("ab", "as", "oy", "sl", "sa"):
+        if folded.endswith(suffix) and len(folded) > len(suffix) + 2:
+            folded = folded[: -len(suffix)]
     return folded
 
 
-def names_match(ours: str, google: str) -> bool:
-    ours_compact = compact(ours)
+def names_match(ours: str, google: str, city: str = "") -> bool:
+    """True only when Google named the same business. Missing is preferred to a guess."""
+    ours_name = ours
+    if city:
+        ours_name = re.sub(re.escape(ascii_fold(city)), " ", ascii_fold(ours), flags=re.I)
+    ours_compact = compact(ours_name)
     google_compact = compact(google)
     if ours_compact and google_compact:
         if ours_compact == google_compact:
             return True
-        if len(min(ours_compact, google_compact, key=len)) >= 3 and (
-            ours_compact in google_compact or google_compact in ours_compact
-        ):
+        if google_compact in ours_compact and len(google_compact) >= 5:
+            return True
+        if ours_compact in google_compact and len(ours_compact) >= 8:
             return True
         if (
-            min(len(ours_compact), len(google_compact)) >= 6
-            and SequenceMatcher(None, ours_compact, google_compact).ratio() >= 0.86
+            min(len(ours_compact), len(google_compact)) >= 8
+            and SequenceMatcher(None, ours_compact, google_compact).ratio() >= 0.92
         ):
             return True
-    ours_tokens = tokens(ours)
-    google_fold = ascii_fold(google).lower()
-    if not ours_tokens:
-        return ascii_fold(ours).lower() in google_fold or google_fold in ascii_fold(ours).lower()
+    ours_tokens = tokens(ours_name)
     google_tokens = tokens(google)
-    return bool(ours_tokens & google_tokens) or any(token in google_fold for token in ours_tokens)
+    if not ours_tokens or not google_tokens:
+        return False
+    if google_tokens <= ours_tokens:
+        return True
+    if ours_tokens <= google_tokens:
+        extras = google_tokens - ours_tokens
+        return len(ours_tokens) >= 2 or not extras
+    overlap = ours_tokens & google_tokens
+    smaller = ours_tokens if len(ours_tokens) <= len(google_tokens) else google_tokens
+    return len(overlap) >= 2 and len(overlap) >= (len(smaller) + 1) // 2
 
 
 def catalogue_targets() -> list[dict[str, str]]:
@@ -422,7 +466,7 @@ def lookup(name: str, city: str, hint: str = "", country: str = "SE") -> dict[st
     if not parsed:
         return None
     google_name = str(parsed["name"])
-    if not names_match(short, google_name) and not names_match(name, google_name):
+    if not names_match(short, google_name, city) and not names_match(name, google_name, city):
         print("skip name", name, "!=", google_name, flush=True)
         return None
     if city and ascii_fold(city).lower() not in ascii_fold(raw).lower():
@@ -516,6 +560,31 @@ def write_places(
     return sizes
 
 
+def prune_name_mismatches(
+    by_listing: dict[str, dict[str, object]],
+    targets: list[dict[str, str]],
+) -> int:
+    """Drop stored ratings whose Google name is not this listing."""
+    by_id = {row["listingId"]: row for row in targets}
+    dropped = 0
+    for listing_id in list(by_listing):
+        target = by_id.get(listing_id)
+        stored = by_listing[listing_id]
+        google_name = stored.get("name")
+        if not target or not isinstance(google_name, str):
+            by_listing.pop(listing_id, None)
+            dropped += 1
+            continue
+        ours = target["name"]
+        city = target.get("city") or ""
+        if names_match(search_name(ours), google_name, city) or names_match(ours, google_name, city):
+            continue
+        by_listing.pop(listing_id, None)
+        dropped += 1
+    print(f"pruned Google name mismatches {dropped}", flush=True)
+    return dropped
+
+
 def drop_shared(by_listing: dict[str, dict[str, object]], targets: list[dict[str, str]]) -> None:
     school_ids = {row["listingId"] for row in targets}
     by_place: dict[str, list[str]] = {}
@@ -589,7 +658,11 @@ def requested_countries(argv: list[str]) -> tuple[str, ...] | None:
     return countries or None
 
 
-def main(split_only: bool = False, only_countries: tuple[str, ...] | None = None) -> None:
+def main(
+    split_only: bool = False,
+    only_countries: tuple[str, ...] | None = None,
+    prune_only: bool = False,
+) -> None:
     hidden = shared_listing_ids()
     school_rows = listing_targets()
     school_ids = {row["listingId"] for row in school_rows}
@@ -598,11 +671,14 @@ def main(split_only: bool = False, only_countries: tuple[str, ...] | None = None
     by_listing = load_places()
     for listing_id in by_listing:
         country_of.setdefault(listing_id, infer_country(listing_id))
-    if split_only:
+    pruned = prune_name_mismatches(by_listing, targets)
+    if prune_only or split_only:
         sizes = write_places(by_listing, country_of)
         print(
-            "split places",
+            "pruned" if prune_only else "split places",
             len(by_listing),
+            "dropped",
+            pruned,
             "countries",
             {country: size for country, size in sorted(sizes.items())},
             flush=True,
@@ -717,8 +793,27 @@ def main(split_only: bool = False, only_countries: tuple[str, ...] | None = None
     print("logos from google websites", found, "keys", len(by_key), flush=True)
 
 
+def self_test() -> int:
+    # Honest Google matches keep the stored rating.
+    assert names_match("A.R. Automoción", "TALLERES A.R. AUTOMOCIÓN")
+    assert names_match("AML", "Taller Aml")
+    assert names_match("Adrian's Garage", "Adrian’s Garage")
+    assert names_match("City Trafikskola Karlstad", "City Trafikskola")
+    assert names_match("PO's Trafikskola", "PO:s Trafikskola AB")
+    assert names_match("Carglass", "Carglass")
+    assert names_match("Alves e Estrela - Bosch Car Service", "Alves e Estrela - Bosch Car Service")
+    # A different Google business must not donate its rating.
+    assert not names_match("Adrián Menéndez", "Clínica Dr. Adrián Benito")
+    assert not names_match("Alberto", "ESTUDIO ALBERTO BURGOS")
+    print("self-test ok")
+    return 0
+
+
 if __name__ == "__main__":
+    if "--self-test" in sys.argv:
+        raise SystemExit(self_test())
     main(
         split_only="--split-only" in sys.argv,
         only_countries=requested_countries(sys.argv),
+        prune_only="--prune" in sys.argv,
     )
