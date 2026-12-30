@@ -1,4 +1,5 @@
 import { defaultLocale, locales } from '@/i18n/config';
+import { robotsBlockedAgents } from '@/lib/crawler-policy';
 import { robotsConfig } from '@/lib/robots-config';
 import { parseLocalePrefix } from '@/lib/seo/locale-path';
 import { siteUrl } from '@/lib/site';
@@ -34,7 +35,14 @@ export function renderRobotsTxt(): string {
     return ['User-agent: *', 'Disallow: /', ''].join('\n');
   }
 
+  const blockedGroups = robotsBlockedAgents().flatMap((agent) => [
+    `User-agent: ${agent}`,
+    'Disallow: /',
+    '',
+  ]);
+
   return [
+    ...blockedGroups,
     'User-agent: *',
     'Allow: /',
     ...disallowLines(),

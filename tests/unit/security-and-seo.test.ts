@@ -65,6 +65,15 @@ describe('public SEO surfaces', () => {
     expect(body).toContain('Disallow: /tung-trafik');
     expect(body).toContain('Disallow: /admin');
     expect(body).toContain('Sitemap:');
+    expect(body).not.toContain('User-agent: Googlebot');
+    expect(body).not.toContain('User-agent: Bingbot');
+    expect(body).toContain('User-agent: GPTBot');
+    expect(body).toContain('User-agent: Google-Extended');
+    expect(body).toContain('User-agent: Applebot-Extended');
+    expect(body).toMatch(/User-agent: GPTBot\nDisallow: \//);
+    expect(body).toMatch(/User-agent: Google-Extended\nDisallow: \//);
+    expect(body).toContain('User-agent: *');
+    expect(body).toContain('Allow: /');
   });
 
   it('describes a free directory, not a learner-only marketplace', () => {

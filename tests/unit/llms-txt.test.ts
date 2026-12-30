@@ -116,11 +116,12 @@ describe('/llms.txt route', () => {
 
     it('merges pageDescriptions into the Pages list', () => {
       expect(body).toContain(`- [Pricing](${ORIGIN}/pricing): Our plans.`);
-      expect(body).toContain(`- [Hello World](${ORIGIN}/blog/hello-world): First post.`);
+      expect(body).not.toContain(`- [Hello World](${ORIGIN}/blog/hello-world): First post.`);
     });
 
-    it('includes seoRoutes() entries with derived labels and skips their filtered paths', () => {
-      expect(body).toContain(`- [Aatrox](${ORIGIN}/champions/aatrox)`);
+    it('does not publish the sitemap catalogue map', () => {
+      expect(body).not.toContain(`- [Aatrox](${ORIGIN}/champions/aatrox)`);
+      expect(body).not.toContain('/blog/hello-world');
       expect(body).not.toContain('/blog#section');
       expect(body).not.toContain('](relative)');
     });

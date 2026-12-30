@@ -1,13 +1,9 @@
 //
 // The /llms.txt domain (llmstxt.org proposal): the config SHAPE (LlmsConfig) AND
-// the renderer that builds the plain-text document from it, using the same public
-// page sources + filters as the sitemap (src/lib/nav.ts + src/lib/seo-routes.ts).
-// The route src/app/llms.txt/route.ts only SERVES what renderLlmsTxt() returns —
-// no construction lives there. The per-app VALUE is the user-owned llmsConfig in
-// src/lib/llms-config.ts; the framework owns this shape + renderer so /llms.txt
-// stays standard and can be patched centrally.
+// the renderer that builds a short public-page document from nav + llms-config.
+// Catalogue URLs stay in the sitemap for search engines; they are not listed
+// here as a bulk map.
 import { navItems } from '@/lib/nav';
-import { seoRoutes } from '@/lib/seo-routes';
 import { siteDescription, siteName, siteUrl } from '@/lib/site';
 
 /** A single link line rendered as `- [label](url)` or `- [label](url): description`. */
@@ -51,19 +47,12 @@ function resolveHref(href: string): string {
   return href.startsWith('/') ? `${siteUrl}${href}` : href;
 }
 
-/** Derive a readable label from a programmatic path, e.g. /blog/hi-there -> Hi There. */
-function labelFromPath(path: string): string {
-  const segment = path.split('/').filter(Boolean).pop() ?? path;
-  return segment.replace(/[-_]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
-}
-
-/** Build the /llms.txt document from the user-owned config + the SAME public page
- *  sources + filters as src/app/sitemap.ts. Async because seoRoutes() may fetch. */
+/** Build the /llms.txt document from nav and the user-owned config. Sitemap
+ *  catalogue URLs are omitted so this file is not a bulk directory dump. */
 export async function renderLlmsTxt(config: LlmsConfig): Promise<string> {
   const blocks: string[] = [`# ${siteName}`, `> ${siteDescription}`];
   if (config.intro) blocks.push(config.intro);
 
-  // Pages — dedupe seeded with '/', mirroring src/app/sitemap.ts.
   const seen = new Set<string>(['/']);
   const pageLines: string[] = [renderLink('Home', `${siteUrl}/`, config.pageDescriptions?.['/'])];
 
@@ -76,20 +65,6 @@ export async function renderLlmsTxt(config: LlmsConfig): Promise<string> {
     seen.add(item.href);
     pageLines.push(
       renderLink(item.label, `${siteUrl}${item.href}`, config.pageDescriptions?.[item.href]),
-    );
-  }
-
-  for (const route of await seoRoutes()) {
-    if (!route.path.startsWith('/')) continue;
-    if (route.path.includes('#')) continue;
-    if (seen.has(route.path)) continue;
-    seen.add(route.path);
-    pageLines.push(
-      renderLink(
-        labelFromPath(route.path),
-        `${siteUrl}${route.path}`,
-        config.pageDescriptions?.[route.path],
-      ),
     );
   }
 

@@ -15,6 +15,7 @@
 
 import { type NextRequest, NextResponse } from 'next/server';
 import { isLocale } from '@/i18n/config';
+import { blockedCrawlerMayRead, isBlockedCrawler } from '@/lib/crawler-policy';
 import { buildCsp, createCspNonce, publicPageNonce } from '@/lib/csp';
 import { cspExtraSources } from '@/lib/csp-extra-sources';
 import {
@@ -41,6 +42,15 @@ export function proxy(request: NextRequest) {
   // signup-resume — not in this file unless there is a clear edge need.
 
   const csp = buildCsp(nonce, isDev, process.env.NEXT_PUBLIC_API_URL ?? '', cspExtraSources);
+
+  if (
+    isBlockedCrawler(request.headers.get('user-agent')) &&
+    !blockedCrawlerMayRead(request.nextUrl.pathname)
+  ) {
+    const response = new NextResponse('Forbidden', { status: 403 });
+    response.headers.set('Content-Security-Policy', csp);
+    return freshDocument(response);
+  }
 
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set('x-nonce', nonce);
