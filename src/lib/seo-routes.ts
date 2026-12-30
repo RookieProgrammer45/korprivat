@@ -45,6 +45,12 @@ const EDITORIAL: SeoRoute[] = [
     lastModified: '2026-11-27',
   },
   {
+    path: '/blog/korkort-b-norrkoping',
+    priority: 0.75,
+    changeFrequency: 'monthly',
+    lastModified: '2026-12-30',
+  },
+  {
     path: '/blog/korkort-b-linkoping',
     priority: 0.75,
     changeFrequency: 'monthly',
