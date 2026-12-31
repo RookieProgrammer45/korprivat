@@ -4393,8 +4393,12 @@
     "countries": {
       "SE": "Schweden",
       "NO": "Norwegen",
+      "DK": "Dänemark",
       "FI": "Finnland",
-      "NL": "Niederlande"
+      "NL": "Niederlande",
+      "FR": "Frankreich",
+      "GB": "Vereinigtes Königreich",
+      "ES": "Spanien"
     },
     "notes": {
       "offerThrough20261231": "Die Seite sagt, das Angebot gilt bis zum 31. Dezember 2026.",
@@ -4402,6 +4406,7 @@
       "variableFee": "Die Seite sagt, die Monatsrate kann sich ändern.",
       "mileageChoice": "Die Seite lässt 1 000, 1 500, 2 000 oder 3 000 skandinavische Meilen pro Jahr wählen.",
       "taxListedSeparately": "Die Seite nennt die jährliche Fahrzeugsteuer getrennt.",
+      "vatListedSeparately": "Die Seite weist die Mehrwertsteuer gesondert aus.",
       "feesExtra": "Eine Einrichtungsgebühr und eine Verwaltungsgebühr kommen dazu. Mehrkilometer werden getrennt berechnet.",
       "serviceIncluded": "Der Servicevertrag ist enthalten.",
       "kiaFinans": "Kia Finans, zusammen mit der Santander Consumer Bank, ist der Leasinggeber.",

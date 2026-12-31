@@ -132,6 +132,58 @@ describe('compareDealerships', () => {
     expect(cars[0]?.dealerCity).toBe('Borlänge');
   });
 
+  it('does not list a car whose own name says it is sold', () => {
+    const shop = dealer({
+      id: 'sold-shop',
+      name: 'Sålda bilar',
+      vehicles: [
+        vehicle({
+          name: 'Såld: Volvo V60',
+          price: 219900,
+          currency: 'SEK',
+          sourceUrl: 'https://sold.se/v60',
+          year: 2021,
+          fuel: 'Diesel',
+        }),
+        vehicle({
+          name: 'Saab 9-3 Svensksåld',
+          price: 89000,
+          currency: 'SEK',
+          sourceUrl: 'https://sold.se/saab',
+          year: 2008,
+          fuel: 'Diesel',
+        }),
+        vehicle({
+          name: 'Bilen är såld Tayron',
+          price: 469900,
+          currency: 'SEK',
+          sourceUrl: 'https://sold.se/tayron',
+          year: 2026,
+          fuel: 'Bensin',
+        }),
+        vehicle({
+          name: 'Sold Volvo XC40',
+          price: 289000,
+          currency: 'SEK',
+          sourceUrl: 'https://sold.se/xc40',
+          year: 2022,
+          fuel: 'El',
+        }),
+      ],
+    });
+    expect(publishedCars([shop]).map((car) => car.vehicle.name)).toEqual(['Saab 9-3 Svensksåld']);
+    expect(
+      listDealerships().every((row) =>
+        row.vehicles.every(
+          (item) =>
+            !/\b(såld|solgt|myyty|sold|vendido|vendida|vendu|vendue|verkauft|venduto|sprzedany)\b/i.test(
+              item.name.replace(/svensks[aå]ld/gi, ' '),
+            ),
+        ),
+      ),
+    ).toBe(true);
+  });
+
   it('includes Danish dealers from the public member list', () => {
     const danish = listDealerships().filter((dealer) => dealer.country === 'DK' && dealer.website);
     expect(danish.length).toBeGreaterThan(100);

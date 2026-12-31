@@ -1907,26 +1907,6 @@
       "websiteStatus": "OK"
     },
     {
-      "id": "no81ccbd-christian-f-rde-trafikkskole-as",
-      "country": "NO",
-      "name": "Christian Førde Trafikkskole AS",
-      "city": "Bodø",
-      "website": "http://kolstadtrafikkskole.no",
-      "categories": [
-        "B",
-        "BE"
-      ],
-      "heavy": [],
-      "email": "post@kolstadtrafikkskole.no",
-      "phone": "+4791129149",
-      "lessonPrice": 2120,
-      "lessonMinutes": null,
-      "currency": "NOK",
-      "sourceUrl": "http://kolstadtrafikkskole.no",
-      "checkedAt": "2026-10-30",
-      "websiteStatus": "OK"
-    },
-    {
       "id": "no0da8ac-f-rerkortsenteret-bod-as",
       "country": "NO",
       "name": "Førerkortsenteret Bodø AS",
@@ -2001,11 +1981,11 @@
       "heavy": [],
       "email": "post@kolstadtrafikkskole.no",
       "phone": "+4791129149",
-      "lessonPrice": 2120,
-      "lessonMinutes": null,
+      "lessonPrice": 945,
+      "lessonMinutes": 45,
       "currency": "NOK",
       "sourceUrl": "http://www.kolstadtrafikkskole.no",
-      "checkedAt": "2026-10-30",
+      "checkedAt": "2026-12-29",
       "websiteStatus": "OK"
     },
     {
@@ -2128,12 +2108,12 @@
       "heavy": [],
       "email": "post@pptrafikkskole.no",
       "phone": "+4769109700",
-      "lessonPrice": 995,
-      "lessonMinutes": 45,
+      "lessonPrice": null,
+      "lessonMinutes": null,
       "currency": "NOK",
       "sourceUrl": "http://polepositiontrafikkskole.tabs.no",
-      "checkedAt": "2026-10-30",
-      "websiteStatus": "OK"
+      "checkedAt": "2026-12-30",
+      "websiteStatus": "SITE_UNREACHABLE"
     },
     {
       "id": "nof95c90-wright-tr-skole-as-avd-sarpsborg-tungbil",
@@ -2383,11 +2363,11 @@
       ],
       "email": "post@helgelandts.no",
       "phone": "+4790699220",
-      "lessonPrice": 2000,
+      "lessonPrice": 910,
       "lessonMinutes": null,
       "currency": "NOK",
       "sourceUrl": "http://www.helgelandts.no",
-      "checkedAt": "2026-10-30",
+      "checkedAt": "2026-12-29",
       "websiteStatus": "OK"
     },
     {
@@ -2761,12 +2741,12 @@
       "heavy": [],
       "email": "knut@drobaktrafikkskole.no",
       "phone": "+4791179999",
-      "lessonPrice": 900,
-      "lessonMinutes": 45,
+      "lessonPrice": null,
+      "lessonMinutes": null,
       "currency": "NOK",
       "sourceUrl": "http://www.drobaktrafikkskole.no",
-      "checkedAt": "2026-10-30",
-      "websiteStatus": "OK"
+      "checkedAt": "2026-12-30",
+      "websiteStatus": "SITE_UNREACHABLE"
     },
     {
       "id": "no17941b-sans-trafikkskole-as",
@@ -3475,11 +3455,11 @@
       "heavy": [],
       "email": "kjoreklar@hotmail.com",
       "phone": "+4792889372",
-      "lessonPrice": 1900,
-      "lessonMinutes": null,
+      "lessonPrice": 880,
+      "lessonMinutes": 45,
       "currency": "NOK",
       "sourceUrl": "https://kjoreklartrafikkskole.no",
-      "checkedAt": "2026-10-30",
+      "checkedAt": "2026-12-29",
       "websiteStatus": "OK"
     },
     {
@@ -4198,11 +4178,11 @@
       "heavy": [],
       "email": "kontakt@norvest.no",
       "phone": "+4793064064",
-      "lessonPrice": 2200,
-      "lessonMinutes": 75,
+      "lessonPrice": 960,
+      "lessonMinutes": 45,
       "currency": "NOK",
       "sourceUrl": "http://norvest.no",
-      "checkedAt": "2026-10-30",
+      "checkedAt": "2026-12-30",
       "websiteStatus": "OK"
     },
     {
@@ -5527,11 +5507,11 @@
       "heavy": [],
       "email": "post@hessengtrafikkskole.no",
       "phone": "+4790767818",
-      "lessonPrice": 2310,
+      "lessonPrice": 925,
       "lessonMinutes": null,
       "currency": "NOK",
       "sourceUrl": "http://hessengtrafikkskole.no",
-      "checkedAt": "2026-10-30",
+      "checkedAt": "2026-12-29",
       "websiteStatus": "OK"
     },
     {
@@ -7753,11 +7733,11 @@
       "heavy": [],
       "email": "rune@fliringtrafikkskole.no",
       "phone": "+4798047702",
-      "lessonPrice": 1890,
-      "lessonMinutes": 75,
+      "lessonPrice": 945,
+      "lessonMinutes": 45,
       "currency": "NOK",
       "sourceUrl": "http://fliringtrafikkskole.no",
-      "checkedAt": "2026-10-30",
+      "checkedAt": "2026-12-29",
       "websiteStatus": "OK"
     },
     {
@@ -8818,11 +8798,11 @@
       ],
       "email": null,
       "phone": null,
-      "lessonPrice": 2500,
-      "lessonMinutes": 90,
+      "lessonPrice": 875,
+      "lessonMinutes": 45,
       "currency": "NOK",
       "sourceUrl": "http://www.teammolde.no",
-      "checkedAt": "2026-10-30",
+      "checkedAt": "2026-12-29",
       "websiteStatus": "OK"
     },
     {
@@ -9319,11 +9299,11 @@
       "heavy": [],
       "email": "ruben@byensas.no",
       "phone": "+4799416107",
-      "lessonPrice": 2000,
-      "lessonMinutes": null,
+      "lessonPrice": 990,
+      "lessonMinutes": 45,
       "currency": "NOK",
       "sourceUrl": "http://byensas.no",
-      "checkedAt": "2026-10-30",
+      "checkedAt": "2026-12-29",
       "websiteStatus": "OK"
     },
     {
@@ -9414,11 +9394,11 @@
       "heavy": [],
       "email": "post@fagerthuntrafikkskole.no",
       "phone": "+4747669900",
-      "lessonPrice": 2080,
+      "lessonPrice": 1040,
       "lessonMinutes": null,
       "currency": "NOK",
       "sourceUrl": "http://fagerthuntrafikkskole.no",
-      "checkedAt": "2026-10-30",
+      "checkedAt": "2026-12-29",
       "websiteStatus": "OK"
     },
     {
@@ -10864,11 +10844,11 @@
       "heavy": [],
       "email": "hei@koer.no",
       "phone": "+4721510022",
-      "lessonPrice": 1760,
+      "lessonPrice": null,
       "lessonMinutes": null,
       "currency": "NOK",
       "sourceUrl": "http://www.koer.no",
-      "checkedAt": "2026-10-28",
+      "checkedAt": "2026-12-30",
       "websiteStatus": "OK"
     },
     {
@@ -14402,11 +14382,11 @@
       "heavy": [],
       "email": null,
       "phone": null,
-      "lessonPrice": 550,
-      "lessonMinutes": null,
+      "lessonPrice": 820,
+      "lessonMinutes": 45,
       "currency": "NOK",
       "sourceUrl": "http://www.bjorgs.no",
-      "checkedAt": "2026-10-30",
+      "checkedAt": "2026-12-29",
       "websiteStatus": "OK"
     },
     {
@@ -14676,11 +14656,11 @@
       "heavy": [],
       "email": "post@ntts.no",
       "phone": "+4790010438",
-      "lessonPrice": 2500,
+      "lessonPrice": 910,
       "lessonMinutes": null,
       "currency": "NOK",
       "sourceUrl": "http://nordtromstrafikkskolesenter.tabs.no",
-      "checkedAt": "2026-10-30",
+      "checkedAt": "2026-12-29",
       "websiteStatus": "OK"
     },
     {
@@ -15761,11 +15741,11 @@
       "heavy": [],
       "email": "post@byasentrafikkskole.no",
       "phone": "+4740632018",
-      "lessonPrice": 2135,
-      "lessonMinutes": null,
+      "lessonPrice": 940,
+      "lessonMinutes": 45,
       "currency": "NOK",
       "sourceUrl": "http://www.byasentrafikkskole.no",
-      "checkedAt": "2026-10-30",
+      "checkedAt": "2026-12-29",
       "websiteStatus": "OK"
     },
     {
@@ -15850,11 +15830,11 @@
       "heavy": [],
       "email": "post@moxnestrafikkskole.no",
       "phone": null,
-      "lessonPrice": 1690,
-      "lessonMinutes": null,
+      "lessonPrice": 960,
+      "lessonMinutes": 45,
       "currency": "NOK",
-      "sourceUrl": "http://moxnestrafikkskole.no/",
-      "checkedAt": "2026-10-30",
+      "sourceUrl": "https://moxnestrafikkskole.no/priser/",
+      "checkedAt": "2026-12-29",
       "websiteStatus": "OK"
     },
     {
@@ -16067,11 +16047,11 @@
       ],
       "email": null,
       "phone": null,
-      "lessonPrice": 1650,
-      "lessonMinutes": null,
+      "lessonPrice": 925,
+      "lessonMinutes": 45,
       "currency": "NOK",
       "sourceUrl": "http://bobtrafikkskoletonsberg.no",
-      "checkedAt": "2026-10-30",
+      "checkedAt": "2026-12-29",
       "websiteStatus": "OK"
     },
     {
@@ -16242,11 +16222,11 @@
       "heavy": [],
       "email": "terje@tsolbakken.no",
       "phone": "+4755189240",
-      "lessonPrice": 1327,
-      "lessonMinutes": null,
+      "lessonPrice": 995,
+      "lessonMinutes": 45,
       "currency": "NOK",
-      "sourceUrl": "http://www.ostenstad.no",
-      "checkedAt": "2026-10-30",
+      "sourceUrl": "https://tsolbakken.no/priser/",
+      "checkedAt": "2026-12-29",
       "websiteStatus": "OK"
     },
     {

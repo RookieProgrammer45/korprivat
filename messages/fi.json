@@ -4393,8 +4393,12 @@
     "countries": {
       "SE": "Ruotsi",
       "NO": "Norja",
+      "DK": "Tanska",
       "FI": "Suomi",
-      "NL": "Alankomaat"
+      "NL": "Alankomaat",
+      "FR": "Ranska",
+      "GB": "Yhdistynyt kuningaskunta",
+      "ES": "Espanja"
     },
     "notes": {
       "offerThrough20261231": "Sivu sanoo, että tarjous on voimassa 31. joulukuuta 2026 asti.",
@@ -4402,6 +4406,7 @@
       "variableFee": "Sivu sanoo, että kuukausimaksu voi muuttua.",
       "mileageChoice": "Sivulla voit valita 1 000, 1 500, 2 000 tai 3 000 peninkulmaa vuodessa.",
       "taxListedSeparately": "Sivu ilmoittaa ajoneuvoveron vuodessa erikseen.",
+      "vatListedSeparately": "Sivu ilmoittaa arvonlisäveron erikseen.",
       "feesExtra": "Avausmaksu ja hallintomaksu tulevat lisäksi. Ylikilometrit laskutetaan erikseen.",
       "serviceIncluded": "Huoltosopimus sisältyy.",
       "kiaFinans": "Kia Finans yhdessä Santander Consumer Bankin kanssa on leasingyhtiö.",

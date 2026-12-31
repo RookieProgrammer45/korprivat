@@ -60,7 +60,6 @@ def extract(url: str, text: str) -> dict[str, int]:
         put(found, "se-vw-polo-life-swe", first(r"från endast\s+(\d[\d ]*)\s*kr/mån", text))
     elif "erbjudanden.html" in url:
         put(found, "se-vw-golf-life-edition", first(r"Golf Life Edition från\s+(\d[\d ]*)\s*kr/mån", text))
-        put(found, "se-vw-t-roc-life", first(r"T-Roc från\s+(\d[\d ]*)\s*kr/mån", text))
         put(found, "se-vw-id-polo-life", first(r"ID\. Polo Life från\s+(\d[\d ]*)\s*kr/mån", text))
         put(found, "se-vw-id-tiguan-life-77", first(r"ID\. Tiguan Life 77 kWh från\s+(\d[\d ]*)\s*kr/mån", text))
         put(
@@ -79,6 +78,8 @@ def extract(url: str, text: str) -> dict[str, int]:
             "se-vw-id7-tourer-pro-s",
             first(r"ID\.7 Tourer Pro S SWE Edition.{0,240}?(\d[\d ]*)\s*kr/mån", text),
         )
+    elif "modeller/t-roc" in url:
+        put(found, "se-vw-t-roc-life", first(r"Privatleasa från\s+(\d[\d ]*)\s*kr/mån", text))
     elif "modeller/id3" in url:
         put(found, "se-vw-id3-neo-trend", first(r"Privatleasa från\s+(\d[\d ]*)\s*kr/mån", text))
     elif "id-polo/kopa" in url:
@@ -189,6 +190,26 @@ def fetch(url: str) -> str:
     return raw.decode(charset, "replace")
 
 
+def dealer_amount_still_on_page(row: dict, text: str) -> bool:
+    if not text:
+        return False
+    model = str(row.get("model") or "")
+    amount = row.get("amount")
+    if not model or not isinstance(amount, (int, float)) or isinstance(amount, bool):
+        return False
+    pretty = f"{amount:,}".replace(",", " ")
+    dotted = f"{amount:,}".replace(",", ".")
+    whole = str(int(amount)) if float(amount).is_integer() else str(amount)
+    pennies = f"{float(amount):.2f}"
+    return model.casefold() in text.casefold() and (
+        pretty in text
+        or dotted in text
+        or whole in text
+        or pennies in text
+        or str(amount) in text
+    )
+
+
 def apply(data: dict, readings: dict[str, dict[str, int]], unreadable: list[str]) -> tuple[list[str], list[str]]:
     updated: list[str] = []
     missing: list[str] = []
@@ -198,6 +219,57 @@ def apply(data: dict, readings: dict[str, dict[str, int]], unreadable: list[str]
             continue
         found = readings.get(source, {})
         if row["id"] not in found or found[row["id"]] <= 0:
+            dealer_row = str(row["id"]).startswith(
+                (
+                    "se-dealer-",
+                    "dk-dealer-",
+                    "dk-hyundai-",
+                    "dk-renault-",
+                    "dk-toyota-",
+                    "no-dealer-",
+                    "no-toyota-",
+                    "no-bmw-",
+                    "no-mercedes-",
+                    "no-suzuki-",
+                    "fi-dealer-",
+                    "fi-kia-",
+                    "fi-hyundai-",
+                    "fi-cupra-",
+                    "fi-audi-",
+                    "fi-mitsubishi-",
+                    "fi-bmw-",
+                    "nl-dealer-",
+                    "nl-toyota-",
+                    "nl-seat-",
+                    "nl-skoda-",
+                    "nl-kia-",
+                    "nl-audi-",
+                    "nl-cupra-",
+                    "nl-hyundai-",
+                    "fr-renault-",
+                    "fr-peugeot-",
+                    "fr-citroen-",
+                    "fr-toyota-",
+                    "gb-toyota-",
+                    "gb-suzuki-",
+                    "gb-renault-",
+                    "gb-dacia-",
+                    "gb-byd-",
+                    "gb-ford-",
+                    "gb-mazda-",
+                    "gb-citroen-",
+                    "es-toyota-",
+                    "es-kia-",
+                    "es-skoda-",
+                    "es-byd-",
+                    "es-audi-",
+                    "es-honda-",
+                    "es-mg-",
+                )
+            )
+            if dealer_row and dealer_amount_still_on_page(row, readings.get(source + "#text", "")):
+                row["checkedAt"] = TODAY
+                continue
             missing.append(row["id"])
             continue
         fresh = found[row["id"]]
@@ -224,7 +296,9 @@ def write_refresh() -> int:
     unreadable: list[str] = []
     for url in urls:
         try:
-            readings[url] = extract(url, plain(fetch(url)))
+            text = plain(fetch(url))
+            readings[url] = extract(url, text)
+            readings[url + "#text"] = text
             print("read", url, sorted(readings[url]), flush=True)
         except Exception as error:
             unreadable.append(url)

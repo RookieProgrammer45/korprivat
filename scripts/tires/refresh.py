@@ -80,8 +80,11 @@ def extract(url: str, text: str) -> dict[str, float]:
         change = first(r"Från\s+(\d+)\s*kr", text)
         if change:
             found["se-bilia-car-change"] = change
-        if re.search(r"Från\s+1\.195\s*kr", text):
-            found["se-bilia-car-hotel"] = 1195
+        return found
+    if "bilia.se/verkstad/dacktjanster/dackhotell" in url:
+        hotel = re.search(r"Prisgrupp 1\s+([\d.]+)\s*kr/säsong", text, re.I)
+        if hotel:
+            found["se-bilia-car-hotel"] = int(hotel.group(1).replace(".", ""))
         return found
     if "holmgrensbil.se" in url and "dackbyte" in url:
         price = first(r"däckbyte för endast\s+(\d+)\s*kr", text)
@@ -132,8 +135,8 @@ def extract(url: str, text: str) -> dict[str, float]:
         if price:
             found["no-autoria-car-change"] = price
         return found
-    if "bos.no" in url and "dekkskift" in url:
-        price = first(r"hjulskift fra\s+(\d+)\s*kr", text)
+    if "bos.no" in url and ("dekkskift" in url or "dekkhotell" in url):
+        price = first(r"hjulskift fra\s+(\d+)\s*kr", text) or first(r"Hjulskift\s*-\s*(\d+)\s*kr", text)
         if price:
             found["no-bos-car-change"] = price
         return found
@@ -292,9 +295,14 @@ def self_test() -> int:
     assert mekonomen == {"se-mekonomen-car-change": 249}, mekonomen
     bilia = extract(
         "https://www.bilia.se/verkstad/dacktjanster/dackbyte/",
-        "Från 495 kr Däckhotell Från 1.195 kr",
+        "Från 495 kr",
     )
-    assert bilia == {"se-bilia-car-change": 495, "se-bilia-car-hotel": 1195}, bilia
+    assert bilia == {"se-bilia-car-change": 495}, bilia
+    bilia_hotel = extract(
+        "https://www.bilia.se/verkstad/dacktjanster/dackhotell/",
+        "Prisgrupp 1 1.695 kr/säsong Inklusive däckbyte",
+    )
+    assert bilia_hotel == {"se-bilia-car-hotel": 1695}, bilia_hotel
     holmgren = extract(
         "https://www.holmgrensbil.se/dackverkstad/dackbyte",
         "däckbyte för endast 475 kr",
@@ -344,6 +352,11 @@ def self_test() -> int:
         "Bestill hjulskift fra 699 kr",
     )
     assert steen == {"no-bos-car-change": 699}, steen
+    steen_hotel = extract(
+        "https://www.bos.no/bilverksted/dekkhotell",
+        "Priser - hjulskift per 01.03.2026: Hjulskift - 699 kr",
+    )
+    assert steen_hotel == {"no-bos-car-change": 699}, steen_hotel
     print("self-test ok")
     return 0
 

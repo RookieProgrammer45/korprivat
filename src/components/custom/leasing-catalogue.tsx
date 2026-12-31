@@ -14,7 +14,7 @@ import {
 import { intlLocale } from '@/lib/intl-locale';
 import { leasingSearchPath } from '@/lib/seo/leasing-search-path';
 
-const COUNTRY_ORDER = ['SE', 'NO', 'FI', 'NL'];
+const COUNTRY_ORDER = ['SE', 'NO', 'DK', 'FI', 'NL', 'FR', 'GB', 'ES'];
 
 export async function LeasingCatalogue({
   filters,

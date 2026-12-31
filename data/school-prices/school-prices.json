@@ -8,13 +8,13 @@
     "priceSource": "Each school's own website or its web shop; extracted automatically, spot-checked manually",
     "counts": {
       "schools": 1086,
-      "withLessonPrice": 351,
+      "withLessonPrice": 347,
       "withIntensivePrice": 150,
-      "linkedToListings": 476,
-      "listingIdsLinked": 569,
-      "withRisk1Price": 373,
+      "linkedToListings": 483,
+      "listingIdsLinked": 576,
+      "withRisk1Price": 371,
       "withRisk2Price": 338,
-      "withPackagePrice": 370,
+      "withPackagePrice": 369,
       "withHeavyTraining": 111,
       "withHeavyPrice": 59,
       "withPhone": 383,
@@ -3401,18 +3401,18 @@
       },
       "testLessonSek": null,
       "risk1Sek": 900,
-      "risk2Sek": 3300,
+      "risk2Sek": 3400,
       "intensive": {
         "offered": "ON_REQUEST",
         "cheapestPriceSek": null,
         "courses": []
       },
       "status": "OK",
-      "sourceUrl": "https://elev.gotlandstrafikskola.se/shop",
+      "sourceUrl": "https://elev.gotlandstrafikskola.se/shop/personbil-2",
       "social": [
         "https://www.facebook.com/gotlands.trafikskolaab"
       ],
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-30",
       "packages": [
         {
           "name": "5 körlektioner",
@@ -3442,13 +3442,13 @@
           "name": "Kom-igång-paket",
           "lessons": null,
           "contents": "paket med körlektioner och teori",
-          "priceSek": 3630
+          "priceSek": 4429
         },
         {
           "name": "Kom-igång-paket kampanj",
           "lessons": null,
           "contents": "paket med körlektioner och teori",
-          "priceSek": 3350
+          "priceSek": 4000
         }
       ],
       "heavy": null,
@@ -3824,12 +3824,12 @@
         "courses": []
       },
       "status": "OK",
-      "sourceUrl": "https://ansans.nu/b-korkort-pris/",
+      "sourceUrl": "https://ansans.nu/shop/personbil/1-korlektion-personbil",
       "social": [
         "https://www.facebook.com/AnSans-Trafikskola-136568746407883/?epa=SEARCH_BOX",
         "https://www.instagram.com/ansans_trafikskola/"
       ],
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-30",
       "packages": [
         {
           "name": "10-paket",
@@ -6544,10 +6544,10 @@
       ],
       "website": "https://postrafikskola.se",
       "lesson": {
-        "priceSek": 900,
-        "minutes": 50,
-        "pricePerMinuteSek": 18,
-        "note": "vardag"
+        "priceSek": null,
+        "minutes": null,
+        "pricePerMinuteSek": null,
+        "note": null
       },
       "testLessonSek": null,
       "risk1Sek": 1200,
@@ -6564,12 +6564,12 @@
         ]
       },
       "status": "OK",
-      "sourceUrl": "https://postrafikskola.se/priser/",
+      "sourceUrl": "https://elev.postrafikskola.se/shop/personbil",
       "social": [
         "https://www.facebook.com/postrafikskola/",
         "https://www.instagram.com/postrafikskola/"
       ],
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-30",
       "packages": [
         {
           "name": "Paket 5 körlektioner",
@@ -6718,13 +6718,13 @@
       "website": "https://hammarstrandstrafikskola.se",
       "lesson": {
         "priceSek": 1250,
-        "minutes": 60,
-        "pricePerMinuteSek": 20.8,
+        "minutes": null,
+        "pricePerMinuteSek": null,
         "note": null
       },
       "testLessonSek": 650,
       "risk1Sek": 900,
-      "risk2Sek": 2000,
+      "risk2Sek": 2400,
       "intensive": {
         "offered": "ON_REQUEST",
         "cheapestPriceSek": null,
@@ -6737,7 +6737,7 @@
         "https://www.instagram.com/hammarstrandstrafikskola/",
         "https://www.facebook.com/hammarstrandstrafikskola"
       ],
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-30",
       "packages": [
         {
           "name": "Teoripaket 1",
@@ -9901,12 +9901,12 @@
         "courses": []
       },
       "status": "OK",
-      "sourceUrl": "https://www.citytrafikskolakalmar.se/priser/",
+      "sourceUrl": "https://citytrafikskolakalmar.se/priser-paket",
       "social": [
         "https://www.facebook.com/profile.php?id=61569615578264",
         "https://www.instagram.com/citytrafikskolaikalmar/"
       ],
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-30",
       "packages": [
         {
           "name": "PAKET 1",
@@ -11892,7 +11892,7 @@
         "priceSek": 850,
         "minutes": 60,
         "pricePerMinuteSek": 14.2,
-        "note": "Ordinarie vardagslektion"
+        "note": null
       },
       "testLessonSek": 850,
       "risk1Sek": null,
@@ -11909,7 +11909,7 @@
         "https://www.instagram.com/almhult_trafikskola/",
         "https://www.tiktok.com/@almhult.trafikskola"
       ],
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-30",
       "packages": [
         {
           "name": "Paket 1",
@@ -13248,7 +13248,7 @@
       "lesson": {
         "priceSek": 850,
         "minutes": 50,
-        "pricePerMinuteSek": 17,
+        "pricePerMinuteSek": 17.0,
         "note": null
       },
       "testLessonSek": null,
@@ -13271,7 +13271,7 @@
         "https://instagram.com/centralatrafikskolan_pite",
         "https://facebook.com/profile.php?id=61572182487357"
       ],
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-30",
       "packages": [
         {
           "name": "Intensivpaket",
@@ -19714,12 +19714,12 @@
         "courses": []
       },
       "status": "OK",
-      "sourceUrl": "https://svedalatrafikskola.se/",
+      "sourceUrl": "https://svedalatrafikskola.se/priser",
       "social": [
         "https://www.facebook.com/svedalatrafikskola/",
         "https://www.instagram.com/svedalatrafikskola/"
       ],
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-30",
       "packages": [
         {
           "name": "Startpaket BIL - Förare för livet",
@@ -23945,9 +23945,9 @@
       "website": "https://korkortsstudio.se",
       "lesson": {
         "priceSek": 990,
-        "minutes": 60,
-        "pricePerMinuteSek": 16.5,
-        "note": "vardag ordinarie pris"
+        "minutes": null,
+        "pricePerMinuteSek": null,
+        "note": "helg 1050 kr"
       },
       "testLessonSek": 590,
       "risk1Sek": 560,
@@ -23979,7 +23979,7 @@
         "https://www.instagram.com/korkorts.studio/",
         "https://www.facebook.com/korkortsstudio/"
       ],
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-30",
       "packages": [
         {
           "name": "Körpaket 5 Lektioner",
@@ -26885,7 +26885,7 @@
         "priceSek": 950,
         "minutes": 60,
         "pricePerMinuteSek": 15.8,
-        "note": "Ordinarie vardagslektion"
+        "note": null
       },
       "testLessonSek": null,
       "risk1Sek": 399,
@@ -26908,7 +26908,7 @@
         "https://www.instagram.com/saltistrafikskola/",
         "https://www.tiktok.com/@saltistrafikskola"
       ],
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-30",
       "packages": [
         {
           "name": "5 körlektioner",
@@ -28934,7 +28934,7 @@
         "priceSek": 690,
         "minutes": 40,
         "pricePerMinuteSek": 17.3,
-        "note": "Ordinarie vardagslektion"
+        "note": null
       },
       "testLessonSek": 1300,
       "risk1Sek": 590,
@@ -28945,12 +28945,12 @@
         "courses": []
       },
       "status": "OK",
-      "sourceUrl": "https://hornstullstrafikskola.com/prices",
+      "sourceUrl": "https://hornstullstrafikskola.com/priser",
       "social": [
         "https://www.facebook.com/HornstullsTrafikskola",
         "https://www.instagram.com/hornstullstrafikskola"
       ],
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-30",
       "packages": [
         {
           "name": "5 paketet",
@@ -29975,13 +29975,13 @@
       ],
       "website": "https://trafiko.se",
       "lesson": {
-        "priceSek": 499,
-        "minutes": 55,
-        "pricePerMinuteSek": 9.1,
-        "note": "vardag, standard"
+        "priceSek": 1249,
+        "minutes": 80,
+        "pricePerMinuteSek": 15.6,
+        "note": "Ordinarie körlektion 80 min kostar 1 249 kr i Stockholm och Göteborg. Malmö anger 1 099 kr. Första lektionen är ett kampanjpris."
       },
       "testLessonSek": null,
-      "risk1Sek": 499,
+      "risk1Sek": null,
       "risk2Sek": null,
       "intensive": {
         "offered": "ON_REQUEST",
@@ -29989,13 +29989,13 @@
         "courses": []
       },
       "status": "OK",
-      "sourceUrl": "https://trafiko.se/priser",
+      "sourceUrl": "https://trafiko.se/priser/stockholm",
       "social": [
         "https://www.tiktok.com/@trafiko",
         "https://www.facebook.com/trafiko.se/",
         "https://www.instagram.com/trafiko.se/"
       ],
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-29",
       "packages": [],
       "phone": null,
       "inbox": {
@@ -31652,7 +31652,7 @@
         "priceSek": 1150,
         "minutes": 70,
         "pricePerMinuteSek": 16.4,
-        "note": "automat & manuell, till gg helg 150kr"
+        "note": "automat och manuell, tillägg helg 150 kr"
       },
       "testLessonSek": 800,
       "risk1Sek": 850,
@@ -31670,7 +31670,7 @@
       },
       "status": "OK",
       "sourceUrl": "https://www.trollbackenstrafikskola.se/prislista",
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-30",
       "packages": [
         {
           "name": "Paket Liten",
@@ -32231,10 +32231,10 @@
       ],
       "website": "https://gladjenstrafikskola.com",
       "lesson": {
-        "priceSek": 900,
-        "minutes": 50,
-        "pricePerMinuteSek": 18,
-        "note": "Ordinarie vardagslektion, automatväxlad bil"
+        "priceSek": null,
+        "minutes": null,
+        "pricePerMinuteSek": null,
+        "note": null
       },
       "testLessonSek": null,
       "risk1Sek": null,
@@ -32244,12 +32244,12 @@
         "cheapestPriceSek": null,
         "courses": []
       },
-      "status": "OK",
+      "status": "PRICE_NOT_PUBLISHED",
       "sourceUrl": "https://gladjenstrafikskola.com/",
       "social": [
         "https://www.instagram.com/Gladjenstrafikskola_ab/"
       ],
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-30",
       "packages": [
         {
           "name": "Start paket",
@@ -32867,7 +32867,7 @@
         "priceSek": 895,
         "minutes": 55,
         "pricePerMinuteSek": 16.3,
-        "note": "vardag"
+        "note": null
       },
       "testLessonSek": null,
       "risk1Sek": 600,
@@ -32883,7 +32883,7 @@
         "https://www.facebook.com/kerstinstrafikskola.se/",
         "https://www.facebook.com/kerstinstrafikskola.se"
       ],
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-30",
       "packages": [
         {
           "name": "Allinklusive Big Pack",
@@ -36313,7 +36313,7 @@
         "priceSek": 1250,
         "minutes": 75,
         "pricePerMinuteSek": 16.7,
-        "note": "vardagspris"
+        "note": null
       },
       "testLessonSek": null,
       "risk1Sek": 450,
@@ -36345,7 +36345,7 @@
         "https://www.facebook.com/Uppsalatrafikskola1",
         "https://www.instagram.com/uppsalatrafikskola/"
       ],
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-30",
       "packages": [
         {
           "name": "Körpaket 1",
@@ -38828,10 +38828,10 @@
       ],
       "website": "https://bjorkstadenstrafikskola.com",
       "lesson": {
-        "priceSek": 1095,
+        "priceSek": 995,
         "minutes": 50,
-        "pricePerMinuteSek": 21.9,
-        "note": "manuell eller automat, ordinarie pris för 1 lektion"
+        "pricePerMinuteSek": 19.9,
+        "note": null
       },
       "testLessonSek": null,
       "risk1Sek": null,
@@ -38842,11 +38842,11 @@
         "courses": []
       },
       "status": "OK",
-      "sourceUrl": "https://elev.bjorkstadenstrafikskola.com/shop",
+      "sourceUrl": "https://elev.bjorkstadenstrafikskola.com/shop/korlektioner",
       "social": [
         "https://www.facebook.com/Bjorkstadenstrafikskola"
       ],
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-30",
       "packages": [],
       "phone": {
         "display": "070-7801315",
@@ -42664,13 +42664,13 @@
       ],
       "website": "https://gruvegards.se",
       "lesson": {
-        "priceSek": 690,
-        "minutes": 40,
-        "pricePerMinuteSek": 17.3,
-        "note": "Manuell eller automat, vardagspris"
+        "priceSek": null,
+        "minutes": null,
+        "pricePerMinuteSek": null,
+        "note": null
       },
       "testLessonSek": null,
-      "risk1Sek": 950,
+      "risk1Sek": null,
       "risk2Sek": null,
       "intensive": {
         "offered": "PRICE_LISTED",
@@ -42688,33 +42688,14 @@
           }
         ]
       },
-      "status": "OK",
-      "sourceUrl": "https://gruvegards.se/shop",
+      "status": "PRICE_NOT_PUBLISHED",
+      "sourceUrl": "https://hasslotrafikskola.se/gruvegards/",
       "social": [
         "https://www.facebook.com/Gruveg%C3%A5rds-Trafikskola-AB-295660870472020/",
         "https://www.instagram.com/gruvegardstrafikskola/"
       ],
-      "checkedAt": "2026-10-26",
-      "packages": [
-        {
-          "name": "5 Körlektioner",
-          "lessons": 5,
-          "contents": "5 Körlektioner á 40 min - Manuell eller Automat",
-          "priceSek": 3290
-        },
-        {
-          "name": "10 Körlektioner",
-          "lessons": 10,
-          "contents": "10 Körlektioner á 40 min - Manuell eller Automat",
-          "priceSek": 6490
-        },
-        {
-          "name": "20 Körlektioner",
-          "lessons": 20,
-          "contents": "20 Körlektioner á 40 min - Manuell eller Automat",
-          "priceSek": 12300
-        }
-      ],
+      "checkedAt": "2026-12-30",
+      "packages": [],
       "heavy": null,
       "phone": {
         "display": "021-41 81 10",
@@ -43263,9 +43244,9 @@
       "website": "https://alingsastrafikskola.se",
       "lesson": {
         "priceSek": 875,
-        "minutes": 40,
-        "pricePerMinuteSek": 21.9,
-        "note": "vardag, manuell"
+        "minutes": null,
+        "pricePerMinuteSek": null,
+        "note": "inskriven elev; privatist 975 kr"
       },
       "testLessonSek": null,
       "risk1Sek": 975,
@@ -43280,7 +43261,7 @@
       "social": [
         "https://www.instagram.com/alingsastrafikskola/"
       ],
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-30",
       "packages": [
         {
           "name": "Bilpaket",
@@ -46174,7 +46155,7 @@
         "https://www.tiktok.com/@korkortcentergbg",
         "https://www.instagram.com/korkortscenter_gbg/"
       ],
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-30",
       "packages": [
         {
           "name": "Lilla paketet",
@@ -46899,12 +46880,12 @@
       ],
       "website": "https://tommys.se",
       "lesson": {
-        "priceSek": 869,
-        "minutes": 80,
-        "pricePerMinuteSek": 10.9,
-        "note": "testlektion, automatväxlad bil"
+        "priceSek": null,
+        "minutes": null,
+        "pricePerMinuteSek": null,
+        "note": null
       },
-      "testLessonSek": 869,
+      "testLessonSek": null,
       "risk1Sek": null,
       "risk2Sek": null,
       "intensive": {
@@ -46913,12 +46894,12 @@
         "courses": []
       },
       "status": "OK",
-      "sourceUrl": "https://tommys.se/nyheter/1552/testlektion-bil",
+      "sourceUrl": "https://www.tommys.se/priser",
       "social": [
         "https://www.facebook.com/tommys.se",
         "https://www.instagram.com/tommys_trafikskola/"
       ],
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-30",
       "packages": [],
       "heavy": null,
       "phone": {
@@ -49590,7 +49571,7 @@
         "priceSek": 860,
         "minutes": 55,
         "pricePerMinuteSek": 15.6,
-        "note": "vardagslektion"
+        "note": null
       },
       "testLessonSek": 760,
       "risk1Sek": 500,
@@ -49611,7 +49592,7 @@
       "social": [
         "https://www.facebook.com/M%C3%B6lndals-Trafikskola-233338353432996/"
       ],
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-30",
       "packages": [
         {
           "name": "5 k rlektioner",
@@ -53054,9 +53035,9 @@
       ],
       "website": "https://korkortsjouren.se",
       "lesson": {
-        "priceSek": 1250,
+        "priceSek": 1295,
         "minutes": 80,
-        "pricePerMinuteSek": 15.6,
+        "pricePerMinuteSek": 16.2,
         "note": null
       },
       "testLessonSek": null,
@@ -53072,7 +53053,7 @@
       "social": [
         "https://www.facebook.com/KorkortsJouren"
       ],
-      "checkedAt": "2026-10-26",
+      "checkedAt": "2026-12-30",
       "packages": [
         {
           "name": "Körpaket",

@@ -76,7 +76,11 @@ def put(found: dict[str, float], key: str, value: float | None) -> None:
 def extract(url: str, text: str) -> dict[str, float]:
     found: dict[str, float] = {}
     if "kptrafikskola.se" in url:
-        put(found, "se-kompassen-course", first(r"Taxiförarutbildning\s+(\d[\d ]*)\s*kr", text))
+        sale = pair(r"Taxiförarutbildning\s+(\d[\d ]*)\s*kr\s+(\d[\d ]*)\s*kr", text)
+        if sale:
+            put(found, "se-kompassen-course", sale[1])
+        else:
+            put(found, "se-kompassen-course", first(r"Taxiförarutbildning\s+(\d[\d ]*)\s*kr", text))
     elif "korkortspedagogen.se" in url:
         put(found, "se-pedagogen-course", first(r"Taxipaket\s+(\d[\d ]*)\s*kr", text))
     elif "korkortcenter.se" in url:
@@ -182,6 +186,11 @@ def self_test() -> int:
         'Taxiförarutbildning 2 650 kr Innehåll 1 st Teoricentralen Taxi "Frågor" 850 kr 3 st Taxi lektion 40 min 1 800 kr',
     )
     assert kompassen == {"se-kompassen-course": 2650}, kompassen
+    kompassen_sale = extract(
+        "https://elev.kptrafikskola.se/shop/taxi/taxiforarutbildning",
+        "Taxiförarutbildning 5 800 kr 3 990 kr Spara 1 810 kr",
+    )
+    assert kompassen_sale == {"se-kompassen-course": 3990}, kompassen_sale
     center = extract(
         "https://www.korkortcenter.se/taxi-korkort",
         "Taxikörkort Teorimaterial 4 000 kr Premium-paketet med körlektioner och provförberedelse kostar 5 000 kr",

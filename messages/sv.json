@@ -4393,8 +4393,12 @@
     "countries": {
       "SE": "Sverige",
       "NO": "Norge",
+      "DK": "Danmark",
       "FI": "Finland",
-      "NL": "Nederländerna"
+      "NL": "Nederländerna",
+      "FR": "Frankrike",
+      "GB": "Storbritannien",
+      "ES": "Spanien"
     },
     "notes": {
       "offerThrough20261231": "Sidan säger att erbjudandet gäller till och med den 31 december 2026.",
@@ -4402,6 +4406,7 @@
       "variableFee": "Sidan säger att månadsavgiften kan ändras.",
       "mileageChoice": "Sidan låter dig välja 1 000, 1 500, 2 000 eller 3 000 mil om året.",
       "taxListedSeparately": "Sidan listar fordonsskatten per år för sig.",
+      "vatListedSeparately": "Sidan redovisar momsen separat.",
       "feesExtra": "Uppläggningsavgift och administrationsavgift tillkommer. Övermil debiteras separat.",
       "serviceIncluded": "Serviceavtalet ingår.",
       "kiaFinans": "Kia Finans, tillsammans med Santander Consumer Bank, är leasegivaren.",

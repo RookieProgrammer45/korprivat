@@ -4393,8 +4393,12 @@
     "countries": {
       "SE": "Svezia",
       "NO": "Norvegia",
+      "DK": "Danimarca",
       "FI": "Finlandia",
-      "NL": "Paesi Bassi"
+      "NL": "Paesi Bassi",
+      "FR": "Francia",
+      "GB": "Regno Unito",
+      "ES": "Spagna"
     },
     "notes": {
       "offerThrough20261231": "La pagina dice che l’offerta vale fino al 31 dicembre 2026.",
@@ -4402,6 +4406,7 @@
       "variableFee": "La pagina dice che il canone mensile può cambiare.",
       "mileageChoice": "La pagina permette di scegliere 1 000, 1 500, 2 000 o 3 000 miglia scandinave all’anno.",
       "taxListedSeparately": "La pagina indica la tassa annuale del veicolo a parte.",
+      "vatListedSeparately": "La pagina indica l'IVA a parte.",
       "feesExtra": "Una commissione di apertura e una di amministrazione si aggiungono. I chilometri in più si pagano a parte.",
       "serviceIncluded": "Il contratto di manutenzione è incluso.",
       "kiaFinans": "Kia Finans, con Santander Consumer Bank, è il noleggiatore.",

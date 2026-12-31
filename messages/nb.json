@@ -4393,8 +4393,12 @@
     "countries": {
       "SE": "Sverige",
       "NO": "Norge",
+      "DK": "Danmark",
       "FI": "Finland",
-      "NL": "Nederland"
+      "NL": "Nederland",
+      "FR": "Frankrike",
+      "GB": "Storbritannia",
+      "ES": "Spania"
     },
     "notes": {
       "offerThrough20261231": "Siden sier at tilbudet gjelder til og med 31. desember 2026.",
@@ -4402,6 +4406,7 @@
       "variableFee": "Siden sier at månedsbeløpet kan endres.",
       "mileageChoice": "Siden lar deg velge 1 000, 1 500, 2 000 eller 3 000 mil i året.",
       "taxListedSeparately": "Siden oppgir årsavgiften for seg.",
+      "vatListedSeparately": "Siden oppgir merverdiavgiften separat.",
       "feesExtra": "Etableringsgebyr og administrasjonsgebyr kommer i tillegg. Ekstra kjørelengde faktureres separat.",
       "serviceIncluded": "Serviceavtalen er inkludert.",
       "kiaFinans": "Kia Finans, sammen med Santander Consumer Bank, er leasegiver.",

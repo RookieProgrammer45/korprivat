@@ -2,9 +2,7 @@
   "meta": {
     "checkedAt": "2026-12-30",
     "note": "A row stays only when the workshop page published the amount. The monthly refresh reads those pages again and changes an amount only when the page shows a new one. A page that cannot be read leaves the previous amount in place.",
-    "unreadable": [
-      "https://www.thansen.se/bil/dack-och-falgar/montering-och-balansering/n-2084705019"
-    ]
+    "unreadable": []
   },
   "rows": [
     {
@@ -129,12 +127,12 @@
       "vehicle": "car",
       "service": "hotel",
       "priceKind": "from",
-      "amount": 1195,
+      "amount": 1695,
       "currency": "SEK",
       "notes": [
         "includesChange"
       ],
-      "sourceUrl": "https://www.bilia.se/verkstad/dacktjanster/dackbyte/",
+      "sourceUrl": "https://www.bilia.se/verkstad/dacktjanster/dackhotell/",
       "checkedAt": "2026-12-30"
     },
     {
@@ -215,7 +213,7 @@
         "fourWheels"
       ],
       "sourceUrl": "https://www.thansen.se/bil/dack-och-falgar/montering-och-balansering/n-2084705019",
-      "checkedAt": "2026-12-26"
+      "checkedAt": "2026-12-30"
     },
     {
       "id": "se-meca-car-change",

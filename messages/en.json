@@ -4393,8 +4393,12 @@
     "countries": {
       "SE": "Sweden",
       "NO": "Norway",
+      "DK": "Denmark",
       "FI": "Finland",
-      "NL": "Netherlands"
+      "NL": "Netherlands",
+      "FR": "France",
+      "GB": "United Kingdom",
+      "ES": "Spain"
     },
     "notes": {
       "offerThrough20261231": "The page says the offer runs through 31 December 2026.",
@@ -4402,6 +4406,7 @@
       "variableFee": "The page says the monthly fee can move.",
       "mileageChoice": "The page lets you choose 1 000, 1 500, 2 000 or 3 000 Scandinavian miles a year.",
       "taxListedSeparately": "The page lists the yearly vehicle tax separately.",
+      "vatListedSeparately": "The page lists VAT separately.",
       "feesExtra": "A setup fee and an administration fee are extra. Excess distance is charged separately.",
       "serviceIncluded": "The service agreement is included.",
       "kiaFinans": "Kia Finans, with Santander Consumer Bank, is the lessor.",

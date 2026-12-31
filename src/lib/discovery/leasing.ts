@@ -9,6 +9,7 @@ export type LeaseNote =
   | 'variableFee'
   | 'mileageChoice'
   | 'taxListedSeparately'
+  | 'vatListedSeparately'
   | 'feesExtra'
   | 'serviceIncluded'
   | 'kiaFinans'
@@ -49,6 +50,7 @@ const NOTES: readonly LeaseNote[] = [
   'variableFee',
   'mileageChoice',
   'taxListedSeparately',
+  'vatListedSeparately',
   'feesExtra',
   'serviceIncluded',
   'kiaFinans',

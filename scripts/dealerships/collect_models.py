@@ -363,6 +363,8 @@ def html_cars(html: str, page: str, currency: str) -> list[dict]:
             continue
         if re.search(r"\b(från|fra|pris fr)\b|kr rabatt", name, re.I):
             continue
+        if re.search(r"\b(såld|solgt|myyty|sold|vendido|vendida|vendu|vendue|verkauft|venduto|sprzedany)\b", re.sub(r"svensks[aå]ld", " ", f"{name} {text}", flags=re.I), re.I):
+            continue
         if year is None:
             named_year = CARD_YEAR.search(name)
             year = int(named_year.group(1)) if named_year else None
@@ -526,6 +528,8 @@ def cleaned(vehicle: dict) -> dict | None:
     if re.search(r"/kampanj", source, re.I):
         return None
     if re.search(r"\b(från|fra|pris fr)\b|kr rabatt", name, re.I):
+        return None
+    if re.search(r"\b(såld|solgt|myyty|sold|vendido|vendida|vendu|vendue|verkauft|venduto|sprzedany)\b", re.sub(r"svensks[aå]ld", " ", name, flags=re.I), re.I):
         return None
     if vehicle.get("year") is None:
         named_year = CARD_YEAR.search(name)

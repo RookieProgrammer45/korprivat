@@ -97,6 +97,7 @@ function asDealership(row: unknown): Dealership | null {
         if (!KINDS.has(kind as DealershipVehicleKind)) return [];
         if (typeof price !== 'number' || !Number.isFinite(price) || price <= 0) return [];
         if (!currency || !sourceUrl || !vehicleName) return [];
+        if (isSoldVehicleName(vehicleName)) return [];
         const mileageUnit: 'mil' | 'km' | null =
           item.mileageUnit === 'mil' || item.mileageUnit === 'km' ? item.mileageUnit : null;
         const condition: VehicleCondition | null =
@@ -178,6 +179,7 @@ export function dealerCities(): string[] {
 
 export function cheapestVehicle(dealer: Dealership): DealershipVehicle | null {
   return dealer.vehicles.reduce<DealershipVehicle | null>((best, vehicle) => {
+    if (isSoldVehicleName(vehicle.name)) return best;
     if (!best || vehicle.price < best.price) return vehicle;
     return best;
   }, null);
@@ -201,10 +203,21 @@ export function isSpecifiedVehicle(vehicle: DealershipVehicle): boolean {
   );
 }
 
+/** A sold car is off the public catalogue. "Svensksåld" is a used-car origin, not a sold status. */
+export function isSoldVehicleName(name: string): boolean {
+  const cleaned = name.replace(/svensks[aå]ld/gi, ' ');
+  return (
+    /\b(såld|solgt|myyty|sold|vendido|vendida|vendu|vendue|verkauft|venduto|sprzedany)\b/i.test(
+      cleaned,
+    ) || /\bbilen är såld\b/i.test(cleaned)
+  );
+}
+
 export function publishedCars(rows: Dealership[] = dealers): PublishedCar[] {
   const cars: PublishedCar[] = [];
   for (const dealer of rows) {
     for (const vehicle of dealer.vehicles) {
+      if (isSoldVehicleName(vehicle.name)) continue;
       if (!isSpecifiedVehicle(vehicle)) continue;
       cars.push({
         id: `${dealer.id}:${vehicle.sourceUrl}:${vehicle.name}:${vehicle.price}`,
