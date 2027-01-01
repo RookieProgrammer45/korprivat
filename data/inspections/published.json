@@ -15,7 +15,7 @@
         "lowestPrice"
       ],
       "sourceUrl": "https://opus.se/priser/",
-      "checkedAt": "2026-12-30"
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "se-opus-car-retest",
@@ -32,7 +32,7 @@
         "lowestPrice"
       ],
       "sourceUrl": "https://opus.se/priser/",
-      "checkedAt": "2026-12-30"
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "se-opus-motorcycle",
@@ -49,7 +49,7 @@
         "lowestPrice"
       ],
       "sourceUrl": "https://opus.se/priser/",
-      "checkedAt": "2026-12-30"
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "se-besikta-car-retest",
@@ -130,7 +130,7 @@
         "prepayOnline"
       ],
       "sourceUrl": "https://www.carspect.se/priser",
-      "checkedAt": "2026-12-30"
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "se-bilprovningen-car-retest",
@@ -146,7 +146,7 @@
         "inclVat"
       ],
       "sourceUrl": "https://www.bilprovningen.se/priser",
-      "checkedAt": "2026-12-30"
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "se-bilprovningen-heavy",
@@ -162,7 +162,7 @@
         "inclVat"
       ],
       "sourceUrl": "https://www.bilprovningen.se/priser",
-      "checkedAt": "2026-12-30"
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "se-bilprovningen-heavy-retest",
@@ -178,7 +178,7 @@
         "inclVat"
       ],
       "sourceUrl": "https://www.bilprovningen.se/priser",
-      "checkedAt": "2026-12-30"
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "se-bilprovningen-motorcycle",
@@ -194,7 +194,7 @@
         "inclVat"
       ],
       "sourceUrl": "https://www.bilprovningen.se/priser",
-      "checkedAt": "2026-12-30"
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "se-bilprovningen-motorcycle-retest",
@@ -210,7 +210,7 @@
         "inclVat"
       ],
       "sourceUrl": "https://www.bilprovningen.se/priser",
-      "checkedAt": "2026-12-30"
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "no-snap-car",
@@ -220,13 +220,13 @@
       "vehicle": "car",
       "inspection": "periodic",
       "priceKind": "fixed",
-      "amount": 1390,
+      "amount": 1490,
       "currency": "NOK",
       "notes": [
         "inclVat"
       ],
       "sourceUrl": "https://www.snapdrive.no/verkstedtjenester/eu-kontroll/",
-      "checkedAt": "2026-12-30"
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "no-snap-van",
@@ -236,14 +236,14 @@
       "vehicle": "van",
       "inspection": "periodic",
       "priceKind": "fixed",
-      "amount": 1645,
+      "amount": 1763,
       "currency": "NOK",
       "notes": [
         "inclVat",
         "namedWorkshops"
       ],
       "sourceUrl": "https://www.snapdrive.no/verkstedtjenester/eu-kontroll/",
-      "checkedAt": "2026-12-30"
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "no-snap-retest",
@@ -260,7 +260,7 @@
         "retestIfRepaired"
       ],
       "sourceUrl": "https://www.snapdrive.no/verkstedtjenester/eu-kontroll/",
-      "checkedAt": "2026-12-30"
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "dk-herlev-car",
@@ -277,7 +277,7 @@
         "hallList"
       ],
       "sourceUrl": "https://applusbilsyn.dk/synshal/herlev/",
-      "checkedAt": "2026-12-30"
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "dk-herlev-car-retest",
@@ -293,7 +293,7 @@
         "inclVatAuthorityFee"
       ],
       "sourceUrl": "https://applusbilsyn.dk/synshal/herlev/",
-      "checkedAt": "2026-12-30"
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "dk-herlev-motorcycle",
@@ -309,7 +309,7 @@
         "inclVatAuthorityFee"
       ],
       "sourceUrl": "https://applusbilsyn.dk/synshal/herlev/",
-      "checkedAt": "2026-12-30"
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "dk-odder-car",
@@ -325,7 +325,7 @@
         "inclVatAuthorityFee"
       ],
       "sourceUrl": "https://applusbilsyn.dk/synshal/odder/",
-      "checkedAt": "2026-12-30"
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "dk-odder-car-retest",
@@ -341,7 +341,7 @@
         "inclVatAuthorityFee"
       ],
       "sourceUrl": "https://applusbilsyn.dk/synshal/odder/",
-      "checkedAt": "2026-12-30"
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "dk-odder-motorcycle",
@@ -357,7 +357,7 @@
         "inclVatAuthorityFee"
       ],
       "sourceUrl": "https://applusbilsyn.dk/synshal/odder/",
-      "checkedAt": "2026-12-30"
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "dk-hilleroed-car",
@@ -373,7 +373,7 @@
         "inclVatAuthorityFee"
       ],
       "sourceUrl": "https://applusbilsyn.dk/synshal/hilleroed/",
-      "checkedAt": "2026-12-30"
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "dk-hilleroed-car-retest",
@@ -389,7 +389,7 @@
         "inclVatAuthorityFee"
       ],
       "sourceUrl": "https://applusbilsyn.dk/synshal/hilleroed/",
-      "checkedAt": "2026-12-30"
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "dk-hilleroed-motorcycle",
@@ -405,7 +405,7 @@
         "inclVatAuthorityFee"
       ],
       "sourceUrl": "https://applusbilsyn.dk/synshal/hilleroed/",
-      "checkedAt": "2026-12-30"
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "dk-herlev-car-booked",
@@ -422,7 +422,7 @@
         "whenBooked"
       ],
       "sourceUrl": "https://applusbilsyn.dk/synshal/herlev/",
-      "checkedAt": "2026-12-30"
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "de-bw-car",
@@ -982,7 +982,7 @@
         "inclVatTrafficTax"
       ],
       "sourceUrl": "https://itv.conselldeivissa.es/tarifas/",
-      "checkedAt": "2026-12-30"
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "es-eivissa-motorcycle",
@@ -998,7 +998,7 @@
         "inclVatTrafficTax"
       ],
       "sourceUrl": "https://itv.conselldeivissa.es/tarifas/",
-      "checkedAt": "2026-12-30"
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "es-eivissa-heavy",
@@ -1014,7 +1014,7 @@
         "inclVatTrafficTax"
       ],
       "sourceUrl": "https://itv.conselldeivissa.es/tarifas/",
-      "checkedAt": "2026-12-30"
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "gb-mot-car",
@@ -1030,7 +1030,7 @@
         "noVatMaximum"
       ],
       "sourceUrl": "https://www.gov.uk/getting-an-mot/mot-test-fees",
-      "checkedAt": "2026-12-30"
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "gb-mot-motorcycle",
@@ -1046,7 +1046,7 @@
         "noVatMaximum"
       ],
       "sourceUrl": "https://www.gov.uk/getting-an-mot/mot-test-fees",
-      "checkedAt": "2026-12-30"
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "gb-mot-van",
@@ -1062,12 +1062,15 @@
         "noVatMaximum"
       ],
       "sourceUrl": "https://www.gov.uk/getting-an-mot/mot-test-fees",
-      "checkedAt": "2026-12-30"
+      "checkedAt": "2027-01-01"
     }
   ],
   "meta": {
-    "checkedAt": "2026-12-31",
+    "checkedAt": "2027-01-01",
     "note": "A row stays only when the station or the authority page published the amount. The monthly refresh reads those pages again and changes an amount only when the page shows a new one. A page that cannot be read leaves the previous amount in place.",
-    "unreadable": []
+    "unreadable": [
+      "https://besikta.se/tjanster/priser/",
+      "https://www.tuvsud.com/de-de/branchen/mobilitaet-und-automotive/hauptuntersuchung/gebuehren"
+    ]
   }
 }
